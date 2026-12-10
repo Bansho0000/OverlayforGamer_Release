@@ -17,44 +17,24 @@ OBS にプラグインを入れるだけで使えます。別のアプリを起�
 
 ### 1. ダウンロードする
 
-[Releases ページ](https://github.com/Bansho0000/OverlayforGamer_Release/releases) から、最新版の `overlay-for-gamer-<バージョン>-windows.zip` をダウンロードします。
+[Releases ページ](https://github.com/Bansho0000/OverlayforGamer_Release/releases) から、最新版の `overlay-for-gamer-<バージョン>-windows-setup.exe` をダウンロードします。
 
-> ページの上のほうにある緑の「Code」ボタンからダウンロードできるのはソースコードです。プラグインとしては使えません。必ず Releases から zip をダウンロードしてください。
+> ページの上のほうにある緑の「Code」ボタンからダウンロードできるのはソースコードです。プラグインとしては使えません。必ず Releases からダウンロードしてください。
 
-### 2. zip を展開する
-
-ダウンロードした zip を右クリックして「すべて展開」を選びます。
-展開したフォルダの中身は次のようになっています。
-
-```
-README.txt
-LICENSE.txt
-overlay-for-gamer\      ← これを OBS に入れます
-```
-
-### 3. OBS を終了する
+### 2. OBS を終了する
 
 OBS Studio が起動していたら終了してください。
+（起動したままインストーラーを開くと、終了するよう案内が出ます）
 
-### 4. フォルダをコピーする
+### 3. インストーラーを実行する
 
-`overlay-for-gamer` フォルダを、次の場所にコピーします。
+ダウンロードした `setup.exe` をダブルクリックし、「インストール」→「完了」を押します。
+入れる場所（`C:\ProgramData\obs-studio\plugins\overlay-for-gamer`）はインストーラーが自動で決めるので、フォルダを選ぶ必要はありません。
 
-```
-C:\ProgramData\obs-studio\plugins\
-```
+- **「Windows によって PC が保護されました」と表示されたら**：「詳細情報」を押し、出てきた「実行」を押してください。電子署名（作者を証明する有料の証明書）のない個人制作ソフトなので表示されます。
+- **「このアプリがデバイスに変更を加えることを許可しますか？」と表示されたら**：「はい」を押してください。OBS のプラグインフォルダに書き込むために必要です。
 
-- `ProgramData` は隠しフォルダなので、そのままでは見えません。エクスプローラーのアドレスバーに上のパスを貼り付けて Enter を押すと開けます。
-- `plugins` フォルダがなければ、自分で作ってください。
-- コピーするときに「管理者の権限が必要です」と表示されたら、「続行」を押してください。
-
-正しく入っていれば、次のファイルがあります。
-
-```
-C:\ProgramData\obs-studio\plugins\overlay-for-gamer\bin\64bit\overlay-for-gamer.dll
-```
-
-### 5. OBS を起動してソースを追加する
+### 4. OBS を起動してソースを追加する
 
 1. OBS Studio を起動します。
 2. 「ソース」の欄の「＋」ボタンを押します。
@@ -65,6 +45,21 @@ C:\ProgramData\obs-studio\plugins\overlay-for-gamer\bin\64bit\overlay-for-gamer.
 
 キーやボタンを押して、画面の表示が変われば導入は完了です。
 
+<details>
+<summary><sub>インストーラーを使わずに、フォルダをコピーして入れる場合（zip）</sub></summary>
+
+<sub>
+
+1. Releases から `overlay-for-gamer-<バージョン>-windows.zip` をダウンロードし、OBS を終了します。
+2. zip を右クリックして「すべて展開」を選びます。
+3. 中にある `overlay-for-gamer` フォルダを、`C:\ProgramData\obs-studio\plugins\` にコピーします。
+   - `ProgramData` は隠しフォルダです。エクスプローラーのアドレスバーにこのパスを貼り付けて Enter を押すと開けます。
+   - `plugins` フォルダがなければ、自分で作ってください。
+4. `C:\ProgramData\obs-studio\plugins\overlay-for-gamer\bin\64bit\overlay-for-gamer.dll` があれば正しく入っています。
+
+</sub>
+</details>
+
 ## 使い方のポイント
 
 ### 同梱のスキン
@@ -72,8 +67,17 @@ C:\ProgramData\obs-studio\plugins\overlay-for-gamer\bin\64bit\overlay-for-gamer.
 | スキン | 内容 |
 | --- | --- |
 | `ow-wasd` | キーボード（WASD まわり）とマウス |
-| `xbox-basic` | Xbox 風のパッド |
-| `ps-basic` | PlayStation 風のパッド |
+| `ow-wasd-liquid-glass` | `ow-wasd` のリキッドグラス（半透明ガラス風）版 |
+| `fps-wide` | 広範囲 FPS 用キーボード（ESC・1〜6・Q〜T・A〜G・Z〜B・M など）とマウス |
+| `fps-wide-liquid-glass` | `fps-wide` のリキッドグラス（半透明ガラス風）版 |
+| `ow-wasd-keyboard` / `ow-wasd-keyboard-liquid-glass` | キーボード狭域（通常版／透過版、WASD まわり） |
+| `fps-wide-keyboard` / `fps-wide-keyboard-liquid-glass` | キーボード広域（通常版／透過版、ESC・1〜6・Q〜T・A〜G・Z〜B・M など） |
+| `keyboard-65` / `keyboard-65-liquid-glass` | キーボード65%（通常版／透過版、隙間の少ないコンパクト配列） |
+| `mouse-only` / `mouse-only-liquid-glass` | マウス単体（通常版／透過版、ボタン・ホイール・移動表示） |
+| `arrows-space` | スペースキーと方向キー（↑↓←→）だけ |
+| `arrows-space-liquid-glass` | `arrows-space` のリキッドグラス（半透明ガラス風）版 |
+| `xbox-basic` / `xbox-basic-liquid-glass` | Xbox 風のパッド（通常版／透過版） |
+| `ps-basic` / `ps-basic-liquid-glass` | PlayStation 風のパッド（通常版／透過版） |
 | `history-basic` | 入力履歴用（方向の矢印とボタン） |
 
 色は、プロパティの「カラー」で変えられます。
@@ -109,23 +113,25 @@ C:\ProgramData\obs-studio\plugins\overlay-for-gamer\bin\64bit\overlay-for-gamer.
 ## アップデート
 
 1. OBS を終了します。
-2. `C:\ProgramData\obs-studio\plugins\overlay-for-gamer` フォルダを削除します。
-3. 新しいバージョンの zip を、上の「導入手順」と同じ手順で入れます。
+2. 新しいバージョンの `setup.exe` を実行します。古いバージョンのファイルは自動で入れ替わります。
+
+zip で入れた場合も、そのまま `setup.exe` を実行すれば入れ替わります。zip のまま更新したい場合は、`C:\ProgramData\obs-studio\plugins\overlay-for-gamer` フォルダを削除してから、新しい zip を同じ手順で入れてください。
 
 追加したスキンは別の場所（`%APPDATA%` の中）にあるので、アップデートしても消えません。
 
 ## アンインストール
 
 1. OBS を終了します。
-2. `C:\ProgramData\obs-studio\plugins\overlay-for-gamer` フォルダを削除します。
-3. 追加したスキンも消したい場合は、`%APPDATA%\obs-studio\plugin_config\overlay-for-gamer` フォルダも削除します。
+2. Windows の「設定」→「アプリ」→「インストールされているアプリ」で「Overlay for Gamer」を探し、「…」→「アンインストール」を押します。
+   - zip で入れた場合は、`C:\ProgramData\obs-studio\plugins\overlay-for-gamer` フォルダを削除します。
+3. 追加したスキンも消したい場合は、`%APPDATA%\obs-studio\plugin_config\overlay-for-gamer` フォルダも削除します（アンインストールでは消えません）。
 
 ## うまくいかないとき
 
 ### 「＋」の一覧に Overlay for Gamer が出てこない
 
 - フォルダの場所を確認してください。`C:\ProgramData\obs-studio\plugins\overlay-for-gamer\bin\64bit\overlay-for-gamer.dll` にファイルがあれば正しい場所です。
-- `overlay-for-gamer` フォルダの中に、もう一つ `overlay-for-gamer` フォルダができていないか確認してください（展開したときによく起きます）。
+- zip から手で入れた場合は、`overlay-for-gamer` フォルダの中に、もう一つ `overlay-for-gamer` フォルダができていないか確認してください（展開したときによく起きます）。迷ったら `setup.exe` で入れ直すのが確実です。
 - OBS のバージョンが 33 以降か確認してください（OBS のメニュー「ヘルプ」→「バージョン情報」）。
 
 ### ゲーム中だけ入力が反応しない
@@ -136,7 +142,7 @@ OBS のアイコンを右クリックして「管理者として実行」で OBS
 ### ウイルス対策ソフトに警告される
 
 このプラグインはキーボードやマウスの入力を読み取るため、ウイルス対策ソフトに警告されることがあります。
-入力をファイルに記録したり、ネットワークに送ったりはしていません。ソースコードは [GitHub](https://github.com/Bansho0000/OverlayforGamer) ですべて公開しています。
+入力をファイルに記録したり、ネットワークに送ったりはしていません。ソースコードは [GitHub](https://github.com/Bansho0000/OverlayforGamer_Release) ですべて公開しています。
 
 ### 同じパッドが 2 つ表示される
 
@@ -154,4 +160,4 @@ Steam を起動していると、同じパッドが 2 台として見つかる�
 
 GNU General Public License v2.0 or later（GPL-2.0-or-later）。詳しくは [LICENSE](LICENSE) を見てください。
 
-ソースコード：https://github.com/Bansho0000/OverlayforGamer
+ソースコード：https://github.com/Bansho0000/OverlayforGamer_Release
