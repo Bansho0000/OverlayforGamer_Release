@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト",
+  "vars": {
+    "bg": "#eef2f8",
+    "bgBorder": "#c5d0e0",
+    "key": "#ffffff",
+    "keyTop": "#f5f8fc",
+    "keyBorder": "#b8c5d9",
+    "accent": "#0078e7",
+    "accentGlow": "#3da0ff",
+    "accentBorder": "#0059b3",
+    "mouseBody": "#f7f9fc",
+    "mouseBorder": "#b8c5d9",
+    "wheelTrack": "#dce4f0",
+    "text": "#1a2333",
+    "textOn": "#ffffff"
+  }
+}

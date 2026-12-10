@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+  <circle cx="22" cy="22" r="19" fill="{{button}}" stroke="{{buttonBorder}}" stroke-width="2" />
+  <circle cx="22" cy="13" r="4.2" fill="{{dot}}" />
+  <circle cx="31" cy="22" r="2.2" fill="{{dotMuted}}" />
+  <circle cx="22" cy="31" r="2.2" fill="{{dotMuted}}" />
+  <circle cx="13" cy="22" r="2.2" fill="{{dotMuted}}" />
+</svg>

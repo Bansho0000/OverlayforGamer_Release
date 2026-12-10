@@ -1,0 +1,4 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="88" viewBox="0 0 72 88">
+  <path d="M 2 4 C 44 4 69 22 69 56 L 69 81 C 69 84 68 86 66 86 L 2 86 C 10 86 14 82 14 76 L 14 26 C 14 18 10 12 2 12 Z" fill="{{key}}" stroke="{{keyBorder}}" stroke-width="2" />
+</svg>

@@ -1,0 +1,19 @@
+# Build directories
+/build*/
+/out/
+/dist/
+
+# Downloaded OBS dependencies
+/.deps/
+
+# CMake / IDE artifacts
+/cmake/.CMakeBuildNumber
+*.lock.json
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+
+# OS files
+.DS_Store
+Thumbs.db

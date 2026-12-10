@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="46" viewBox="0 0 76 46">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="1" />
+      <stop offset="0.35" stop-color="{{rim}}" stop-opacity="0.55" />
+      <stop offset="0.65" stop-color="{{rim}}" stop-opacity="0.35" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+  <path d="M 73 42.9 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39.1 L 52 39.5 L 59 40.2 L 66 41.4 L 73 42.9 Z" fill="none" stroke="{{pressGlow}}" stroke-width="4" stroke-opacity="{{pressGlowOpacity}}" />
+  <path d="M 73 42.9 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39.1 L 52 39.5 L 59 40.2 L 66 41.4 L 73 42.9 Z" fill="{{press}}" fill-opacity="{{pressOpacity}}" />
+  <path d="M 73 42.9 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39.1 L 52 39.5 L 59 40.2 L 66 41.4 L 73 42.9 Z" fill="url(#sheen)" />
+  <path d="M 73 42.9 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39.1 L 52 39.5 L 59 40.2 L 66 41.4 L 73 42.9 Z" fill="none" stroke="{{outline}}" stroke-width="2" stroke-opacity="{{outlineOpacity}}" />
+  <path d="M 73 42.9 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39.1 L 52 39.5 L 59 40.2 L 66 41.4 L 73 42.9 Z" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+</svg>

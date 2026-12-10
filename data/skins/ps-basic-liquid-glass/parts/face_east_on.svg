@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="1" />
+      <stop offset="0.35" stop-color="{{rim}}" stop-opacity="0.55" />
+      <stop offset="0.65" stop-color="{{rim}}" stop-opacity="0.35" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+  <circle cx="22" cy="22" r="19" fill="none" stroke="{{pressGlow}}" stroke-width="5" stroke-opacity="{{pressGlowOpacity}}" />
+  <circle cx="22" cy="22" r="19" fill="{{press}}" fill-opacity="{{pressOpacity}}" />
+  <circle cx="22" cy="22" r="19" fill="url(#sheen)" />
+  <circle cx="22" cy="22" r="19" fill="none" stroke="{{outline}}" stroke-width="2" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="22" cy="22" r="19" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+  <circle cx="22" cy="13" r="2.2" fill="{{textOn}}" fill-opacity="0.35" />
+  <circle cx="31" cy="22" r="4.5" fill="{{textOn}}" />
+  <circle cx="22" cy="31" r="2.2" fill="{{textOn}}" fill-opacity="0.35" />
+  <circle cx="13" cy="22" r="2.2" fill="{{textOn}}" fill-opacity="0.35" />
+</svg>

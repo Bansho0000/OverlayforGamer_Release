@@ -1,0 +1,225 @@
+{
+  "id": "ps-basic",
+  "name": "パッド1",
+  "type": "gamepad",
+  "width": 640,
+  "height": 440,
+  "elements": [
+    {
+      "kind": "trigger",
+      "input": "pad.lt",
+      "x": 143,
+      "y": 33,
+      "w": 76,
+      "h": 44,
+      "normal": "parts/trigger_bg.svg",
+      "fill": "parts/trigger_fill.svg",
+      "direction": "up",
+      "label": {
+        "text": "L2",
+        "size": 14,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "trigger",
+      "input": "pad.rt",
+      "x": 421,
+      "y": 33,
+      "w": 76,
+      "h": 44,
+      "normal": "parts/trigger_bg_r.svg",
+      "fill": "parts/trigger_fill_r.svg",
+      "direction": "up",
+      "label": {
+        "text": "R2",
+        "size": 14,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "pad.lb",
+      "x": 123,
+      "y": 61,
+      "w": 116,
+      "h": 46,
+      "normal": "parts/bumper_l.svg",
+      "pressed": "parts/bumper_l_on.svg",
+      "label": {
+        "text": "L1",
+        "size": 13,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "pad.rb",
+      "x": 401,
+      "y": 61,
+      "w": 116,
+      "h": 46,
+      "normal": "parts/bumper_r.svg",
+      "pressed": "parts/bumper_r_on.svg",
+      "label": {
+        "text": "R1",
+        "size": 13,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "image",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 440,
+      "src": "parts/body.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.back",
+      "x": 212,
+      "y": 116,
+      "w": 20,
+      "h": 34,
+      "normal": "parts/pill.svg",
+      "pressed": "parts/pill_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.start",
+      "x": 408,
+      "y": 116,
+      "w": 20,
+      "h": 34,
+      "normal": "parts/pill.svg",
+      "pressed": "parts/pill_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.guide",
+      "x": 300,
+      "y": 246,
+      "w": 40,
+      "h": 40,
+      "normal": "parts/guide.svg",
+      "pressed": "parts/guide_on.svg"
+    },
+    {
+      "kind": "image",
+      "x": 141,
+      "y": 173,
+      "w": 30,
+      "h": 30,
+      "src": "parts/dpad_center.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.dpad_up",
+      "x": 141,
+      "y": 141,
+      "w": 30,
+      "h": 36,
+      "normal": "parts/dpad_up.svg",
+      "pressed": "parts/dpad_up_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.dpad_down",
+      "x": 141,
+      "y": 199,
+      "w": 30,
+      "h": 36,
+      "normal": "parts/dpad_down.svg",
+      "pressed": "parts/dpad_down_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.dpad_left",
+      "x": 109,
+      "y": 173,
+      "w": 36,
+      "h": 30,
+      "normal": "parts/dpad_left.svg",
+      "pressed": "parts/dpad_left_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.dpad_right",
+      "x": 167,
+      "y": 173,
+      "w": 36,
+      "h": 30,
+      "normal": "parts/dpad_right.svg",
+      "pressed": "parts/dpad_right_on.svg"
+    },
+    {
+      "kind": "stick",
+      "input": "pad.left_stick",
+      "x": 204,
+      "y": 234,
+      "w": 64,
+      "h": 64,
+      "travel": 20,
+      "normal": "parts/stick.svg",
+      "pressed": "parts/stick_on.svg",
+      "pressInput": "pad.l3"
+    },
+    {
+      "kind": "stick",
+      "input": "pad.right_stick",
+      "x": 372,
+      "y": 234,
+      "w": 64,
+      "h": 64,
+      "travel": 20,
+      "normal": "parts/stick.svg",
+      "pressed": "parts/stick_on.svg",
+      "pressInput": "pad.r3"
+    },
+    {
+      "kind": "button",
+      "input": "pad.north",
+      "x": 462,
+      "y": 122,
+      "w": 44,
+      "h": 44,
+      "normal": "parts/face_north.svg",
+      "pressed": "parts/face_north_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.south",
+      "x": 462,
+      "y": 210,
+      "w": 44,
+      "h": 44,
+      "normal": "parts/face_south.svg",
+      "pressed": "parts/face_south_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.west",
+      "x": 418,
+      "y": 166,
+      "w": 44,
+      "h": 44,
+      "normal": "parts/face_west.svg",
+      "pressed": "parts/face_west_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.east",
+      "x": 506,
+      "y": 166,
+      "w": 44,
+      "h": 44,
+      "normal": "parts/face_east.svg",
+      "pressed": "parts/face_east_on.svg"
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+{
+  "id": "fps-wide",
+  "name": "キーマウ広域",
+  "type": "keyboard",
+  "width": 638,
+  "height": 302,
+  "elements": [
+    {
+      "kind": "image",
+      "x": 0,
+      "y": 0,
+      "w": 638,
+      "h": 302,
+      "src": "parts/board_bg.svg"
+    },
+    {
+      "kind": "button",
+      "input": "key.Esc",
+      "x": 8,
+      "y": 8,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "ESC",
+        "size": 16,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.1",
+      "x": 66,
+      "y": 8,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "1",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.2",
+      "x": 124,
+      "y": 8,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "2",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.3",
+      "x": 182,
+      "y": 8,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "3",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.4",
+      "x": 240,
+      "y": 8,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "4",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.5",
+      "x": 298,
+      "y": 8,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "5",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.6",
+      "x": 356,
+      "y": 8,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "6",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.Tab",
+      "x": 8,
+      "y": 66,
+      "w": 80,
+      "h": 54,
+      "normal": "parts/key_80.svg",
+      "pressed": "parts/key_80_on.svg",
+      "label": {
+        "text": "TAB",
+        "size": 18,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.Q",
+      "x": 92,
+      "y": 66,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "Q",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.W",
+      "x": 150,
+      "y": 66,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "W",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.E",
+      "x": 208,
+      "y": 66,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "E",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.R",
+      "x": 266,
+      "y": 66,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "R",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.T",
+      "x": 324,
+      "y": 66,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "T",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.CapsLock",
+      "x": 8,
+      "y": 124,
+      "w": 96,
+      "h": 54,
+      "normal": "parts/key_96.svg",
+      "pressed": "parts/key_96_on.svg",
+      "label": {
+        "text": "CAPS",
+        "size": 18,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.A",
+      "x": 108,
+      "y": 124,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "A",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.S",
+      "x": 166,
+      "y": 124,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "S",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.D",
+      "x": 224,
+      "y": 124,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "D",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.F",
+      "x": 282,
+      "y": 124,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "F",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.G",
+      "x": 340,
+      "y": 124,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "G",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.LShift",
+      "x": 8,
+      "y": 182,
+      "w": 112,
+      "h": 54,
+      "normal": "parts/key_112.svg",
+      "pressed": "parts/key_112_on.svg",
+      "label": {
+        "text": "SHIFT",
+        "size": 18,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.Z",
+      "x": 124,
+      "y": 182,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "Z",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.X",
+      "x": 182,
+      "y": 182,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "X",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.C",
+      "x": 240,
+      "y": 182,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "C",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.V",
+      "x": 298,
+      "y": 182,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "V",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.B",
+      "x": 356,
+      "y": 182,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "B",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.LCtrl",
+      "x": 8,
+      "y": 240,
+      "w": 72,
+      "h": 54,
+      "normal": "parts/key_72.svg",
+      "pressed": "parts/key_72_on.svg",
+      "label": {
+        "text": "CTRL",
+        "size": 16,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.LAlt",
+      "x": 84,
+      "y": 240,
+      "w": 72,
+      "h": 54,
+      "normal": "parts/key_72.svg",
+      "pressed": "parts/key_72_on.svg",
+      "label": {
+        "text": "ALT",
+        "size": 16,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.Space",
+      "x": 160,
+      "y": 240,
+      "w": 192,
+      "h": 54,
+      "normal": "parts/key_space.svg",
+      "pressed": "parts/key_space_on.svg",
+      "label": {
+        "text": "SPACE",
+        "size": 20,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.M",
+      "x": 356,
+      "y": 240,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/key.svg",
+      "pressed": "parts/key_on.svg",
+      "label": {
+        "text": "M",
+        "size": 28,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "image",
+      "x": 454,
+      "y": 38,
+      "w": 176,
+      "h": 226,
+      "src": "parts/mouse_body.svg"
+    },
+    {
+      "kind": "button",
+      "input": "mouse.left",
+      "x": 458,
+      "y": 42,
+      "w": 82,
+      "h": 100,
+      "normal": "parts/mouse_left.svg",
+      "pressed": "parts/mouse_left_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "mouse.right",
+      "x": 544,
+      "y": 42,
+      "w": 82,
+      "h": 100,
+      "normal": "parts/mouse_right.svg",
+      "pressed": "parts/mouse_right_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "mouse.wheel_up",
+      "x": 530,
+      "y": 56,
+      "w": 24,
+      "h": 20,
+      "normal": "parts/wheel_up.svg",
+      "pressed": "parts/wheel_up_on.svg",
+      "flashMs": 120
+    },
+    {
+      "kind": "button",
+      "input": "mouse.middle",
+      "x": 530,
+      "y": 79,
+      "w": 24,
+      "h": 32,
+      "normal": "parts/wheel_mid.svg",
+      "pressed": "parts/wheel_mid_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "mouse.wheel_down",
+      "x": 530,
+      "y": 114,
+      "w": 24,
+      "h": 20,
+      "normal": "parts/wheel_down.svg",
+      "pressed": "parts/wheel_down_on.svg",
+      "flashMs": 120
+    },
+    {
+      "kind": "button",
+      "input": "mouse.x2",
+      "x": 426,
+      "y": 124,
+      "w": 24,
+      "h": 46,
+      "normal": "parts/mouse_side.svg",
+      "pressed": "parts/mouse_side_on.svg",
+      "label": {
+        "text": "X2",
+        "size": 12,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "mouse.x1",
+      "x": 426,
+      "y": 176,
+      "w": 24,
+      "h": 46,
+      "normal": "parts/mouse_side.svg",
+      "pressed": "parts/mouse_side_on.svg",
+      "label": {
+        "text": "X1",
+        "size": 12,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "image",
+      "x": 494,
+      "y": 153,
+      "w": 96,
+      "h": 96,
+      "src": "parts/mouse_radar.svg"
+    },
+    {
+      "kind": "mouse_move",
+      "x": 529,
+      "y": 188,
+      "w": 26,
+      "h": 26,
+      "travel": 32,
+      "normal": "parts/mouse_ball.svg",
+      "active": "parts/mouse_ball_on.svg",
+      "tail": "parts/mouse_tail.svg"
+    }
+  ]
+}

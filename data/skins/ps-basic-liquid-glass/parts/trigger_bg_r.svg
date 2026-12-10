@@ -1,0 +1,31 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="44" viewBox="0 0 76 44">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{sheenOpacity}}" />
+      <stop offset="0.45" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bounce" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{bounceOpacity}}" />
+      <stop offset="0.4" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.95" />
+      <stop offset="0.3" stop-color="{{rim}}" stop-opacity="0.2" />
+      <stop offset="0.62" stop-color="{{rim}}" stop-opacity="0.08" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.6" />
+    </linearGradient>
+    <linearGradient id="rimIn" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.75" />
+      <stop offset="0.35" stop-color="{{rim}}" stop-opacity="0.12" />
+      <stop offset="0.65" stop-color="{{rim}}" stop-opacity="0.05" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+  <path d="M 73 40.5 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39 L 52 39 L 59 39.1 L 66 39.6 L 73 40.5 Z" fill="{{keyTint}}" fill-opacity="{{keyTintOpacity}}" />
+  <path d="M 73 40.5 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39 L 52 39 L 59 39.1 L 66 39.6 L 73 40.5 Z" fill="url(#sheen)" />
+  <path d="M 73 40.5 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39 L 52 39 L 59 39.1 L 66 39.6 L 73 40.5 Z" fill="url(#bounce)" />
+  <path d="M 73 40.5 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39 L 52 39 L 59 39.1 L 66 39.6 L 73 40.5 Z" fill="none" stroke="{{glassLight}}" stroke-width="3" stroke-opacity="{{edgeOpacity}}" />
+  <path d="M 73 40.5 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39 L 52 39 L 59 39.1 L 66 39.6 L 73 40.5 Z" fill="none" stroke="{{outline}}" stroke-width="2" stroke-opacity="{{outlineOpacity}}" />
+  <path d="M 73 40.5 L 73 13 Q 73 3 63 3 L 13 3 Q 3 3 3 13 L 3 39 L 10 39 L 17 39 L 24 39 L 31 39 L 38 39 L 45 39 L 52 39 L 59 39.1 L 66 39.6 L 73 40.5 Z" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+</svg>

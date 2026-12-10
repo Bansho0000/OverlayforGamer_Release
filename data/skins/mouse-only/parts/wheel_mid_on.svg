@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="28" viewBox="0 0 22 28">
+  <rect x="2" y="1" width="18" height="26" rx="7" ry="7" fill="{{accent}}" stroke="{{accentBorder}}" stroke-width="1.5" />
+  <line x1="6" y1="10" x2="16" y2="10" stroke="{{textOn}}" stroke-width="1.5" />
+  <line x1="6" y1="14" x2="16" y2="14" stroke="{{textOn}}" stroke-width="1.5" />
+  <line x1="6" y1="18" x2="16" y2="18" stroke="{{textOn}}" stroke-width="1.5" />
+</svg>

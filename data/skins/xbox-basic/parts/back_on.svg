@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="24" viewBox="0 0 36 24">
+  <rect x="2" y="2" width="32" height="20" rx="10" ry="10" fill="{{accent}}" stroke="{{accentBorder}}" stroke-width="2" />
+  <rect x="11" y="7" width="8" height="7" rx="1" ry="1" fill="none" stroke="{{textOn}}" stroke-width="1.5" />
+  <rect x="16" y="10" width="8" height="7" rx="1" ry="1" fill="{{accent}}" stroke="{{textOn}}" stroke-width="1.5" />
+</svg>
