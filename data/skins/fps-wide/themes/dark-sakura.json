@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・桜",
+  "vars": {
+    "bg": "#30151f",
+    "bgBorder": "#a6647c",
+    "key": "#3f222d",
+    "keyTop": "#4d303a",
+    "keyBorder": "#b37088",
+    "accent": "#ffa3c4",
+    "accentGlow": "#ffa3c4",
+    "accentBorder": "#ffe7ef",
+    "mouseBody": "#3b1f29",
+    "mouseBorder": "#b37088",
+    "wheelTrack": "#2c111c",
+    "text": "#f9f1f4",
+    "textOn": "#1a0a10"
+  }
+}

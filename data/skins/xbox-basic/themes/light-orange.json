@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・オレンジ",
+  "vars": {
+    "body": "#ffede4",
+    "bodyInner": "#fff7f2",
+    "bodyBorder": "#fe9a62",
+    "socket": "#ffd3bd",
+    "button": "#fdf9f6",
+    "buttonBorder": "#f9955d",
+    "stickCap": "#ffe0d0",
+    "stickRing": "#ed8a52",
+    "accent": "#ff7a1a",
+    "accentGlow": "#ffa676",
+    "accentBorder": "#c25800",
+    "text": "#331e12",
+    "textOn": "#1a0b04"
+  }
+}

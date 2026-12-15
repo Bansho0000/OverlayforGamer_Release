@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・ワインレッド",
+  "vars": {
+    "body": "#ffe8ea",
+    "bodyTrim": "#ffd0d5",
+    "bodyBorder": "#d76f7f",
+    "padSurface": "#f9f4f4",
+    "socket": "#ffc5cb",
+    "button": "#f9f4f4",
+    "buttonBorder": "#d16979",
+    "stickCap": "#ffd6da",
+    "stickRing": "#c45e6e",
+    "dot": "#341b1f",
+    "dotMuted": "#d66e7e",
+    "accent": "#a3123f",
+    "accentGlow": "#bf3455",
+    "accentBorder": "#650022",
+    "text": "#341b1f",
+    "textOn": "#ffffff"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・紫",
+  "vars": {
+    "bg": "#f1eaff",
+    "bgBorder": "#b988ff",
+    "key": "#f7f6fa",
+    "keyTop": "#f6f2ff",
+    "keyBorder": "#b380fc",
+    "accent": "#8a35e0",
+    "accentGlow": "#a253fc",
+    "accentBorder": "#5f00a5",
+    "text": "#261e33",
+    "textOn": "#ffffff"
+  }
+}

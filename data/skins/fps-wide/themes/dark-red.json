@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・赤",
+  "vars": {
+    "bg": "#310c0c",
+    "bgBorder": "#ab1f27",
+    "key": "#401a18",
+    "keyTop": "#502825",
+    "keyBorder": "#b92f33",
+    "accent": "#f0323c",
+    "accentGlow": "#f0323c",
+    "accentBorder": "#ff9790",
+    "mouseBody": "#3d1715",
+    "mouseBorder": "#b92f33",
+    "wheelTrack": "#2d0908",
+    "text": "#fcf1f0",
+    "textOn": "#ffffff"
+  }
+}

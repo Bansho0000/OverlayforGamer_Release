@@ -1,0 +1,23 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "オレンジ",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#ffb086",
+    "boardTint": "#733100",
+    "boardTintOpacity": "0.38",
+    "keyTint": "#733100",
+    "keyTintOpacity": "0.34",
+    "sheenOpacity": "0.22",
+    "bounceOpacity": "0.08",
+    "edgeOpacity": "0.10",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#ff7a1a",
+    "pressOpacity": "0.88",
+    "pressGlow": "#ff7a1a",
+    "pressGlowOpacity": "0.50",
+    "text": "#ffffff",
+    "textOn": "#1a0b04"
+  }
+}

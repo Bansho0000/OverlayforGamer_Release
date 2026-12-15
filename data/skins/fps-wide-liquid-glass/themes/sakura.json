@@ -1,0 +1,27 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "桜",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#ffd7e4",
+    "divider": "#ffd7e4",
+    "boardTint": "#76324e",
+    "boardTintOpacity": "0.38",
+    "keyTint": "#76324e",
+    "keyTintOpacity": "0.34",
+    "sheenOpacity": "0.22",
+    "bounceOpacity": "0.08",
+    "edgeOpacity": "0.10",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#ffa3c4",
+    "pressOpacity": "0.88",
+    "pressGlow": "#ffa3c4",
+    "pressGlowOpacity": "0.50",
+    "wheelTrack": "#000000",
+    "wheelTrackOpacity": "0.18",
+    "dividerOpacity": "0.55",
+    "text": "#ffffff",
+    "textOn": "#1a0a10"
+  }
+}

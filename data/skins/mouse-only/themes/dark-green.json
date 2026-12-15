@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・緑",
+  "vars": {
+    "bg": "#012209",
+    "bgBorder": "#0a7230",
+    "key": "#0e2f16",
+    "keyTop": "#1d3d23",
+    "keyBorder": "#1f7e3c",
+    "accent": "#17a349",
+    "accentGlow": "#17a349",
+    "accentBorder": "#7bd08c",
+    "mouseBody": "#0b2c13",
+    "mouseBorder": "#1f7e3c",
+    "wheelTrack": "#001e07",
+    "text": "#eef6ef",
+    "textOn": "#ffffff"
+  }
+}

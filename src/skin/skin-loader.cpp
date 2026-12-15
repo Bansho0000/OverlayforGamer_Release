@@ -211,6 +211,66 @@ bool check_label_length(const std::string &text, const std::string &where,
 	return true;
 }
 
+bool has_layout_json(const fs::path &dir)
+{
+	std::error_code ec;
+	const fs::path layout_path = dir / "layout.json";
+	return fs::exists(layout_path, ec) &&
+	       fs::is_regular_file(layout_path, ec);
+}
+
+// Calls fn(path) for every sub-folder of dir. Manual iteration with
+// increment(ec): a range-for would throw on errors while advancing
+// (e.g. a folder that cannot be read).
+template<typename Fn> void for_each_subdirectory(const fs::path &dir, Fn fn)
+{
+	std::error_code ec;
+	for (fs::directory_iterator it(dir, ec), end; !ec && it != end;
+	     it.increment(ec)) {
+		std::error_code entry_ec;
+		if (it->is_directory(entry_ec)) {
+			fn(it->path());
+		}
+	}
+}
+
+void add_skin(const fs::path &skin_dir, bool is_user_skin,
+	      std::unordered_map<std::string, SkinSummary> &out_map)
+{
+	const fs::path layout_path = skin_dir / "layout.json";
+	const std::string folder_name = skin_dir.filename().u8string();
+	const std::string layout_utf8 = layout_path.u8string();
+
+	SkinSummary summary;
+	summary.dir_path = skin_dir.u8string();
+	summary.is_user_skin = is_user_skin;
+
+	ObsDataGuard json(obs_data_create_from_json_file(layout_utf8.c_str()));
+	if (!json.ptr) {
+		blog(LOG_WARNING,
+		     "[overlay-for-gamer] Failed to parse layout.json: %s",
+		     layout_utf8.c_str());
+		summary.id = folder_name;
+		summary.name = folder_name;
+		summary.type = SkinType::Unknown;
+		summary.has_parse_error = true;
+	} else {
+		summary.id = get_string_field(json.ptr, "id",
+					      folder_name.c_str());
+		summary.name = get_string_field(json.ptr, "name",
+						summary.id.c_str());
+		summary.type = parse_skin_type(
+			obs_data_get_string(json.ptr, "type"));
+	}
+
+	out_map[summary.id] = std::move(summary);
+}
+
+// Finds skins up to two folders deep:
+//   <base>/<skin>/layout.json
+//   <base>/<group>/<skin>/layout.json  (e.g. a skin pack folder copied as-is)
+// A folder that has its own layout.json is a skin; its sub-folders are not
+// searched. Deeper folders are not searched, to keep the scan cheap.
 void scan_skins_directory(const std::string &base_dir, bool is_user_skin,
 			  std::unordered_map<std::string, SkinSummary> &out_map)
 {
@@ -224,52 +284,17 @@ void scan_skins_directory(const std::string &base_dir, bool is_user_skin,
 		return;
 	}
 
-	// Manual iteration with increment(ec): a range-for would throw on
-	// errors while advancing (e.g. a folder that cannot be read).
-	for (fs::directory_iterator it(root, ec), end; !ec && it != end;
-	     it.increment(ec)) {
-		const fs::directory_entry &entry = *it;
-		std::error_code entry_ec;
-		if (!entry.is_directory(entry_ec)) {
-			continue;
+	for_each_subdirectory(root, [&](const fs::path &dir) {
+		if (has_layout_json(dir)) {
+			add_skin(dir, is_user_skin, out_map);
+			return;
 		}
-
-		const fs::path skin_dir = entry.path();
-		const fs::path layout_path = skin_dir / "layout.json";
-		std::error_code file_ec;
-		if (!fs::exists(layout_path, file_ec) ||
-		    !fs::is_regular_file(layout_path, file_ec)) {
-			continue;
-		}
-
-		const std::string folder_name = skin_dir.filename().u8string();
-		const std::string layout_utf8 = layout_path.u8string();
-
-		SkinSummary summary;
-		summary.dir_path = skin_dir.u8string();
-		summary.is_user_skin = is_user_skin;
-
-		ObsDataGuard json(
-			obs_data_create_from_json_file(layout_utf8.c_str()));
-		if (!json.ptr) {
-			blog(LOG_WARNING,
-			     "[overlay-for-gamer] Failed to parse layout.json: %s",
-			     layout_utf8.c_str());
-			summary.id = folder_name;
-			summary.name = folder_name;
-			summary.type = SkinType::Unknown;
-			summary.has_parse_error = true;
-		} else {
-			summary.id = get_string_field(json.ptr, "id",
-						      folder_name.c_str());
-			summary.name = get_string_field(json.ptr, "name",
-							summary.id.c_str());
-			summary.type = parse_skin_type(
-				obs_data_get_string(json.ptr, "type"));
-		}
-
-		out_map[summary.id] = std::move(summary);
-	}
+		for_each_subdirectory(dir, [&](const fs::path &sub) {
+			if (has_layout_json(sub)) {
+				add_skin(sub, is_user_skin, out_map);
+			}
+		});
+	});
 }
 
 } // namespace

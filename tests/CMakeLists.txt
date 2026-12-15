@@ -59,3 +59,13 @@ add_test(
   NAME test-mouse-motion-logic
   COMMAND test-mouse-motion-logic
 )
+
+add_executable(test-display-name-logic test-display-name-logic.cpp)
+
+target_compile_features(test-display-name-logic PRIVATE cxx_std_17)
+target_link_libraries(test-display-name-logic PRIVATE ofg-logic)
+
+add_test(
+  NAME test-display-name-logic
+  COMMAND test-display-name-logic
+)

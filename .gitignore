@@ -14,6 +14,11 @@
 .idea/
 CMakeUserPresets.json
 
+# Generated promo images (dev/tools/promo/make-promo-images.py)
+/dev/promo/output/
+# Fonts downloaded by dev/tools/promo/lettering.py
+/dev/promo/fonts/
+
 # OS files
 .DS_Store
 Thumbs.db

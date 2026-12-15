@@ -45,6 +45,8 @@ include(helpers)
 add_library(
   ofg-logic
   STATIC
+    src/logic/display-name-logic.hpp
+    src/logic/display-name-logic.cpp
     src/logic/input-history-logic.hpp
     src/logic/input-history-logic.cpp
     src/logic/mouse-motion-logic.hpp

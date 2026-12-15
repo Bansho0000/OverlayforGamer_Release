@@ -1,0 +1,16 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・黄",
+  "vars": {
+    "bg": "#faf5de",
+    "bgBorder": "#eed564",
+    "key": "#fefdf8",
+    "keyTop": "#fefbec",
+    "keyBorder": "#e7cf5d",
+    "accent": "#ffdc1e",
+    "accentGlow": "#ffdd2f",
+    "accentBorder": "#ccaf00",
+    "text": "#28230a",
+    "textOn": "#130f02"
+  }
+}

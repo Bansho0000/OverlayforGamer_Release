@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・水色",
+  "vars": {
+    "body": "#042b3d",
+    "bodyTrim": "#002030",
+    "bodyBorder": "#338bb5",
+    "padSurface": "#14394b",
+    "socket": "#001f2e",
+    "button": "#173c4f",
+    "buttonBorder": "#3f95bf",
+    "stickCap": "#214659",
+    "stickRing": "#469bc6",
+    "dot": "#edf5fa",
+    "dotMuted": "#479dc7",
+    "accent": "#4fc6ff",
+    "accentGlow": "#4fc6ff",
+    "accentBorder": "#d7f1ff",
+    "text": "#edf5fa",
+    "textOn": "#02111a"
+  }
+}

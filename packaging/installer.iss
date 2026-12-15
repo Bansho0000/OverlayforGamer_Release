@@ -50,7 +50,8 @@ AppSupportURL={#AppURL}/issues
 AppUpdatesURL={#AppURL}/releases
 VersionInfoVersion={#AppVersion}
 
-; OBS Studio 32 以降がプラグインを探す場所に固定する（ユーザーに選ばせない）
+; OBS Studio がプラグインを探す場所に固定する（ユーザーに選ばせない）
+; DLL は {app} の直下に入る（OBS 33 以降の形式）。旧形式の {app}\bin は [InstallDelete] で消す
 DefaultDirName={commonappdata}\obs-studio\plugins\{#PluginName}
 DisableDirPage=yes
 UsePreviousAppDir=no

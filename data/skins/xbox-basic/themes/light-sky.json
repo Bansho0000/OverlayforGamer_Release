@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・水色",
+  "vars": {
+    "body": "#e5f5ff",
+    "bodyInner": "#f3fbff",
+    "bodyBorder": "#7acaf5",
+    "socket": "#bae6ff",
+    "button": "#f7fbfe",
+    "buttonBorder": "#75c5ef",
+    "stickCap": "#cfeeff",
+    "stickRing": "#6abae4",
+    "accent": "#4fc6ff",
+    "accentGlow": "#9cdcff",
+    "accentBorder": "#0199d0",
+    "text": "#112732",
+    "textOn": "#02111a"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・マゼンタ",
+  "vars": {
+    "bg": "#2e0d1e",
+    "bgBorder": "#aa146c",
+    "key": "#3e1a2b",
+    "keyTop": "#4c2839",
+    "keyBorder": "#b72778",
+    "accent": "#f0269c",
+    "accentGlow": "#f0269c",
+    "accentBorder": "#ff98c7",
+    "mouseBody": "#3a1728",
+    "mouseBorder": "#b72778",
+    "wheelTrack": "#2a091a",
+    "text": "#fbf1f4",
+    "textOn": "#ffffff"
+  }
+}

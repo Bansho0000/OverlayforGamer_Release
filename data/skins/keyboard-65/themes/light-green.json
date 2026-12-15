@@ -1,0 +1,16 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・緑",
+  "vars": {
+    "bg": "#e3f6e5",
+    "bgBorder": "#72c783",
+    "key": "#f5f9f6",
+    "keyTop": "#edfaef",
+    "keyBorder": "#6cc17d",
+    "accent": "#17a349",
+    "accentGlow": "#3ebd61",
+    "accentBorder": "#00742f",
+    "text": "#142818",
+    "textOn": "#ffffff"
+  }
+}

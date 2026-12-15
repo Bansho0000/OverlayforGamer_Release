@@ -1,0 +1,16 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・赤",
+  "vars": {
+    "bg": "#ffeae8",
+    "bgBorder": "#ff8882",
+    "key": "#fcf6f6",
+    "keyTop": "#fff2f1",
+    "keyBorder": "#ff7c76",
+    "accent": "#f0323c",
+    "accentGlow": "#ff6562",
+    "accentBorder": "#b3001d",
+    "text": "#341b19",
+    "textOn": "#ffffff"
+  }
+}

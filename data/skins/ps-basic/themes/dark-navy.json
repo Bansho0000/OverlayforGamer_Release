@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・紺",
+  "vars": {
+    "body": "#151e3b",
+    "bodyTrim": "#0c1430",
+    "bodyBorder": "#3d5294",
+    "padSurface": "#222c4a",
+    "socket": "#0b132f",
+    "button": "#252f4d",
+    "buttonBorder": "#465c9f",
+    "stickCap": "#2d3857",
+    "stickRing": "#4c62a5",
+    "dot": "#f0f4fc",
+    "dotMuted": "#4d63a7",
+    "accent": "#425cb3",
+    "accentGlow": "#425cb3",
+    "accentBorder": "#778fd4",
+    "text": "#f0f4fc",
+    "textOn": "#ffffff"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・オレンジ",
+  "vars": {
+    "body": "#3d1b08",
+    "bodyTrim": "#311100",
+    "bodyBorder": "#ba5813",
+    "padSurface": "#4c2916",
+    "socket": "#2f1000",
+    "button": "#4f2c19",
+    "buttonBorder": "#c56222",
+    "stickCap": "#593522",
+    "stickRing": "#cc682a",
+    "dot": "#fbf2ed",
+    "dotMuted": "#cd6a2c",
+    "accent": "#ff7a1a",
+    "accentGlow": "#ff7a1a",
+    "accentBorder": "#ffccb2",
+    "text": "#fbf2ed",
+    "textOn": "#1a0b04"
+  }
+}

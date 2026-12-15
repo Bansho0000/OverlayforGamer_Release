@@ -1,0 +1,23 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ミント",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#92fed7",
+    "boardTint": "#005c44",
+    "boardTintOpacity": "0.38",
+    "keyTint": "#005c44",
+    "keyTintOpacity": "0.34",
+    "sheenOpacity": "0.22",
+    "bounceOpacity": "0.08",
+    "edgeOpacity": "0.10",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#58e0b4",
+    "pressOpacity": "0.88",
+    "pressGlow": "#58e0b4",
+    "pressGlowOpacity": "0.50",
+    "text": "#ffffff",
+    "textOn": "#02140d"
+  }
+}

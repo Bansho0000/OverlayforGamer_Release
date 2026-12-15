@@ -458,6 +458,10 @@ ButtonBindings default_bindings(ControlMode mode)
 			HistoryAction::MK;
 		bindings[static_cast<size_t>(PadButton::RT)] =
 			HistoryAction::HK;
+		bindings[static_cast<size_t>(PadButton::LB)] =
+			HistoryAction::DI;
+		bindings[static_cast<size_t>(PadButton::LT)] =
+			HistoryAction::DP;
 	} else {
 		bindings[static_cast<size_t>(PadButton::West)] =
 			HistoryAction::L;
@@ -469,6 +473,12 @@ ButtonBindings default_bindings(ControlMode mode)
 			HistoryAction::H;
 		bindings[static_cast<size_t>(PadButton::RT)] =
 			HistoryAction::AUTO;
+		bindings[static_cast<size_t>(PadButton::RB)] =
+			HistoryAction::DP;
+		bindings[static_cast<size_t>(PadButton::LB)] =
+			HistoryAction::DI;
+		bindings[static_cast<size_t>(PadButton::LT)] =
+			HistoryAction::THROW;
 	}
 
 	return bindings;

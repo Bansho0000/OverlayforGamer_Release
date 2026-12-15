@@ -150,8 +150,10 @@ function Add-PackageEntry {
 Add-PackageEntry -SourcePath $ReadmePath -EntryName "README.txt"
 Add-PackageEntry -SourcePath $LicensePath -EntryName "LICENSE.txt"
 
-# プラグイン DLL
-Add-PackageEntry -SourcePath $DllPath -EntryName "$PluginName/bin/64bit/$PluginName.dll"
+# プラグイン DLL：OBS 33 以降の置き場所（プラグインフォルダの直下）。
+# 旧形式の bin/64bit に置くと、プラグイン管理で「Legacy」と表示され、将来の OBS で読み込まれなくなる。
+# 参考：https://obsproject.com/kb/legacy-plugin-locations
+Add-PackageEntry -SourcePath $DllPath -EntryName "$PluginName/$PluginName.dll"
 
 # 言語ファイル
 foreach ($localeFile in $LocaleFiles) {

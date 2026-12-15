@@ -206,11 +206,11 @@ void test_key_conversions_and_defaults()
 			    HistoryAction::HK,
 		    "Classic default RT=HK");
 	expect_true(classic[static_cast<size_t>(PadButton::LB)] ==
-			    HistoryAction::None,
-		    "Classic default LB=None");
+			    HistoryAction::DI,
+		    "Classic default LB=DI");
 	expect_true(classic[static_cast<size_t>(PadButton::LT)] ==
-			    HistoryAction::None,
-		    "Classic default LT=None");
+			    HistoryAction::DP,
+		    "Classic default LT=DP");
 	expect_true(classic[static_cast<size_t>(PadButton::L3)] ==
 			    HistoryAction::None,
 		    "Classic default L3=None");
@@ -236,14 +236,14 @@ void test_key_conversions_and_defaults()
 			    HistoryAction::AUTO,
 		    "Modern default RT=AUTO");
 	expect_true(modern[static_cast<size_t>(PadButton::RB)] ==
-			    HistoryAction::None,
-		    "Modern default RB=None");
+			    HistoryAction::DP,
+		    "Modern default RB=DP");
 	expect_true(modern[static_cast<size_t>(PadButton::LB)] ==
-			    HistoryAction::None,
-		    "Modern default LB=None");
+			    HistoryAction::DI,
+		    "Modern default LB=DI");
 	expect_true(modern[static_cast<size_t>(PadButton::LT)] ==
-			    HistoryAction::None,
-		    "Modern default LT=None");
+			    HistoryAction::THROW,
+		    "Modern default LT=THROW");
 	expect_true(modern[static_cast<size_t>(PadButton::L3)] ==
 			    HistoryAction::None,
 		    "Modern default L3=None");
@@ -253,19 +253,20 @@ void test_key_conversions_and_defaults()
 
 	// Separate storage when switching control mode
 	HistoryConfig cfg;
-	cfg.set_binding(ControlMode::Classic, PadButton::LB, HistoryAction::DI);
+	cfg.set_binding(ControlMode::Classic, PadButton::LB,
+			HistoryAction::THROW);
 	cfg.set_binding(ControlMode::Modern, PadButton::LB, HistoryAction::DP);
 	cfg.control_mode = ControlMode::Classic;
-	expect_true(cfg.binding_for(PadButton::LB) == HistoryAction::DI,
+	expect_true(cfg.binding_for(PadButton::LB) == HistoryAction::THROW,
 		    "Classic LB preserved");
 	cfg.control_mode = ControlMode::Modern;
 	expect_true(cfg.binding_for(PadButton::LB) == HistoryAction::DP,
 		    "Modern LB preserved");
 	cfg.reset_bindings(ControlMode::Modern);
-	expect_true(cfg.binding_for(PadButton::LB) == HistoryAction::None,
-		    "Modern reset clears LB");
-	cfg.control_mode = ControlMode::Classic;
 	expect_true(cfg.binding_for(PadButton::LB) == HistoryAction::DI,
+		    "Modern reset restores LB to default DI");
+	cfg.control_mode = ControlMode::Classic;
+	expect_true(cfg.binding_for(PadButton::LB) == HistoryAction::THROW,
 		    "Resetting Modern does not touch Classic");
 }
 
@@ -386,9 +387,7 @@ void test_hide_neutral_setting()
 void test_unassigned_buttons_ignored()
 {
 	InputHistoryEngine engine;
-	// In Classic defaults, LB/LT/L3/R3 are None
-	engine.on_button_pressed(PadButton::LB, 100);
-	engine.on_button_pressed(PadButton::LT, 110);
+	// In Classic defaults, L3/R3 are None
 	engine.on_button_pressed(PadButton::L3, 120);
 	engine.on_button_pressed(PadButton::R3, 130);
 	expect_true(engine.entries().empty(),
@@ -396,7 +395,7 @@ void test_unassigned_buttons_ignored()
 
 	// Also ignored during combine window of an existing entry
 	engine.on_direction_changed(Direction::Up, 200);
-	engine.on_button_pressed(PadButton::LB, 205);
+	engine.on_button_pressed(PadButton::L3, 205);
 	expect_true(engine.entries().size() == 1 &&
 			    engine.entries()[0].buttons.empty(),
 		    "unassigned button ignored during combine window");

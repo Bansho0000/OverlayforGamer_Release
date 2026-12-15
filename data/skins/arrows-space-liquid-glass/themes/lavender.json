@@ -1,0 +1,23 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ラベンダー",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#d6c7ff",
+    "boardTint": "#503b7b",
+    "boardTintOpacity": "0.38",
+    "keyTint": "#503b7b",
+    "keyTintOpacity": "0.34",
+    "sheenOpacity": "0.22",
+    "bounceOpacity": "0.08",
+    "edgeOpacity": "0.10",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#b9a0f5",
+    "pressOpacity": "0.88",
+    "pressGlow": "#b9a0f5",
+    "pressGlowOpacity": "0.50",
+    "text": "#ffffff",
+    "textOn": "#110c1b"
+  }
+}

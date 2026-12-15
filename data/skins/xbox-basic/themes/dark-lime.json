@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・黄緑",
+  "vars": {
+    "body": "#20300c",
+    "bodyInner": "#2a3b17",
+    "bodyBorder": "#65980d",
+    "socket": "#152402",
+    "button": "#2e3f1c",
+    "buttonBorder": "#6ea11f",
+    "stickCap": "#374724",
+    "stickRing": "#73a627",
+    "accent": "#97dc28",
+    "accentGlow": "#97dc28",
+    "accentBorder": "#d5ffa8",
+    "text": "#f1f5ed",
+    "textOn": "#0b1204"
+  }
+}

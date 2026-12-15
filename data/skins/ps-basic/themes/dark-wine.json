@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・ワインレッド",
+  "vars": {
+    "body": "#381219",
+    "bodyTrim": "#2c080f",
+    "bodyBorder": "#932d43",
+    "padSurface": "#472026",
+    "socket": "#2b070e",
+    "button": "#4a2329",
+    "buttonBorder": "#9e374c",
+    "stickCap": "#542c32",
+    "stickRing": "#a43d51",
+    "dot": "#fcf1f2",
+    "dotMuted": "#a63f53",
+    "accent": "#b02349",
+    "accentGlow": "#b02349",
+    "accentBorder": "#d66d7d",
+    "text": "#fcf1f2",
+    "textOn": "#ffffff"
+  }
+}

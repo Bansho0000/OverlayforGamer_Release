@@ -21,6 +21,7 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 #include "sources/input-overlay-source.hpp"
 
 #include "input/input-manager.hpp"
+#include "logic/display-name-logic.hpp"
 #include "logic/mouse-motion-logic.hpp"
 #include "skin/loaded-skin.hpp"
 #include "skin/skin-loader.hpp"
@@ -226,9 +227,12 @@ void populate_skin_list_property(obs_property_t *skin_prop,
 				 const std::string &current_skin_id)
 {
 	obs_property_list_clear(skin_prop);
+	const std::string locale = obs_get_locale();
 	bool found = false;
 	for (const auto &s : skins) {
-		obs_property_list_add_string(skin_prop, s.name.c_str(),
+		const std::string label =
+			skin_display_name(s.id, s.name, locale);
+		obs_property_list_add_string(skin_prop, label.c_str(),
 					     s.id.c_str());
 		if (s.id == current_skin_id) {
 			found = true;
@@ -255,9 +259,12 @@ void populate_theme_list_property(obs_property_t *theme_prop,
 		return;
 	}
 
+	const std::string locale = obs_get_locale();
 	bool found = false;
 	for (const auto &t : themes) {
-		obs_property_list_add_string(theme_prop, t.name.c_str(),
+		const std::string label =
+			theme_display_name(t.id, t.name, locale);
+		obs_property_list_add_string(theme_prop, label.c_str(),
 					     t.id.c_str());
 		if (t.id == current_theme_id) {
 			found = true;

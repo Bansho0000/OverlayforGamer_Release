@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・水色",
+  "vars": {
+    "bg": "#e5f5ff",
+    "bgBorder": "#80d1fc",
+    "key": "#f7fbfe",
+    "keyTop": "#f1faff",
+    "keyBorder": "#7acaf5",
+    "accent": "#4fc6ff",
+    "accentGlow": "#9cdcff",
+    "accentBorder": "#0199d0",
+    "mouseBody": "#f3fbff",
+    "mouseBorder": "#7acaf5",
+    "wheelTrack": "#c6eaff",
+    "text": "#102631",
+    "textOn": "#02111a"
+  }
+}

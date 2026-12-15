@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・水色",
+  "vars": {
+    "body": "#e7f6ff",
+    "bodyTrim": "#c4eaff",
+    "bodyBorder": "#78c9f3",
+    "padSurface": "#f7fbfe",
+    "socket": "#b3e4ff",
+    "button": "#f7fbfe",
+    "buttonBorder": "#72c3ed",
+    "stickCap": "#cdedff",
+    "stickRing": "#66b7e1",
+    "dot": "#112732",
+    "dotMuted": "#77c8f2",
+    "accent": "#4fc6ff",
+    "accentGlow": "#9cdcff",
+    "accentBorder": "#0199d0",
+    "text": "#112732",
+    "textOn": "#02111a"
+  }
+}

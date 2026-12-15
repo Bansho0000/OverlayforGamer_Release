@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・緑",
+  "vars": {
+    "body": "#092b12",
+    "bodyTrim": "#002008",
+    "bodyBorder": "#1e7d3b",
+    "padSurface": "#18391f",
+    "socket": "#001f07",
+    "button": "#1b3c22",
+    "buttonBorder": "#2b8845",
+    "stickCap": "#25462b",
+    "stickRing": "#338e4a",
+    "dot": "#eef6ef",
+    "dotMuted": "#348f4c",
+    "accent": "#17a349",
+    "accentGlow": "#17a349",
+    "accentBorder": "#7bd08c",
+    "text": "#eef6ef",
+    "textOn": "#ffffff"
+  }
+}

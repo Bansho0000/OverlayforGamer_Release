@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・桜",
+  "vars": {
+    "body": "#3a1e28",
+    "bodyTrim": "#2f141e",
+    "bodyBorder": "#b26f87",
+    "padSurface": "#492b36",
+    "socket": "#2d131d",
+    "button": "#4c2e39",
+    "buttonBorder": "#bd7991",
+    "stickCap": "#563842",
+    "stickRing": "#c37f97",
+    "dot": "#f9f1f4",
+    "dotMuted": "#c58098",
+    "accent": "#ffa3c4",
+    "accentGlow": "#ffa3c4",
+    "accentBorder": "#ffe7ef",
+    "text": "#f9f1f4",
+    "textOn": "#1a0a10"
+  }
+}

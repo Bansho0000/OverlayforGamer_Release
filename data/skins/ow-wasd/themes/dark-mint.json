@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・ミント",
+  "vars": {
+    "bg": "#00261b",
+    "bgBorder": "#279070",
+    "key": "#073527",
+    "keyTop": "#184335",
+    "keyBorder": "#379c7c",
+    "accent": "#58e0b4",
+    "accentGlow": "#58e0b4",
+    "accentBorder": "#bfffe5",
+    "mouseBody": "#043224",
+    "mouseBorder": "#379c7c",
+    "wheelTrack": "#002217",
+    "text": "#edf6f2",
+    "textOn": "#02140d"
+  }
+}
