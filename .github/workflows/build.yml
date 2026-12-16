@@ -1,0 +1,182 @@
+# Overlay for Gamer — GitHub Actions build (and SignPath code signing)
+# Copyright (C) 2026 Overlay for Gamer
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along
+# with this program; if not, write to the Free Software Foundation, Inc.,
+# 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+#
+# This file is copied to .github/workflows/build.yml of the public repository
+# by sync-public-repo.py.
+#
+# - Every push / pull request: build, run unit tests, make the zip and setup.exe.
+# - Tag "v*" push: the same, then create a DRAFT GitHub release with the files.
+# - Code signing with SignPath runs only on tag pushes, and only after the
+#   repository variable SIGNPATH_ENABLED is set to "true".
+#   Required settings (Settings > Secrets and variables > Actions):
+#     secret   SIGNPATH_API_TOKEN
+#     variable SIGNPATH_ENABLED                  = true
+#     variable SIGNPATH_ORGANIZATION_ID
+#     variable SIGNPATH_PROJECT_SLUG
+#     variable SIGNPATH_SIGNING_POLICY_SLUG
+#     variable SIGNPATH_DLL_CONFIG_SLUG          (artifact configuration for the DLL)
+#     variable SIGNPATH_SETUP_CONFIG_SLUG        (artifact configuration for setup.exe)
+
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PLUGIN_NAME: overlay-for-gamer
+  BUILD_CONFIG: RelWithDebInfo
+
+jobs:
+  build:
+    runs-on: windows-2022
+    permissions:
+      contents: write   # only used to create the draft release on tag pushes
+    env:
+      SIGN: ${{ vars.SIGNPATH_ENABLED == 'true' && startsWith(github.ref, 'refs/tags/v') }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read version from buildspec.json
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content buildspec.json -Raw | ConvertFrom-Json).version
+          "version=$version" >> $env:GITHUB_OUTPUT
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            $tag = $env:GITHUB_REF -replace '^refs/tags/v', ''
+            if ($tag -ne $version) {
+              throw "Tag v$tag does not match buildspec.json version $version"
+            }
+          }
+
+      - name: Cache OBS dependencies
+        uses: actions/cache@v4
+        with:
+          path: .deps
+          key: obs-deps-windows-x64-${{ hashFiles('buildspec.json') }}
+
+      - name: Configure
+        run: cmake --preset windows-x64
+
+      - name: Build
+        run: cmake --build --preset windows-x64 --config ${{ env.BUILD_CONFIG }}
+
+      - name: Test
+        run: ctest --test-dir build_x64 -C ${{ env.BUILD_CONFIG }} --output-on-failure
+
+      # ---- Sign the plugin DLL (tag pushes only, after SignPath is set up) ----
+      - name: Upload unsigned DLL
+        id: upload-unsigned-dll
+        if: env.SIGN == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-dll
+          path: build_x64/${{ env.BUILD_CONFIG }}/${{ env.PLUGIN_NAME }}.dll
+          if-no-files-found: error
+
+      - name: Sign DLL with SignPath
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_DLL_CONFIG_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned-dll.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 7200
+          output-artifact-directory: signed-dll
+
+      - name: Use the signed DLL for packaging
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: |
+          Copy-Item "signed-dll/$env:PLUGIN_NAME.dll" "build_x64/$env:BUILD_CONFIG/$env:PLUGIN_NAME.dll" -Force
+          $sig = Get-AuthenticodeSignature "build_x64/$env:BUILD_CONFIG/$env:PLUGIN_NAME.dll"
+          Write-Host "Signature status: $($sig.Status) / $($sig.SignerCertificate.Subject)"
+          if ($sig.Status -ne 'Valid') { throw "The DLL is not validly signed." }
+
+      # ---- Make the zip and setup.exe ----
+      - name: Install Inno Setup if missing
+        shell: pwsh
+        run: |
+          $paths = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe")
+          if (-not ($paths | Where-Object { Test-Path $_ })) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Package
+        shell: pwsh
+        run: ./packaging/package-windows.ps1 -Config $env:BUILD_CONFIG -OutputDir dist
+
+      # ---- Sign setup.exe (tag pushes only, after SignPath is set up) ----
+      - name: Upload unsigned setup.exe
+        id: upload-unsigned-setup
+        if: env.SIGN == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-setup
+          path: dist/${{ env.PLUGIN_NAME }}-${{ steps.version.outputs.version }}-windows-setup.exe
+          if-no-files-found: error
+
+      - name: Sign setup.exe with SignPath
+        if: env.SIGN == 'true'
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_SETUP_CONFIG_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned-setup.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 7200
+          output-artifact-directory: signed-setup
+
+      - name: Use the signed setup.exe
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: |
+          $name = "$env:PLUGIN_NAME-${{ steps.version.outputs.version }}-windows-setup.exe"
+          Copy-Item "signed-setup/$name" "dist/$name" -Force
+          $sig = Get-AuthenticodeSignature "dist/$name"
+          Write-Host "Signature status: $($sig.Status) / $($sig.SignerCertificate.Subject)"
+          if ($sig.Status -ne 'Valid') { throw "setup.exe is not validly signed." }
+
+      # ---- Results ----
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PLUGIN_NAME }}-${{ steps.version.outputs.version }}-windows
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Create draft release (tag pushes only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          files: dist/*

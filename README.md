@@ -55,7 +55,7 @@ OBS Studio が起動していたら終了してください。
 3. 中にある `overlay-for-gamer` フォルダを、`C:\ProgramData\obs-studio\plugins\` にコピーします。
    - `ProgramData` は隠しフォルダです。エクスプローラーのアドレスバーにこのパスを貼り付けて Enter を押すと開けます。
    - `plugins` フォルダがなければ、自分で作ってください。
-4. `C:\ProgramData\obs-studio\plugins\overlay-for-gamer\bin\64bit\overlay-for-gamer.dll` があれば正しく入っています。
+4. `C:\ProgramData\obs-studio\plugins\overlay-for-gamer\overlay-for-gamer.dll` があれば正しく入っています。
 
 </sub>
 </details>
@@ -80,7 +80,9 @@ OBS Studio が起動していたら終了してください。
 | `ps-basic` / `ps-basic-liquid-glass` | PlayStation 風のパッド（通常版／透過版） |
 | `history-basic` | 入力履歴用（方向の矢印とボタン） |
 
-色は、プロパティの「カラー」で変えられます。
+色は、プロパティの「カラー」で変えられます。入力履歴用を除くスキンには、次の 16 色があります（通常版はダークとライト、透過版は 1 種類ずつ）。
+
+赤・ワインレッド・オレンジ・ゴールド・黄・黄緑・緑・ミント・水色・青・紺・紫・ラベンダー・桜・マゼンタ・銀
 
 ### 大きさの変え方
 
@@ -106,6 +108,7 @@ OBS Studio が起動していたら終了してください。
 2. 「**スキンフォルダを開く**」を押します。
    （場所：`%APPDATA%\obs-studio\plugin_config\overlay-for-gamer\skins\`）
 3. 開いたフォルダに、スキンのフォルダ（中に `layout.json` が入っているもの）をコピーします。
+   スキンがいくつも入ったフォルダ（スキンパックを展開したフォルダなど）は、フォルダごと入れても大丈夫です（2 段下まで探します）。
 4. 「**スキンを再読み込み**」を押すと、「スキン」の一覧に出てきます。OBS を再起動する必要はありません。
 
 スキンの作り方は [スキン作成ガイド](Docs/skin-guide.md) を見てください。
@@ -130,7 +133,7 @@ zip で入れた場合も、そのまま `setup.exe` を実行すれば入れ替
 
 ### 「＋」の一覧に Overlay for Gamer が出てこない
 
-- フォルダの場所を確認してください。`C:\ProgramData\obs-studio\plugins\overlay-for-gamer\bin\64bit\overlay-for-gamer.dll` にファイルがあれば正しい場所です。
+- フォルダの場所を確認してください。`C:\ProgramData\obs-studio\plugins\overlay-for-gamer\overlay-for-gamer.dll` にファイルがあれば正しい場所です。
 - zip から手で入れた場合は、`overlay-for-gamer` フォルダの中に、もう一つ `overlay-for-gamer` フォルダができていないか確認してください（展開したときによく起きます）。迷ったら `setup.exe` で入れ直すのが確実です。
 - OBS のバージョンが 33 以降か確認してください（OBS のメニュー「ヘルプ」→「バージョン情報」）。
 
@@ -155,6 +158,21 @@ Steam を起動していると、同じパッドが 2 台として見つかる�
 - OBS のバージョン
 - 何をしたら、何が起きたか
 - OBS のログ（OBS のメニュー「ヘルプ」→「ログファイル」→「現在のログファイルをアップロード」で出る URL）
+
+## Code signing policy（コード署名ポリシー）
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- Committers and reviewers: [Bansho0000](https://github.com/Bansho0000)
+- Approvers: [Bansho0000](https://github.com/Bansho0000)
+
+署名するのは、このリポジトリのソースコードから GitHub Actions で自動ビルドしたファイルだけです。リリースごとに、承認者が内容を確認してから署名します。
+
+### Privacy policy（プライバシーポリシー）
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
+このプラグインは通信を一切行いません。押したキーやボタンを記録したり、外部に送ったりすることもありません。
 
 ## ライセンス
 
