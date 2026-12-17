@@ -170,14 +170,14 @@ InputManager::~InputManager() = default;
 void InputManager::shutdown()
 {
 	std::lock_guard<std::mutex> lock(lifecycle_mutex_);
-	if (ref_count_ != 0 || gamepad_ref_count_ != 0) {
+	if (ref_count_ != 0 || gamepad_uses_.count() != 0) {
 		blog(LOG_WARNING,
 		     "[overlay-for-gamer] shutdown with %u source(s) still holding input (gamepad: %u)",
 		     static_cast<unsigned int>(ref_count_),
-		     static_cast<unsigned int>(gamepad_ref_count_));
+		     static_cast<unsigned int>(gamepad_uses_.count()));
 	}
 	ref_count_ = 0;
-	gamepad_ref_count_ = 0;
+	gamepad_uses_.reset();
 	gamepad_thread_.stop();
 	raw_input_thread_.stop();
 
@@ -272,18 +272,14 @@ void InputManager::release()
 void InputManager::acquire_gamepad()
 {
 	std::lock_guard<std::mutex> lock(lifecycle_mutex_);
-	++gamepad_ref_count_;
+	gamepad_uses_.add();
 	start_gamepad_locked();
 }
 
 void InputManager::release_gamepad()
 {
 	std::lock_guard<std::mutex> lock(lifecycle_mutex_);
-	if (gamepad_ref_count_ == 0) {
-		return;
-	}
-	--gamepad_ref_count_;
-	if (gamepad_ref_count_ == 0) {
+	if (gamepad_uses_.remove()) {
 		gamepad_thread_.stop();
 		std::lock_guard<std::mutex> state_lock(state_mutex_);
 		state_.clear_gamepads();

@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "name": "Gamepad Buttons",
+  "device": "gamepad",
+  "width": 480,
+  "height": 240,
+  "elements": [
+    { "id": "lt", "type": "button", "input": "pad.lt", "label": "LT", "x": 24, "y": 8, "width": 88, "height": 40 },
+    { "id": "rt", "type": "button", "input": "pad.rt", "label": "RT", "x": 368, "y": 8, "width": 88, "height": 40 },
+    { "id": "lb", "type": "button", "input": "pad.lb", "label": "LB", "x": 24, "y": 56, "width": 88, "height": 40 },
+    { "id": "rb", "type": "button", "input": "pad.rb", "label": "RB", "x": 368, "y": 56, "width": 88, "height": 40 },
+    { "id": "back", "type": "button", "input": "pad.back", "label": "BACK", "x": 168, "y": 64, "width": 56, "height": 32 },
+    { "id": "start", "type": "button", "input": "pad.start", "label": "START", "x": 256, "y": 64, "width": 56, "height": 32 },
+    { "id": "guide", "type": "button", "input": "pad.guide", "label": "HOME", "x": 216, "y": 104, "width": 48, "height": 48 },
+    { "id": "dpad-up", "type": "button", "input": "pad.dpad_up", "label": "↑", "x": 64, "y": 112, "width": 40, "height": 40 },
+    { "id": "dpad-left", "type": "button", "input": "pad.dpad_left", "label": "←", "x": 24, "y": 152, "width": 40, "height": 40 },
+    { "id": "dpad-right", "type": "button", "input": "pad.dpad_right", "label": "→", "x": 104, "y": 152, "width": 40, "height": 40 },
+    { "id": "dpad-down", "type": "button", "input": "pad.dpad_down", "label": "↓", "x": 64, "y": 192, "width": 40, "height": 40 },
+    { "id": "north", "type": "button", "input": "pad.north", "label": "Y", "x": 376, "y": 112, "width": 40, "height": 40 },
+    { "id": "west", "type": "button", "input": "pad.west", "label": "X", "x": 336, "y": 152, "width": 40, "height": 40 },
+    { "id": "east", "type": "button", "input": "pad.east", "label": "B", "x": 416, "y": 152, "width": 40, "height": 40 },
+    { "id": "south", "type": "button", "input": "pad.south", "label": "A", "x": 376, "y": 192, "width": 40, "height": 40 },
+    { "id": "l3", "type": "button", "input": "pad.l3", "label": "L3", "x": 152, "y": 168, "width": 64, "height": 64 },
+    { "id": "r3", "type": "button", "input": "pad.r3", "label": "R3", "x": 264, "y": 168, "width": 64, "height": 64 }
+  ]
+}

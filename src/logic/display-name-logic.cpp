@@ -43,6 +43,8 @@ constexpr Shape kShapes[] = {
 	{"mouse-only", "Mouse Only"},
 	{"ps-basic", "Gamepad Layout 1"},
 	{"xbox-basic", "Gamepad Layout 2"},
+	{"leverless", "Leverless"},
+	{"arcade-stick", "Arcade Stick"},
 	{"history-basic", "Input History Basic"},
 };
 

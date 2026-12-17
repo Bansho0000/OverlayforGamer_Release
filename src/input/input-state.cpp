@@ -239,6 +239,11 @@ InputRef resolve_input_ref(std::string_view name)
 		ref.index = (name == "pad.left_stick") ? 0 : 1;
 		return ref;
 	}
+	if (name == "pad.arcade_stick") {
+		ref.kind = InputRefKind::PadStick;
+		ref.index = 2;
+		return ref;
+	}
 	PadSlot slot = PadSlot::South;
 	if (pad_slot_from_name(name, slot)) {
 		ref.kind = InputRefKind::PadButton;
@@ -433,6 +438,18 @@ StickAxis InputState::get_stick(const InputRef &ref,
 	const GamepadState *gp = find_gamepad(gamepad_selector);
 	if (!gp) {
 		return StickAxis{};
+	}
+	if (ref.index == 2) {
+		const float dx =
+			(gp->is_button_pressed(PadSlot::DpadRight) ? 1.0f : 0.0f) -
+			(gp->is_button_pressed(PadSlot::DpadLeft) ? 1.0f : 0.0f);
+		const float dy =
+			(gp->is_button_pressed(PadSlot::DpadDown) ? 1.0f : 0.0f) -
+			(gp->is_button_pressed(PadSlot::DpadUp) ? 1.0f : 0.0f);
+		if (dx != 0.0f || dy != 0.0f) {
+			return StickAxis{dx, dy};
+		}
+		return gp->left_stick;
 	}
 	return ref.index == 0 ? gp->left_stick : gp->right_stick;
 }

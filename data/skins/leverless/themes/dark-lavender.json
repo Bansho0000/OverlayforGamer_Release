@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・ラベンダー",
+  "vars": {
+    "body": "#29213c",
+    "bodyInner": "#2d2540",
+    "bodyTrim": "#201831",
+    "bodyBorder": "#8371af",
+    "socket": "#1e162f",
+    "button": "#3e3652",
+    "buttonBorder": "#917ebe",
+    "dot": "#f4f2fa",
+    "dotMuted": "#9582c2",
+    "accent": "#b9a0f5",
+    "accentGlow": "#b9a0f5",
+    "accentBorder": "#e7dfff",
+    "text": "#f4f2fa",
+    "textOn": "#110c1b"
+  }
+}

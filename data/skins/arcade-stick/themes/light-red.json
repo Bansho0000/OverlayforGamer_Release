@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・赤",
+  "vars": {
+    "body": "#ffeae8",
+    "bodyInner": "#fff0ee",
+    "bodyTrim": "#ffd5d1",
+    "bodyBorder": "#ff7973",
+    "socket": "#ffcac6",
+    "button": "#fcf6f6",
+    "buttonBorder": "#f66f6a",
+    "stickCap": "#ffe0dd",
+    "stickRing": "#ec6561",
+    "dot": "#351c1a",
+    "dotMuted": "#e8625e",
+    "accent": "#f0323c",
+    "accentGlow": "#ff6562",
+    "accentBorder": "#b3001d",
+    "text": "#351c1a",
+    "textOn": "#ffffff"
+  }
+}

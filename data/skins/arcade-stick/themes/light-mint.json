@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・ミント",
+  "vars": {
+    "body": "#e2f9ef",
+    "bodyInner": "#ebfcf4",
+    "bodyTrim": "#c4f0de",
+    "bodyBorder": "#7cd8b6",
+    "socket": "#b4ebd5",
+    "button": "#f8fcfa",
+    "buttonBorder": "#73cfae",
+    "stickCap": "#d4f5e7",
+    "stickRing": "#69c5a4",
+    "dot": "#102921",
+    "dotMuted": "#66c2a1",
+    "accent": "#58e0b4",
+    "accentGlow": "#76fbcd",
+    "accentBorder": "#10b289",
+    "text": "#102921",
+    "textOn": "#02140d"
+  }
+}

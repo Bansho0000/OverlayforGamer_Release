@@ -1,0 +1,13 @@
+{
+  "formatVersion": 1,
+  "name": "パッド",
+  "device": "gamepad",
+  "width": 200,
+  "height": 100,
+  "elements": [
+    { "id": "a", "type": "button", "input": "pad.south", "label": "A", "x": 0, "y": 0, "width": 40, "height": 40 },
+    { "id": "lt", "type": "button", "input": "pad.lt", "label": "LT", "x": 50, "y": 0, "width": 40, "height": 40 },
+    { "id": "home", "type": "button", "input": "pad.guide", "label": "", "x": 100, "y": 0, "width": 40, "height": 40 },
+    { "id": "up", "type": "button", "input": "pad.dpad_up", "label": "↑", "x": 150, "y": 50, "width": 50, "height": 50 }
+  ]
+}

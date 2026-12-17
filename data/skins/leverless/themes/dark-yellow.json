@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・黄",
+  "vars": {
+    "body": "#322a00",
+    "bodyInner": "#372e02",
+    "bodyTrim": "#282000",
+    "bodyBorder": "#ab9200",
+    "socket": "#251e00",
+    "button": "#483f16",
+    "buttonBorder": "#baa018",
+    "dot": "#f6f4eb",
+    "dotMuted": "#bea420",
+    "accent": "#ffdc1e",
+    "accentGlow": "#ffdc1e",
+    "accentBorder": "#ffefaa",
+    "text": "#f6f4eb",
+    "textOn": "#130f02"
+  }
+}

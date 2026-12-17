@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・ラベンダー",
+  "vars": {
+    "body": "#f3efff",
+    "bodyInner": "#f7f4ff",
+    "bodyTrim": "#e6ddff",
+    "bodyBorder": "#c0aeef",
+    "socket": "#dfd4fe",
+    "button": "#fafafd",
+    "buttonBorder": "#b7a6e5",
+    "dot": "#252032",
+    "dotMuted": "#ab99d8",
+    "accent": "#b9a0f5",
+    "accentGlow": "#d0beff",
+    "accentBorder": "#8e75c6",
+    "text": "#252032",
+    "textOn": "#110c1b"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・黄緑",
+  "vars": {
+    "body": "#ecf7e2",
+    "bodyInner": "#f2faea",
+    "bodyTrim": "#d8ecc4",
+    "bodyBorder": "#a2d663",
+    "socket": "#cde6b5",
+    "button": "#fafcf8",
+    "buttonBorder": "#99cc59",
+    "dot": "#1d2812",
+    "dotMuted": "#8dc04c",
+    "accent": "#97dc28",
+    "accentGlow": "#b0f74e",
+    "accentBorder": "#72ac00",
+    "text": "#1d2812",
+    "textOn": "#0b1204"
+  }
+}

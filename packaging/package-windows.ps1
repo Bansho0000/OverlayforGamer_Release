@@ -101,6 +101,7 @@ if (-not (Test-Path -LiteralPath $LicensePath)) {
 $DataDir = Join-Path $RepoRoot "data"
 $LocaleDir = Join-Path $DataDir "locale"
 $SkinsDir = Join-Path $DataDir "skins"
+$CustomDir = Join-Path $DataDir "custom"
 
 $LocaleFiles = @("ja-JP.ini", "en-US.ini")
 foreach ($localeFile in $LocaleFiles) {
@@ -112,6 +113,19 @@ foreach ($localeFile in $LocaleFiles) {
 
 if (-not (Test-Path -LiteralPath $SkinsDir)) {
     throw "同梱スキンフォルダが見つかりません: $SkinsDir"
+}
+
+# カスタム配置で使うデータ（色・テンプレート・入力の一覧）。プラグインが実行時に読む。
+$CustomFiles = @("themes.json", "inputs.json", "templates/index.json")
+foreach ($customFile in $CustomFiles) {
+    $fullCustomPath = Join-Path $CustomDir $customFile
+    if (-not (Test-Path -LiteralPath $fullCustomPath)) {
+        throw "カスタム配置のデータが見つかりません: $fullCustomPath"
+    }
+}
+$CustomTemplateFiles = @(Get-ChildItem -LiteralPath (Join-Path $CustomDir "templates") -Filter "*.ofg.json" -File | Sort-Object Name)
+if ($CustomTemplateFiles.Count -eq 0) {
+    throw "カスタム配置のテンプレートが見つかりません: $(Join-Path $CustomDir "templates")"
 }
 
 # 出力先フォルダ作成
@@ -177,6 +191,14 @@ foreach ($file in $SkinFiles) {
     }
     $relativePath = $file.FullName.Substring($SkinsDirResolved.Length).TrimStart("\", "/")
     Add-PackageEntry -SourcePath $file.FullName -EntryName "$PluginName/data/skins/$relativePath"
+}
+
+# カスタム配置のデータ（data/custom）
+foreach ($customFile in $CustomFiles) {
+    Add-PackageEntry -SourcePath (Join-Path $CustomDir $customFile) -EntryName "$PluginName/data/custom/$customFile"
+}
+foreach ($file in $CustomTemplateFiles) {
+    Add-PackageEntry -SourcePath $file.FullName -EntryName "$PluginName/data/custom/templates/$($file.Name)"
 }
 
 # zip 生成

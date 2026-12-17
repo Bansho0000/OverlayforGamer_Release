@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "wasd-mouse",
+      "file": "wasd-mouse.ofg.json",
+      "name": {
+        "ja": "WASD＋マウス",
+        "en": "WASD + Mouse"
+      },
+      "device": "keyboardMouse"
+    },
+    {
+      "id": "arrows-space",
+      "file": "arrows-space.ofg.json",
+      "name": {
+        "ja": "方向キー＋Space",
+        "en": "Arrow Keys + Space"
+      },
+      "device": "keyboardMouse"
+    },
+    {
+      "id": "gamepad-buttons",
+      "file": "gamepad-buttons.ofg.json",
+      "name": {
+        "ja": "ゲームパッドのボタン",
+        "en": "Gamepad Buttons"
+      },
+      "device": "gamepad"
+    },
+    {
+      "id": "leverless",
+      "file": "leverless.ofg.json",
+      "name": {
+        "ja": "レバーレス",
+        "en": "Leverless"
+      },
+      "device": "gamepad"
+    },
+    {
+      "id": "arcade-stick",
+      "file": "arcade-stick.ofg.json",
+      "name": {
+        "ja": "レバーアケコン",
+        "en": "Arcade Stick"
+      },
+      "device": "gamepad"
+    }
+  ]
+}

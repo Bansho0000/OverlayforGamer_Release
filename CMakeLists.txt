@@ -7,6 +7,9 @@ project(${_name} VERSION ${_version})
 option(ENABLE_FRONTEND_API "Use obs-frontend-api for UI functionality" OFF)
 option(ENABLE_QT "Use Qt functionality" OFF)
 option(ENABLE_TESTS "Build unit tests" ON)
+# Development-only prototype for the custom layout editor (stage 0).
+# Keep OFF for every build that is installed by users or distributed.
+option(OFG_CUSTOM_PROTOTYPE "Build the development-only custom layout prototype source" OFF)
 
 # Fetch and build SDL3 statically (gamepad subsystem only, no SDL3.dll dependency)
 include(FetchContent)
@@ -51,6 +54,26 @@ add_library(
     src/logic/input-history-logic.cpp
     src/logic/mouse-motion-logic.hpp
     src/logic/mouse-motion-logic.cpp
+    src/logic/gamepad-demand-logic.hpp
+    src/logic/gamepad-demand-logic.cpp
+    src/logic/japanese-key-logic.hpp
+    src/logic/japanese-key-logic.cpp
+    src/logic/custom-layout-errors.hpp
+    src/logic/custom-layout-errors.cpp
+    src/logic/custom-layout-json.hpp
+    src/logic/custom-layout-json.cpp
+    src/logic/custom-layout-inputs.hpp
+    src/logic/custom-layout-inputs.cpp
+    src/logic/custom-layout-format.hpp
+    src/logic/custom-layout-format.cpp
+    src/logic/custom-layout-render.hpp
+    src/logic/custom-layout-render.cpp
+    src/logic/custom-layout-budget.hpp
+    src/logic/custom-layout-budget.cpp
+    src/logic/custom-layout-messages.hpp
+    src/logic/custom-layout-messages.cpp
+    src/logic/custom-layout-edit.hpp
+    src/logic/custom-layout-edit.cpp
 )
 target_compile_features(ofg-logic PUBLIC cxx_std_17)
 target_include_directories(ofg-logic PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
@@ -83,7 +106,13 @@ target_sources(
     src/skin/loaded-skin.cpp
     src/skin/loaded-history-skin.hpp
     src/skin/loaded-history-skin.cpp
+    src/skin/gpu-memory.hpp
+    src/skin/gpu-memory.cpp
+    src/skin/custom-render.hpp
+    src/skin/custom-render.cpp
     src/sources/callback-guard.hpp
+    src/sources/custom-layout-data.hpp
+    src/sources/custom-layout-data.cpp
     src/sources/input-overlay-source.hpp
     src/sources/input-overlay-source.cpp
     src/sources/input-history-source.hpp
@@ -98,6 +127,24 @@ target_include_directories(
 )
 
 set_target_properties_plugin(${CMAKE_PROJECT_NAME} PROPERTIES OUTPUT_NAME ${_name})
+
+if(OFG_CUSTOM_PROTOTYPE)
+  message(WARNING "OFG_CUSTOM_PROTOTYPE is ON: the development-only prototype source is built in. Do not distribute this build.")
+  target_sources(
+    ${CMAKE_PROJECT_NAME}
+    PRIVATE
+      dev/custom-prototype/custom-prototype-source.hpp
+      dev/custom-prototype/custom-prototype-source.cpp
+  )
+  target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/dev/custom-prototype")
+  target_compile_definitions(
+    ${CMAKE_PROJECT_NAME}
+    PRIVATE
+      OFG_CUSTOM_PROTOTYPE=1
+      OFG_PROTO_LOCALE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/dev/custom-prototype/locale"
+  )
+  add_subdirectory(dev/custom-prototype/render-compare)
+endif()
 
 if(ENABLE_TESTS)
   include(CTest)

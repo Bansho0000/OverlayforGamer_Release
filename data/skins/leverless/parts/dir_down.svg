@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="62" height="62" viewBox="0 0 62 62">
+  <circle cx="31" cy="31" r="25.5" fill="{{socket}}" stroke="{{buttonBorder}}" stroke-width="1.8" />
+  <circle cx="31" cy="31" r="21.0" fill="{{button}}" stroke="{{buttonBorder}}" stroke-width="1.6" />
+  <circle cx="31" cy="31" r="16.8" fill="none" stroke="{{bodyInner}}" stroke-width="1.3" stroke-opacity="0.7" />
+  <polygon points="31,39 23,26 39,26" fill="{{dot}}" fill-opacity="0.72" />
+</svg>

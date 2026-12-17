@@ -1,0 +1,8 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="74" height="74" viewBox="0 0 74 74">
+  <circle cx="37" cy="37" r="31.5" fill="none" stroke="{{accentGlow}}" stroke-width="6" stroke-opacity="0.38" />
+  <circle cx="37" cy="37" r="31.5" fill="{{socket}}" stroke="{{accentBorder}}" stroke-width="2" />
+  <circle cx="37" cy="37" r="26.5" fill="{{accent}}" stroke="{{accentBorder}}" stroke-width="2" />
+  <circle cx="37" cy="37" r="21.5" fill="none" stroke="{{textOn}}" stroke-width="1.4" stroke-opacity="0.25" />
+  <polygon points="37,28 27,44 47,44" fill="{{textOn}}" fill-opacity="0.95" />
+</svg>

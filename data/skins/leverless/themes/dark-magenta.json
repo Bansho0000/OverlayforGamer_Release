@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・マゼンタ",
+  "vars": {
+    "body": "#391627",
+    "bodyInner": "#3e1a2b",
+    "bodyTrim": "#2e0d1e",
+    "bodyBorder": "#b62677",
+    "socket": "#2c0a1b",
+    "button": "#502a3c",
+    "buttonBorder": "#c63785",
+    "dot": "#fbf1f4",
+    "dotMuted": "#cb3c88",
+    "accent": "#f0269c",
+    "accentGlow": "#f0269c",
+    "accentBorder": "#ff98c7",
+    "text": "#fbf1f4",
+    "textOn": "#ffffff"
+  }
+}

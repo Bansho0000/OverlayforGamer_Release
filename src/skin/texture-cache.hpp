@@ -95,6 +95,9 @@ private:
 		image_cache_;
 	std::unordered_map<std::string, std::unique_ptr<CachedTexture>>
 		label_cache_;
+	// RGBA bytes of the textures created by upload_pending() (counted in
+	// gpu-memory.hpp for the custom layout memory check; clear() removes).
+	uint64_t uploaded_bytes_ = 0;
 };
 
 } // namespace ofg

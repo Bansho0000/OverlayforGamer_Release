@@ -91,7 +91,7 @@ enum class InputRefKind : uint8_t {
 	WheelDown, // mouse.wheel_down
 	PadButton, // pad.south ... pad.dpad_right (index = PadSlot)
 	PadTrigger, // pad.lt (0) / pad.rt (1)
-	PadStick,  // pad.left_stick (0) / pad.right_stick (1)
+	PadStick,  // pad.left_stick (0) / pad.right_stick (1) / pad.arcade_stick (2)
 };
 
 struct InputRef {

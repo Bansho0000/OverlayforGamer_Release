@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "name": "wide",
+  "device": "keyboardMouse",
+  "width": 4096,
+  "height": 64,
+  "elements": [
+    { "id": "bar", "type": "button", "input": "key.Space", "label": "SPACE", "x": 0, "y": 0, "width": 4096, "height": 64 },
+    { "id": "dot", "type": "button", "input": "key.A", "label": "A", "x": 4080, "y": 48, "width": 16, "height": 16 }
+  ]
+}

@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="20" viewBox="0 0 34 20">
+  <rect x="3" y="3" width="28" height="14" rx="7" ry="7" fill="{{button}}" stroke="{{buttonBorder}}" stroke-width="1.5" />
+  <rect x="12" y="9" width="10" height="2" rx="1" fill="{{dotMuted}}" />
+</svg>

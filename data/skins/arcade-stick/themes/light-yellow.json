@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・黄",
+  "vars": {
+    "body": "#faf5de",
+    "bodyInner": "#fcf9e8",
+    "bodyTrim": "#f0e6bb",
+    "bodyBorder": "#e6cd5c",
+    "socket": "#ebdfa8",
+    "button": "#fefdf8",
+    "buttonBorder": "#ddc452",
+    "stickCap": "#f5eecd",
+    "stickRing": "#d3ba47",
+    "dot": "#29240b",
+    "dotMuted": "#d0b743",
+    "accent": "#ffdc1e",
+    "accentGlow": "#ffdd2f",
+    "accentBorder": "#ccaf00",
+    "text": "#29240b",
+    "textOn": "#130f02"
+  }
+}

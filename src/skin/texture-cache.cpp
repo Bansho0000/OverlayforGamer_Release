@@ -20,6 +20,7 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 
 #include "skin/texture-cache.hpp"
 
+#include "skin/gpu-memory.hpp"
 #include "skin/skin-loader.hpp"
 
 #include <obs-module.h>
@@ -560,6 +561,12 @@ bool SkinTextureCache::upload_pending(std::string &out_error)
 			ct.texture = gs_texture_create(ct.width, ct.height,
 						       GS_RGBA, 1, &data_ptr, 0);
 		}
+		if (ct.texture) {
+			const uint64_t bytes = static_cast<uint64_t>(ct.width) *
+					       ct.height * 4u;
+			uploaded_bytes_ += bytes;
+			gpu_memory_add(bytes);
+		}
 		if (!ct.texture) {
 			const size_t sep = kv.first.find('|');
 			out_error = "Failed to create GPU texture for image: " +
@@ -577,6 +584,12 @@ bool SkinTextureCache::upload_pending(std::string &out_error)
 		const uint8_t *data_ptr = ct.pixels.data();
 		ct.texture = gs_texture_create(ct.width, ct.height, GS_RGBA, 1,
 					       &data_ptr, 0);
+		if (ct.texture) {
+			const uint64_t bytes = static_cast<uint64_t>(ct.width) *
+					       ct.height * 4u;
+			uploaded_bytes_ += bytes;
+			gpu_memory_add(bytes);
+		}
 		if (!ct.texture) {
 			blog(LOG_WARNING,
 			     "[overlay-for-gamer] Failed to create label texture (%ux%u)",
@@ -616,6 +629,8 @@ void SkinTextureCache::clear()
 
 	image_cache_.clear();
 	label_cache_.clear();
+	gpu_memory_sub(uploaded_bytes_);
+	uploaded_bytes_ = 0;
 }
 
 } // namespace ofg

@@ -25,6 +25,10 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 #include "sources/input-history-source.hpp"
 #include "sources/input-overlay-source.hpp"
 
+#ifdef OFG_CUSTOM_PROTOTYPE
+#include "custom-prototype-source.hpp"
+#endif
+
 OBS_DECLARE_MODULE()
 OBS_MODULE_USE_DEFAULT_LOCALE(PLUGIN_NAME, "en-US")
 
@@ -32,6 +36,9 @@ bool obs_module_load(void)
 {
 	ofg::register_input_overlay_source();
 	ofg::register_input_history_source();
+#ifdef OFG_CUSTOM_PROTOTYPE
+	ofg::register_custom_prototype_source();
+#endif
 
 	blog(LOG_INFO, "[overlay-for-gamer] loaded");
 	return true;
@@ -40,5 +47,8 @@ bool obs_module_load(void)
 void obs_module_unload(void)
 {
 	ofg::InputManager::instance().shutdown();
+#ifdef OFG_CUSTOM_PROTOTYPE
+	ofg::shutdown_custom_prototype();
+#endif
 	blog(LOG_INFO, "[overlay-for-gamer] unloaded");
 }

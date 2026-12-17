@@ -20,6 +20,8 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 
 #include "input/raw-input-thread.hpp"
 
+#include "logic/japanese-key-logic.hpp"
+
 #include <util/base.h>
 
 #ifdef _WIN32
@@ -241,7 +243,9 @@ const char *map_keyboard_name(const RAWKEYBOARD &kb)
 		return "key.Kana";
 
 	default:
-		return nullptr;
+		// JIS keyboards send IME virtual keys (0xF0-0xFD) for the Eisu and
+		// Katakana Hiragana keys instead of VK_CAPITAL / VK_KANA.
+		return map_japanese_ime_key(kb.VKey, kb.MakeCode, is_e0);
 	}
 }
 

@@ -59,6 +59,8 @@ void test_every_shape_has_an_english_name()
 		{"mouse-only", "Mouse Only"},
 		{"ps-basic", "Gamepad Layout 1"},
 		{"xbox-basic", "Gamepad Layout 2"},
+		{"leverless", "Leverless"},
+		{"arcade-stick", "Arcade Stick"},
 		{"history-basic", "Input History Basic"},
 	};
 	for (const auto &shape : shapes) {

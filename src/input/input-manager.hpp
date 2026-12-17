@@ -23,6 +23,7 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 #include "input/gamepad-thread.hpp"
 #include "input/input-state.hpp"
 #include "input/raw-input-thread.hpp"
+#include "logic/gamepad-demand-logic.hpp"
 #include "logic/input-history-logic.hpp"
 
 #include <atomic>
@@ -124,7 +125,7 @@ private:
 
 	std::mutex lifecycle_mutex_;
 	uint32_t ref_count_ = 0;
-	uint32_t gamepad_ref_count_ = 0;
+	SharedUseCount gamepad_uses_; // sources that need the gamepad thread
 	RawInputThread raw_input_thread_;
 	GamepadThread gamepad_thread_;
 
