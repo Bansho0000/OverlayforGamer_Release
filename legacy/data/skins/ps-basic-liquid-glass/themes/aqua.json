@@ -1,0 +1,25 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "アクア",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#ffffff",
+    "boardTint": "#0f2236",
+    "boardTintOpacity": "0.22",
+    "keyTint": "#14304a",
+    "keyTintOpacity": "0.18",
+    "sheenOpacity": "0.24",
+    "bounceOpacity": "0.10",
+    "edgeOpacity": "0.12",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#8cc4ff",
+    "pressOpacity": "0.80",
+    "pressGlow": "#8cc4ff",
+    "pressGlowOpacity": "0.45",
+    "text": "#eaf4ff",
+    "textOn": "#06121e",
+    "socket": "#000814",
+    "socketOpacity": "0.22"
+  }
+}

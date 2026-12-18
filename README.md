@@ -179,3 +179,5 @@ This program will not transfer any information to other networked systems unless
 GNU General Public License v2.0 or later（GPL-2.0-or-later）。詳しくは [LICENSE](LICENSE) を見てください。
 
 ソースコード：https://github.com/Bansho0000/OverlayforGamer_Release
+
+OBS Studio 30.0 〜 32.x 用の Legacy 版のソースコードは、[legacy](legacy/) フォルダにあります。

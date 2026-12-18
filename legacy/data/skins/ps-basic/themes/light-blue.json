@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・青",
+  "vars": {
+    "body": "#e8f0ff",
+    "bodyTrim": "#d0e0ff",
+    "bodyBorder": "#6c9eff",
+    "padSurface": "#f5f7fb",
+    "socket": "#c4d9ff",
+    "button": "#f5f7fb",
+    "buttonBorder": "#6297ff",
+    "stickCap": "#d6e4ff",
+    "stickRing": "#568bf4",
+    "dot": "#192437",
+    "dotMuted": "#6a9dff",
+    "accent": "#2468f5",
+    "accentGlow": "#4a86ff",
+    "accentBorder": "#003dba",
+    "text": "#192437",
+    "textOn": "#ffffff"
+  }
+}

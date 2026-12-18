@@ -1,0 +1,16 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・ゴールド",
+  "vars": {
+    "bg": "#faf0de",
+    "bgBorder": "#ddb974",
+    "key": "#fbf9f6",
+    "keyTop": "#fdf7eb",
+    "keyBorder": "#d6b36e",
+    "accent": "#cfa039",
+    "accentGlow": "#e9b956",
+    "accentBorder": "#a07600",
+    "text": "#2b210e",
+    "textOn": "#160e02"
+  }
+}

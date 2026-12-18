@@ -1,0 +1,16 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・オレンジ",
+  "vars": {
+    "bg": "#ffede4",
+    "bgBorder": "#ffa472",
+    "key": "#fdf9f6",
+    "keyTop": "#fff5f0",
+    "keyBorder": "#fe9a62",
+    "accent": "#ff7a1a",
+    "accentGlow": "#ffa676",
+    "accentBorder": "#c25800",
+    "text": "#331d11",
+    "textOn": "#1a0b04"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト（明るい画面向け）",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#ffffff",
+    "boardTint": "#f4f7fb",
+    "boardTintOpacity": "0.42",
+    "keyTint": "#ffffff",
+    "keyTintOpacity": "0.38",
+    "sheenOpacity": "0.55",
+    "bounceOpacity": "0.20",
+    "edgeOpacity": "0.22",
+    "outline": "#1a2333",
+    "outlineOpacity": "0.14",
+    "press": "#1a2333",
+    "pressOpacity": "0.72",
+    "pressGlow": "#1a2333",
+    "pressGlowOpacity": "0.18",
+    "text": "#1a2333",
+    "textOn": "#ffffff",
+    "socket": "#1a2333",
+    "socketOpacity": "0.10"
+  }
+}

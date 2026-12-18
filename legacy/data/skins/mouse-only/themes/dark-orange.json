@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・オレンジ",
+  "vars": {
+    "bg": "#321201",
+    "bgBorder": "#ad4d00",
+    "key": "#41200c",
+    "keyTop": "#502d1a",
+    "keyBorder": "#bb5915",
+    "accent": "#ff7a1a",
+    "accentGlow": "#ff7a1a",
+    "accentBorder": "#ffccb2",
+    "mouseBody": "#3e1d09",
+    "mouseBorder": "#bb5915",
+    "wheelTrack": "#2e0f00",
+    "text": "#fbf2ed",
+    "textOn": "#1a0b04"
+  }
+}

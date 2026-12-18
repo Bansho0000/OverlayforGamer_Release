@@ -1,0 +1,111 @@
+{
+  "id": "history-basic",
+  "name": "入力履歴ベーシック",
+  "type": "history",
+  "row": {
+    "height": 36,
+    "gap": 4,
+    "padding": 2,
+    "background": "",
+    "maxWidth": 320
+  },
+  "arrow": {
+    "src": "parts/arrow_up.svg",
+    "size": 32
+  },
+  "badge": {
+    "src": "parts/badge.svg",
+    "width": 36,
+    "height": 28,
+    "gap": 4,
+    "textSize": 16,
+    "textColor": "{{badgeText}}",
+    "actions": {
+      "LP": {
+        "src": "parts/badge_punch.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      },
+      "MP": {
+        "src": "parts/badge_punch.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      },
+      "HP": {
+        "src": "parts/badge_punch.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      },
+      "LK": {
+        "src": "parts/badge_kick.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      },
+      "MK": {
+        "src": "parts/badge_kick.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      },
+      "HK": {
+        "src": "parts/badge_kick.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      },
+      "L": {
+        "src": "parts/badge_round.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      },
+      "M": {
+        "src": "parts/badge_round.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      },
+      "H": {
+        "src": "parts/badge_round.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      },
+      "SP": {
+        "src": "parts/badge_sp.svg",
+        "width": 36,
+        "height": 28,
+        "showLabel": false
+      },
+      "DP": {
+        "src": "parts/badge_dp.svg",
+        "width": 36,
+        "height": 28,
+        "showLabel": false
+      },
+      "DI": {
+        "src": "parts/badge_di.svg",
+        "width": 36,
+        "height": 28,
+        "showLabel": false
+      },
+      "AUTO": {
+        "src": "parts/badge_auto.svg",
+        "width": 36,
+        "height": 28,
+        "showLabel": false
+      },
+      "THROW": {
+        "src": "parts/badge_throw.svg",
+        "width": 32,
+        "height": 32,
+        "showLabel": false
+      }
+    }
+  },
+  "labelText": {}
+}

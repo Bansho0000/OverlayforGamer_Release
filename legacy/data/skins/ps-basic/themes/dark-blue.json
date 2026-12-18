@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・青",
+  "vars": {
+    "body": "#12213f",
+    "bodyTrim": "#081633",
+    "bodyBorder": "#2558c0",
+    "padSurface": "#1e2f4d",
+    "socket": "#071532",
+    "button": "#213251",
+    "buttonBorder": "#2e62cb",
+    "stickCap": "#2a3b5b",
+    "stickRing": "#3468d2",
+    "dot": "#eff4fc",
+    "dotMuted": "#356ad4",
+    "accent": "#2468f5",
+    "accentGlow": "#2468f5",
+    "accentBorder": "#74a4ff",
+    "text": "#eff4fc",
+    "textOn": "#ffffff"
+  }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="88" viewBox="0 0 72 88">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{sheenOpacity}}" />
+      <stop offset="0.45" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bounce" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{bounceOpacity}}" />
+      <stop offset="0.4" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.95" />
+      <stop offset="0.3" stop-color="{{rim}}" stop-opacity="0.2" />
+      <stop offset="0.62" stop-color="{{rim}}" stop-opacity="0.08" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.6" />
+    </linearGradient>
+  </defs>
+  <path d="M 3 5 C 44 5 68 23 68 56 L 68 80 C 68 83 67 85 65 85 L 3 85 C 10 85 14 82 14 76 L 14 26 C 14 18 10 12 3 12 Z" fill="{{keyTint}}" fill-opacity="0" />
+  <path d="M 3 5 C 44 5 68 23 68 56 L 68 80 C 68 83 67 85 65 85 L 3 85 C 10 85 14 82 14 76 L 14 26 C 14 18 10 12 3 12 Z" fill="url(#sheen)" />
+  <path d="M 3 5 C 44 5 68 23 68 56 L 68 80 C 68 83 67 85 65 85 L 3 85 C 10 85 14 82 14 76 L 14 26 C 14 18 10 12 3 12 Z" fill="url(#bounce)" />
+  <path d="M 3 5 C 44 5 68 23 68 56 L 68 80 C 68 83 67 85 65 85 L 3 85 C 10 85 14 82 14 76 L 14 26 C 14 18 10 12 3 12 Z" fill="none" stroke="{{outline}}" stroke-width="2.5" stroke-opacity="{{outlineOpacity}}" />
+  <path d="M 3 5 C 44 5 68 23 68 56 L 68 80 C 68 83 67 85 65 85 L 3 85 C 10 85 14 82 14 76 L 14 26 C 14 18 10 12 3 12 Z" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+</svg>

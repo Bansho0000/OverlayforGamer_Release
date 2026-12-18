@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・黄",
+  "vars": {
+    "body": "#faf6e1",
+    "bodyTrim": "#f0e6bb",
+    "bodyBorder": "#e6cd5c",
+    "padSurface": "#fefdf8",
+    "socket": "#ebdfa8",
+    "button": "#fefdf8",
+    "buttonBorder": "#e0c755",
+    "stickCap": "#f2eac4",
+    "stickRing": "#d3bb48",
+    "dot": "#29240b",
+    "dotMuted": "#e5cc5a",
+    "accent": "#ffdc1e",
+    "accentGlow": "#ffdd2f",
+    "accentBorder": "#ccaf00",
+    "text": "#29240b",
+    "textOn": "#130f02"
+  }
+}

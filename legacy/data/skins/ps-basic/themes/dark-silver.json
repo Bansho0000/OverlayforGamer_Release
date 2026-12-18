@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・銀",
+  "vars": {
+    "body": "#26282b",
+    "bodyTrim": "#1c1e21",
+    "bodyBorder": "#80858c",
+    "padSurface": "#333539",
+    "socket": "#1a1c1f",
+    "button": "#36383c",
+    "buttonBorder": "#8a8f96",
+    "stickCap": "#3f4245",
+    "stickRing": "#90959c",
+    "dot": "#f3f4f4",
+    "dotMuted": "#91969e",
+    "accent": "#b9c0ca",
+    "accentGlow": "#b9c0ca",
+    "accentBorder": "#e9eff7",
+    "text": "#f3f4f4",
+    "textOn": "#0b1016"
+  }
+}

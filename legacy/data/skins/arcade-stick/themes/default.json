@@ -1,0 +1,21 @@
+{
+  "name": "ダーク（標準）",
+  "vars": {
+    "body": "#191f2d",
+    "bodyInner": "#1c2333",
+    "bodyTrim": "#111622",
+    "bodyBorder": "#3b4968",
+    "socket": "#0f141f",
+    "button": "#28334a",
+    "buttonBorder": "#526389",
+    "stickCap": "#2e3b56",
+    "stickRing": "#5a6d96",
+    "dot": "#eef4ff",
+    "dotMuted": "#5a6b8f",
+    "accent": "#4d9dff",
+    "accentGlow": "#4d9dff",
+    "accentBorder": "#a6ceff",
+    "text": "#eef4ff",
+    "textOn": "#0a1426"
+  }
+}

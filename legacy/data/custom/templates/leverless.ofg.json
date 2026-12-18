@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "name": "Leverless",
+  "device": "gamepad",
+  "width": 576,
+  "height": 360,
+  "elements": [
+    { "id": "back", "type": "button", "shape": "circle", "input": "pad.back", "label": "BACK", "x": 36, "y": 26, "width": 44, "height": 24 },
+    { "id": "guide", "type": "button", "shape": "circle", "input": "pad.guide", "label": "HOME", "x": 88, "y": 26, "width": 48, "height": 24 },
+    { "id": "start", "type": "button", "shape": "circle", "input": "pad.start", "label": "START", "x": 144, "y": 26, "width": 48, "height": 24 },
+    { "id": "dpad-left", "type": "button", "shape": "circle", "input": "pad.dpad_left", "label": "←", "x": 49, "y": 135, "width": 62, "height": 62 },
+    { "id": "dpad-down", "type": "button", "shape": "circle", "input": "pad.dpad_down", "label": "↓", "x": 112, "y": 125, "width": 62, "height": 62 },
+    { "id": "dpad-right", "type": "button", "shape": "circle", "input": "pad.dpad_right", "label": "→", "x": 173, "y": 143, "width": 62, "height": 62 },
+    { "id": "dpad-up", "type": "button", "shape": "circle", "input": "pad.dpad_up", "label": "↑", "x": 213, "y": 237, "width": 74, "height": 74 },
+    { "id": "l3", "type": "button", "shape": "circle", "input": "pad.l3", "label": "L3", "x": 225, "y": 77, "width": 62, "height": 62 },
+    { "id": "r3", "type": "button", "shape": "circle", "input": "pad.r3", "label": "R3", "x": 305, "y": 251, "width": 62, "height": 62 },
+    { "id": "west", "type": "button", "shape": "circle", "input": "pad.west", "label": "X", "x": 276, "y": 127, "width": 62, "height": 62 },
+    { "id": "north", "type": "button", "shape": "circle", "input": "pad.north", "label": "Y", "x": 338, "y": 109, "width": 62, "height": 62 },
+    { "id": "rb", "type": "button", "shape": "circle", "input": "pad.rb", "label": "RB", "x": 402, "y": 109, "width": 62, "height": 62 },
+    { "id": "lb", "type": "button", "shape": "circle", "input": "pad.lb", "label": "LB", "x": 465, "y": 121, "width": 62, "height": 62 },
+    { "id": "south", "type": "button", "shape": "circle", "input": "pad.south", "label": "A", "x": 276, "y": 191, "width": 62, "height": 62 },
+    { "id": "east", "type": "button", "shape": "circle", "input": "pad.east", "label": "B", "x": 338, "y": 173, "width": 62, "height": 62 },
+    { "id": "rt", "type": "button", "shape": "circle", "input": "pad.rt", "label": "RT", "x": 402, "y": 173, "width": 62, "height": 62 },
+    { "id": "lt", "type": "button", "shape": "circle", "input": "pad.lt", "label": "LT", "x": 465, "y": 185, "width": 62, "height": 62 }
+  ]
+}

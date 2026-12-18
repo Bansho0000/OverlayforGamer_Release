@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・ラベンダー",
+  "vars": {
+    "body": "#f4f1ff",
+    "bodyTrim": "#e6ddff",
+    "bodyBorder": "#c0aeef",
+    "padSurface": "#fafafd",
+    "socket": "#dfd4fe",
+    "button": "#fafafd",
+    "buttonBorder": "#baa8e8",
+    "stickCap": "#e9e2ff",
+    "stickRing": "#af9ddc",
+    "dot": "#252032",
+    "dotMuted": "#bfaded",
+    "accent": "#b9a0f5",
+    "accentGlow": "#d0beff",
+    "accentBorder": "#8e75c6",
+    "text": "#252032",
+    "textOn": "#110c1b"
+  }
+}

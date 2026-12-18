@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="52" viewBox="0 0 114 52">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="1" />
+      <stop offset="0.35" stop-color="{{rim}}" stop-opacity="0.55" />
+      <stop offset="0.65" stop-color="{{rim}}" stop-opacity="0.35" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+  <path d="M 3 38 L 59 38 L 63 38.1 L 67.1 38.2 L 71 38.5 L 74.9 38.9 L 78.8 39.3 L 82.6 39.9 L 86.3 40.6 L 90 41.4 L 93.7 42.3 L 97.3 43.3 L 100.8 44.5 L 104.3 45.7 L 107.7 47 L 111 48.5 L 111 36.5 Q 111 24.5 99.8 20.2 L 97.3 19.3 L 93.7 18.3 L 90 17.4 L 86.3 16.6 L 82.6 15.9 L 78.8 15.3 L 74.9 14.9 L 71 14.5 L 67.1 14.2 L 63 14.1 L 59 14 L 7 14 Q 3 14 3 18 Z" fill="none" stroke="{{pressGlow}}" stroke-width="4" stroke-opacity="{{pressGlowOpacity}}" />
+  <path d="M 3 38 L 59 38 L 63 38.1 L 67.1 38.2 L 71 38.5 L 74.9 38.9 L 78.8 39.3 L 82.6 39.9 L 86.3 40.6 L 90 41.4 L 93.7 42.3 L 97.3 43.3 L 100.8 44.5 L 104.3 45.7 L 107.7 47 L 111 48.5 L 111 36.5 Q 111 24.5 99.8 20.2 L 97.3 19.3 L 93.7 18.3 L 90 17.4 L 86.3 16.6 L 82.6 15.9 L 78.8 15.3 L 74.9 14.9 L 71 14.5 L 67.1 14.2 L 63 14.1 L 59 14 L 7 14 Q 3 14 3 18 Z" fill="{{press}}" fill-opacity="{{pressOpacity}}" />
+  <path d="M 3 38 L 59 38 L 63 38.1 L 67.1 38.2 L 71 38.5 L 74.9 38.9 L 78.8 39.3 L 82.6 39.9 L 86.3 40.6 L 90 41.4 L 93.7 42.3 L 97.3 43.3 L 100.8 44.5 L 104.3 45.7 L 107.7 47 L 111 48.5 L 111 36.5 Q 111 24.5 99.8 20.2 L 97.3 19.3 L 93.7 18.3 L 90 17.4 L 86.3 16.6 L 82.6 15.9 L 78.8 15.3 L 74.9 14.9 L 71 14.5 L 67.1 14.2 L 63 14.1 L 59 14 L 7 14 Q 3 14 3 18 Z" fill="url(#sheen)" />
+  <path d="M 3 38 L 59 38 L 63 38.1 L 67.1 38.2 L 71 38.5 L 74.9 38.9 L 78.8 39.3 L 82.6 39.9 L 86.3 40.6 L 90 41.4 L 93.7 42.3 L 97.3 43.3 L 100.8 44.5 L 104.3 45.7 L 107.7 47 L 111 48.5 L 111 36.5 Q 111 24.5 99.8 20.2 L 97.3 19.3 L 93.7 18.3 L 90 17.4 L 86.3 16.6 L 82.6 15.9 L 78.8 15.3 L 74.9 14.9 L 71 14.5 L 67.1 14.2 L 63 14.1 L 59 14 L 7 14 Q 3 14 3 18 Z" fill="none" stroke="{{outline}}" stroke-width="2" stroke-opacity="{{outlineOpacity}}" />
+  <path d="M 3 38 L 59 38 L 63 38.1 L 67.1 38.2 L 71 38.5 L 74.9 38.9 L 78.8 39.3 L 82.6 39.9 L 86.3 40.6 L 90 41.4 L 93.7 42.3 L 97.3 43.3 L 100.8 44.5 L 104.3 45.7 L 107.7 47 L 111 48.5 L 111 36.5 Q 111 24.5 99.8 20.2 L 97.3 19.3 L 93.7 18.3 L 90 17.4 L 86.3 16.6 L 82.6 15.9 L 78.8 15.3 L 74.9 14.9 L 71 14.5 L 67.1 14.2 L 63 14.1 L 59 14 L 7 14 Q 3 14 3 18 Z" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+</svg>

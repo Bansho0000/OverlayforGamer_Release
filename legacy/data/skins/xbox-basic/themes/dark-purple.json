@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・紫",
+  "vars": {
+    "body": "#281b3b",
+    "bodyInner": "#332647",
+    "bodyBorder": "#7036b2",
+    "socket": "#1d102f",
+    "button": "#372a4b",
+    "buttonBorder": "#793fbc",
+    "stickCap": "#3f3254",
+    "stickRing": "#7e45c1",
+    "accent": "#8a35e0",
+    "accentGlow": "#8a35e0",
+    "accentBorder": "#b37ffb",
+    "text": "#f5f2fb",
+    "textOn": "#ffffff"
+  }
+}

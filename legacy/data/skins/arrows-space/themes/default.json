@@ -1,0 +1,15 @@
+{
+  "name": "ダーク（標準）",
+  "vars": {
+    "bg": "#111622",
+    "bgBorder": "#2a354d",
+    "key": "#1c2333",
+    "keyTop": "#263047",
+    "keyBorder": "#3c4b6b",
+    "accent": "#00d4ff",
+    "accentGlow": "#00d4ff",
+    "accentBorder": "#8ef0ff",
+    "text": "#eef4ff",
+    "textOn": "#0c1420"
+  }
+}

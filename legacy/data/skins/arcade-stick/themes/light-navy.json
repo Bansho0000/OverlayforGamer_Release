@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・紺",
+  "vars": {
+    "body": "#e4ecff",
+    "bodyInner": "#eaf0ff",
+    "bodyTrim": "#cfddff",
+    "bodyBorder": "#7189cd",
+    "socket": "#c5d5ff",
+    "button": "#f3f4f8",
+    "buttonBorder": "#6981c4",
+    "stickCap": "#dae4ff",
+    "stickRing": "#6177ba",
+    "dot": "#1c2336",
+    "dotMuted": "#5e75b7",
+    "accent": "#2a3f94",
+    "accentGlow": "#3e57ae",
+    "accentBorder": "#0d1468",
+    "text": "#1c2336",
+    "textOn": "#ffffff"
+  }
+}

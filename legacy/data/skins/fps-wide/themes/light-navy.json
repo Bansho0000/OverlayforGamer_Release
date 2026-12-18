@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・紺",
+  "vars": {
+    "bg": "#e4ecff",
+    "bgBorder": "#7991d5",
+    "key": "#f3f4f8",
+    "keyTop": "#edf2ff",
+    "keyBorder": "#738acf",
+    "accent": "#2a3f94",
+    "accentGlow": "#3e57ae",
+    "accentBorder": "#0d1468",
+    "mouseBody": "#eef3ff",
+    "mouseBorder": "#738acf",
+    "wheelTrack": "#d0ddff",
+    "text": "#1b2235",
+    "textOn": "#ffffff"
+  }
+}

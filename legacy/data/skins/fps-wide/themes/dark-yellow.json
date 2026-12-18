@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・黄",
+  "vars": {
+    "bg": "#282000",
+    "bgBorder": "#9e8700",
+    "key": "#372e02",
+    "keyTop": "#453c12",
+    "keyBorder": "#ac9300",
+    "accent": "#ffdc1e",
+    "accentGlow": "#ffdc1e",
+    "accentBorder": "#ffefaa",
+    "mouseBody": "#342b00",
+    "mouseBorder": "#ac9300",
+    "wheelTrack": "#241d00",
+    "text": "#f6f4eb",
+    "textOn": "#130f02"
+  }
+}

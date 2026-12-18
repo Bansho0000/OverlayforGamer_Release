@@ -1,0 +1,26 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="200" viewBox="0 0 156 200">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{sheenOpacity}}" />
+      <stop offset="0.45" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bounce" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{bounceOpacity}}" />
+      <stop offset="0.4" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.95" />
+      <stop offset="0.3" stop-color="{{rim}}" stop-opacity="0.2" />
+      <stop offset="0.62" stop-color="{{rim}}" stop-opacity="0.08" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.6" />
+    </linearGradient>
+  </defs>
+  <path d="M 78 4 C 121 4 150 29 150 74 L 150 124 C 150 167 121 196 78 196 C 35 196 6 167 6 124 L 6 74 C 6 29 35 4 78 4 Z" fill="{{keyTint}}" fill-opacity="{{keyTintOpacity}}" />
+  <path d="M 78 4 C 121 4 150 29 150 74 L 150 124 C 150 167 121 196 78 196 C 35 196 6 167 6 124 L 6 74 C 6 29 35 4 78 4 Z" fill="url(#sheen)" />
+  <path d="M 78 4 C 121 4 150 29 150 74 L 150 124 C 150 167 121 196 78 196 C 35 196 6 167 6 124 L 6 74 C 6 29 35 4 78 4 Z" fill="url(#bounce)" />
+  <path d="M 78 4 C 121 4 150 29 150 74 L 150 124 C 150 167 121 196 78 196 C 35 196 6 167 6 124 L 6 74 C 6 29 35 4 78 4 Z" fill="none" stroke="{{glassLight}}" stroke-width="5" stroke-opacity="{{edgeOpacity}}" />
+  <path d="M 78 4 C 121 4 150 29 150 74 L 150 124 C 150 167 121 196 78 196 C 35 196 6 167 6 124 L 6 74 C 6 29 35 4 78 4 Z" fill="none" stroke="{{outline}}" stroke-width="2.5" stroke-opacity="{{outlineOpacity}}" />
+  <path d="M 78 4 C 121 4 150 29 150 74 L 150 124 C 150 167 121 196 78 196 C 35 196 6 167 6 124 L 6 74 C 6 29 35 4 78 4 Z" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+  <rect x="64" y="14" width="28" height="74" rx="14" ry="14" fill="{{wheelTrack}}" fill-opacity="{{wheelTrackOpacity}}" />
+</svg>

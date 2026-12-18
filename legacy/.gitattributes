@@ -1,0 +1,10 @@
+# Custom layout editor (Docs/custom-layout/format-v1.md).
+# The shared generated data is compared byte for byte by the tests and by
+# `make-custom-data.py --check`, so keep LF line ends on every PC.
+data/custom/** text eol=lf
+web/js/data/*.js text eol=lf
+tests/custom-layout/expected.json text eol=lf
+# Test samples and templates: the exact bytes matter (BOM, CRLF, broken
+# UTF-8, canonical form). Never convert them.
+tests/custom-layout/samples/** -text
+data/custom/templates/*.ofg.json -text

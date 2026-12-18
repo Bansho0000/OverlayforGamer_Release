@@ -1,0 +1,129 @@
+{
+  "license": "GPL-2.0-or-later",
+  "id": "mouse-only",
+  "name": "マウス単体",
+  "type": "keyboard",
+  "width": 220,
+  "height": 242,
+  "elements": [
+    {
+      "kind": "image",
+      "x": 0,
+      "y": 0,
+      "w": 220,
+      "h": 242,
+      "src": "parts/board_bg.svg"
+    },
+    {
+      "kind": "image",
+      "x": 36,
+      "y": 8,
+      "w": 176,
+      "h": 226,
+      "src": "parts/mouse_body.svg"
+    },
+    {
+      "kind": "button",
+      "input": "mouse.left",
+      "x": 40,
+      "y": 12,
+      "w": 82,
+      "h": 100,
+      "normal": "parts/mouse_left.svg",
+      "pressed": "parts/mouse_left_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "mouse.right",
+      "x": 126,
+      "y": 12,
+      "w": 82,
+      "h": 100,
+      "normal": "parts/mouse_right.svg",
+      "pressed": "parts/mouse_right_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "mouse.wheel_up",
+      "x": 112,
+      "y": 26,
+      "w": 24,
+      "h": 20,
+      "normal": "parts/wheel_up.svg",
+      "pressed": "parts/wheel_up_on.svg",
+      "flashMs": 120
+    },
+    {
+      "kind": "button",
+      "input": "mouse.middle",
+      "x": 112,
+      "y": 49,
+      "w": 24,
+      "h": 32,
+      "normal": "parts/wheel_mid.svg",
+      "pressed": "parts/wheel_mid_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "mouse.wheel_down",
+      "x": 112,
+      "y": 84,
+      "w": 24,
+      "h": 20,
+      "normal": "parts/wheel_down.svg",
+      "pressed": "parts/wheel_down_on.svg",
+      "flashMs": 120
+    },
+    {
+      "kind": "button",
+      "input": "mouse.x2",
+      "x": 8,
+      "y": 94,
+      "w": 24,
+      "h": 46,
+      "normal": "parts/mouse_side.svg",
+      "pressed": "parts/mouse_side_on.svg",
+      "label": {
+        "text": "X2",
+        "size": 12,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "mouse.x1",
+      "x": 8,
+      "y": 146,
+      "w": 24,
+      "h": 46,
+      "normal": "parts/mouse_side.svg",
+      "pressed": "parts/mouse_side_on.svg",
+      "label": {
+        "text": "X1",
+        "size": 12,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "image",
+      "x": 76,
+      "y": 123,
+      "w": 96,
+      "h": 96,
+      "src": "parts/mouse_radar.svg"
+    },
+    {
+      "kind": "mouse_move",
+      "x": 111,
+      "y": 158,
+      "w": 26,
+      "h": 26,
+      "travel": 32,
+      "normal": "parts/mouse_ball.svg",
+      "active": "parts/mouse_ball_on.svg",
+      "tail": "parts/mouse_tail.svg"
+    }
+  ]
+}

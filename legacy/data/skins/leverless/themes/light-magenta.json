@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・マゼンタ",
+  "vars": {
+    "body": "#ffe9f2",
+    "bodyInner": "#ffeff5",
+    "bodyTrim": "#ffd3e5",
+    "bodyBorder": "#fe72b7",
+    "socket": "#ffc7de",
+    "button": "#fcf7f9",
+    "buttonBorder": "#f469ae",
+    "dot": "#331b26",
+    "dotMuted": "#e65ca2",
+    "accent": "#f0269c",
+    "accentGlow": "#ff62b2",
+    "accentBorder": "#b10070",
+    "text": "#331b26",
+    "textOn": "#ffffff"
+  }
+}

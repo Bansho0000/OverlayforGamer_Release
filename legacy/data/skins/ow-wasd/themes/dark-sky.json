@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・水色",
+  "vars": {
+    "bg": "#002131",
+    "bgBorder": "#2580a9",
+    "key": "#083041",
+    "keyTop": "#193e50",
+    "keyBorder": "#348cb6",
+    "accent": "#4fc6ff",
+    "accentGlow": "#4fc6ff",
+    "accentBorder": "#d7f1ff",
+    "mouseBody": "#052c3e",
+    "mouseBorder": "#348cb6",
+    "wheelTrack": "#001e2c",
+    "text": "#edf5fa",
+    "textOn": "#02111a"
+  }
+}

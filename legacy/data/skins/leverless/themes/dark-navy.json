@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・紺",
+  "vars": {
+    "body": "#151e3b",
+    "bodyInner": "#192340",
+    "bodyTrim": "#0d1531",
+    "bodyBorder": "#3d5294",
+    "socket": "#0b132f",
+    "button": "#283352",
+    "buttonBorder": "#495fa3",
+    "dot": "#f0f4fc",
+    "dotMuted": "#4d63a7",
+    "accent": "#425cb3",
+    "accentGlow": "#425cb3",
+    "accentBorder": "#778fd4",
+    "text": "#f0f4fc",
+    "textOn": "#ffffff"
+  }
+}

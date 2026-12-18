@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・青",
+  "vars": {
+    "body": "#12213f",
+    "bodyInner": "#162543",
+    "bodyTrim": "#091734",
+    "bodyBorder": "#2558c0",
+    "socket": "#071532",
+    "button": "#253655",
+    "buttonBorder": "#3266cf",
+    "dot": "#eff4fc",
+    "dotMuted": "#356ad4",
+    "accent": "#2468f5",
+    "accentGlow": "#2468f5",
+    "accentBorder": "#74a4ff",
+    "text": "#eff4fc",
+    "textOn": "#ffffff"
+  }
+}

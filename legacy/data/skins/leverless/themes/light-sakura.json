@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・桜",
+  "vars": {
+    "body": "#ffeef3",
+    "bodyInner": "#fff4f7",
+    "bodyTrim": "#fed8e4",
+    "bodyBorder": "#f0abc3",
+    "socket": "#fccedd",
+    "button": "#fefafb",
+    "buttonBorder": "#e7a2ba",
+    "dot": "#301e24",
+    "dotMuted": "#da96ae",
+    "accent": "#ffa3c4",
+    "accentGlow": "#ffcddd",
+    "accentBorder": "#cf7898",
+    "text": "#301e24",
+    "textOn": "#1a0a10"
+  }
+}

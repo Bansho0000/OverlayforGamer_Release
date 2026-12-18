@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・紫",
+  "vars": {
+    "body": "#271a39",
+    "bodyTrim": "#1c0f2e",
+    "bodyBorder": "#7136b3",
+    "padSurface": "#342748",
+    "socket": "#1b0e2d",
+    "button": "#372a4b",
+    "buttonBorder": "#7a41be",
+    "stickCap": "#403355",
+    "stickRing": "#8048c4",
+    "dot": "#f5f2fb",
+    "dotMuted": "#8149c6",
+    "accent": "#8a35e0",
+    "accentGlow": "#8a35e0",
+    "accentBorder": "#b37ffb",
+    "text": "#f5f2fb",
+    "textOn": "#ffffff"
+  }
+}

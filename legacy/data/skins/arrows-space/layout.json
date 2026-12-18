@@ -1,0 +1,73 @@
+{
+  "id": "arrows-space",
+  "name": "スペース＋方向キー",
+  "type": "keyboard",
+  "width": 380,
+  "height": 128,
+  "elements": [
+    {
+      "kind": "image",
+      "x": 0,
+      "y": 0,
+      "w": 380,
+      "h": 128,
+      "src": "parts/board_bg.svg"
+    },
+    {
+      "kind": "button",
+      "input": "key.Space",
+      "x": 8,
+      "y": 66,
+      "w": 182,
+      "h": 54,
+      "normal": "parts/key_space.svg",
+      "pressed": "parts/key_space_on.svg",
+      "label": {
+        "text": "SPACE",
+        "size": 20,
+        "color": "{{text}}",
+        "pressedColor": "{{textOn}}"
+      }
+    },
+    {
+      "kind": "button",
+      "input": "key.Up",
+      "x": 260,
+      "y": 8,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/arrow_up.svg",
+      "pressed": "parts/arrow_up_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "key.Left",
+      "x": 202,
+      "y": 66,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/arrow_left.svg",
+      "pressed": "parts/arrow_left_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "key.Down",
+      "x": 260,
+      "y": 66,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/arrow_down.svg",
+      "pressed": "parts/arrow_down_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "key.Right",
+      "x": 318,
+      "y": 66,
+      "w": 54,
+      "h": 54,
+      "normal": "parts/arrow_right.svg",
+      "pressed": "parts/arrow_right_on.svg"
+    }
+  ]
+}

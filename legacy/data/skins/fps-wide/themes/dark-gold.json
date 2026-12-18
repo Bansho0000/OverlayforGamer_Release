@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・ゴールド",
+  "vars": {
+    "bg": "#271a00",
+    "bgBorder": "#8a681a",
+    "key": "#362807",
+    "keyTop": "#453516",
+    "keyBorder": "#977429",
+    "accent": "#cfa039",
+    "accentGlow": "#cfa039",
+    "accentBorder": "#fad690",
+    "mouseBody": "#332404",
+    "mouseBorder": "#977429",
+    "wheelTrack": "#231700",
+    "text": "#f7f3ec",
+    "textOn": "#160e02"
+  }
+}

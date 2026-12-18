@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "name": "edges",
+  "device": "keyboardMouse",
+  "width": 100,
+  "height": 50,
+  "elements": [
+    { "id": "full", "type": "button", "input": "key.A", "label": "", "x": 0, "y": 0, "width": 100, "height": 50 },
+    { "id": "right-edge", "type": "button", "input": "key.B", "label": "B", "x": 90, "y": 0, "width": 10, "height": 10 },
+    { "id": "bottom-edge", "type": "button", "input": "key.C", "label": "C", "x": 0, "y": 40, "width": 10, "height": 10 },
+    { "id": "corner", "type": "button", "input": "key.D", "label": "D", "x": 99, "y": 49, "width": 1, "height": 1 },
+    { "id": "Mixed_Case-9", "type": "button", "input": "key.E", "label": "E", "x": 0, "y": 0, "width": 15, "height": 15 }
+  ]
+}

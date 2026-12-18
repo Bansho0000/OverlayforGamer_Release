@@ -1,0 +1,25 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "紫",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#c199ff",
+    "boardTint": "#4a2675",
+    "boardTintOpacity": "0.38",
+    "keyTint": "#4a2675",
+    "keyTintOpacity": "0.34",
+    "sheenOpacity": "0.22",
+    "bounceOpacity": "0.08",
+    "edgeOpacity": "0.10",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#8a35e0",
+    "pressOpacity": "0.88",
+    "pressGlow": "#8a35e0",
+    "pressGlowOpacity": "0.50",
+    "text": "#ffffff",
+    "textOn": "#ffffff",
+    "socket": "#000000",
+    "socketOpacity": "0.18"
+  }
+}

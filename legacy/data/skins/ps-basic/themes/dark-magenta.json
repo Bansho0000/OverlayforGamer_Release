@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・マゼンタ",
+  "vars": {
+    "body": "#391627",
+    "bodyTrim": "#2d0b1d",
+    "bodyBorder": "#b62677",
+    "padSurface": "#482334",
+    "socket": "#2c0a1b",
+    "button": "#4b2637",
+    "buttonBorder": "#c23381",
+    "stickCap": "#553041",
+    "stickRing": "#c93a87",
+    "dot": "#fbf1f4",
+    "dotMuted": "#cb3c88",
+    "accent": "#f0269c",
+    "accentGlow": "#f0269c",
+    "accentBorder": "#ff98c7",
+    "text": "#fbf1f4",
+    "textOn": "#ffffff"
+  }
+}

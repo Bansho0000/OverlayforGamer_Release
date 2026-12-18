@@ -1,0 +1,27 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "黄緑",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#befb74",
+    "divider": "#befb74",
+    "boardTint": "#385800",
+    "boardTintOpacity": "0.38",
+    "keyTint": "#385800",
+    "keyTintOpacity": "0.34",
+    "sheenOpacity": "0.22",
+    "bounceOpacity": "0.08",
+    "edgeOpacity": "0.10",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#97dc28",
+    "pressOpacity": "0.88",
+    "pressGlow": "#97dc28",
+    "pressGlowOpacity": "0.50",
+    "wheelTrack": "#000000",
+    "wheelTrackOpacity": "0.18",
+    "dividerOpacity": "0.55",
+    "text": "#ffffff",
+    "textOn": "#0b1204"
+  }
+}

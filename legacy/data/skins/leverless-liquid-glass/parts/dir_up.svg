@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="74" height="74" viewBox="0 0 74 74">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{sheenOpacity}}" />
+      <stop offset="0.45" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bounce" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{bounceOpacity}}" />
+      <stop offset="0.4" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.95" />
+      <stop offset="0.3" stop-color="{{rim}}" stop-opacity="0.2" />
+      <stop offset="0.62" stop-color="{{rim}}" stop-opacity="0.08" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.6" />
+    </linearGradient>
+    <linearGradient id="rimIn" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.75" />
+      <stop offset="0.35" stop-color="{{rim}}" stop-opacity="0.12" />
+      <stop offset="0.65" stop-color="{{rim}}" stop-opacity="0.05" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+  <circle cx="37" cy="37" r="31.5" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="37" cy="37" r="31.5" fill="none" stroke="{{outline}}" stroke-width="1.6" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="37" cy="37" r="31.5" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <circle cx="37" cy="37" r="26.5" fill="{{keyTint}}" fill-opacity="{{keyTintOpacity}}" />
+  <circle cx="37" cy="37" r="26.5" fill="url(#sheen)" />
+  <circle cx="37" cy="37" r="26.5" fill="url(#bounce)" />
+  <circle cx="37" cy="37" r="26.5" fill="none" stroke="{{glassLight}}" stroke-width="3" stroke-opacity="{{edgeOpacity}}" />
+  <circle cx="37" cy="37" r="26.5" fill="none" stroke="{{outline}}" stroke-width="2" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="37" cy="37" r="26.5" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+  <polygon points="37,28 27,44 47,44" fill="{{text}}" fill-opacity="0.85" />
+</svg>

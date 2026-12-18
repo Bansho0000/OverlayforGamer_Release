@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・ゴールド",
+  "vars": {
+    "body": "#322303",
+    "bodyTrim": "#261900",
+    "bodyBorder": "#967328",
+    "padSurface": "#403111",
+    "socket": "#251800",
+    "button": "#433414",
+    "buttonBorder": "#a07d33",
+    "stickCap": "#4d3d1e",
+    "stickRing": "#a6833a",
+    "dot": "#f7f3ec",
+    "dotMuted": "#a8853b",
+    "accent": "#cfa039",
+    "accentGlow": "#cfa039",
+    "accentBorder": "#fad690",
+    "text": "#f7f3ec",
+    "textOn": "#160e02"
+  }
+}

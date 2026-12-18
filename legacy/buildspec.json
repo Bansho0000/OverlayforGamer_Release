@@ -1,0 +1,31 @@
+{
+    "dependencies": {
+        "obs-studio": {
+            "version": "30.0.2",
+            "baseUrl": "https://github.com/obsproject/obs-studio/archive/refs/tags",
+            "label": "OBS sources",
+            "hashes": {
+                "windows-x64": "970058c49322cfa9cd6d620abb393fed89743ba7e74bd9dbb6ebe0ea8141d9c7"
+            }
+        },
+        "prebuilt": {
+            "version": "2023-11-03",
+            "baseUrl": "https://github.com/obsproject/obs-deps/releases/download",
+            "label": "Pre-Built obs-deps",
+            "hashes": {
+                "windows-x64": "d0825a6fb65822c993a3059edfba70d72d2e632ef74893588cf12b1f0d329ce6"
+            }
+        }
+    },
+    "platformConfig": {
+        "macos": {
+            "bundleId": "com.overlayforgamer.overlay-for-gamer-legacy"
+        }
+    },
+    "name": "overlay-for-gamer-legacy",
+    "displayName": "Overlay for Gamer Legacy",
+    "version": "0.4.0",
+    "author": "Overlay for Gamer",
+    "website": "https://github.com/overlay-for-gamer/overlay-for-gamer",
+    "email": "noreply@example.com"
+}

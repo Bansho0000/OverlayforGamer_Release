@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="74" height="74" viewBox="0 0 74 74">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="1" />
+      <stop offset="0.35" stop-color="{{rim}}" stop-opacity="0.55" />
+      <stop offset="0.65" stop-color="{{rim}}" stop-opacity="0.35" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+  <circle cx="37" cy="37" r="31.5" fill="none" stroke="{{pressGlow}}" stroke-width="6" stroke-opacity="{{pressGlowOpacity}}" />
+  <circle cx="37" cy="37" r="31.5" fill="none" stroke="url(#rim)" stroke-width="1.4" />
+  <circle cx="37" cy="37" r="26.5" fill="{{press}}" fill-opacity="{{pressOpacity}}" />
+  <circle cx="37" cy="37" r="26.5" fill="url(#sheen)" />
+  <circle cx="37" cy="37" r="26.5" fill="none" stroke="{{outline}}" stroke-width="2" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="37" cy="37" r="26.5" fill="none" stroke="url(#rim)" stroke-width="1.6" />
+  <polygon points="37,28 27,44 47,44" fill="{{textOn}}" fill-opacity="0.92" />
+</svg>

@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・緑",
+  "vars": {
+    "body": "#e3f6e5",
+    "bodyInner": "#effaf1",
+    "bodyBorder": "#6cc17d",
+    "socket": "#bfe9c5",
+    "button": "#f5f9f6",
+    "buttonBorder": "#67bb78",
+    "stickCap": "#d0efd4",
+    "stickRing": "#5cb16e",
+    "accent": "#17a349",
+    "accentGlow": "#3ebd61",
+    "accentBorder": "#00742f",
+    "text": "#152919",
+    "textOn": "#ffffff"
+  }
+}

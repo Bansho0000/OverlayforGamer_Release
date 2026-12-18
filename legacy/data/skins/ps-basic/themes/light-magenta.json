@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・マゼンタ",
+  "vars": {
+    "body": "#ffebf3",
+    "bodyTrim": "#ffd3e5",
+    "bodyBorder": "#fe72b7",
+    "padSurface": "#fcf7f9",
+    "socket": "#ffc7de",
+    "button": "#fcf7f9",
+    "buttonBorder": "#f76cb1",
+    "stickCap": "#ffd9e8",
+    "stickRing": "#ea60a6",
+    "dot": "#331b26",
+    "dotMuted": "#fd71b6",
+    "accent": "#f0269c",
+    "accentGlow": "#ff62b2",
+    "accentBorder": "#b10070",
+    "text": "#331b26",
+    "textOn": "#ffffff"
+  }
+}

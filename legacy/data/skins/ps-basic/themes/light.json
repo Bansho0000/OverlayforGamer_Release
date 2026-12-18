@@ -1,0 +1,21 @@
+{
+  "name": "ライト",
+  "vars": {
+    "body": "#f0f3f9",
+    "bodyTrim": "#dce3f0",
+    "bodyBorder": "#b5c2d9",
+    "padSurface": "#ffffff",
+    "socket": "#d2dceb",
+    "button": "#ffffff",
+    "buttonBorder": "#a9b8d0",
+    "stickCap": "#e1e7f2",
+    "stickRing": "#93a4c0",
+    "dot": "#1b2433",
+    "dotMuted": "#b4c0d4",
+    "accent": "#2563eb",
+    "accentGlow": "#60a5fa",
+    "accentBorder": "#1d4ed8",
+    "text": "#1b2433",
+    "textOn": "#ffffff"
+  }
+}

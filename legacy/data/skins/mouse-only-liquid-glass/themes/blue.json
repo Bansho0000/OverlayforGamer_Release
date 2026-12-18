@@ -1,0 +1,25 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "青",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#87b0ff",
+    "boardTint": "#153881",
+    "boardTintOpacity": "0.38",
+    "keyTint": "#153881",
+    "keyTintOpacity": "0.34",
+    "sheenOpacity": "0.22",
+    "bounceOpacity": "0.08",
+    "edgeOpacity": "0.10",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#2468f5",
+    "pressOpacity": "0.88",
+    "pressGlow": "#2468f5",
+    "pressGlowOpacity": "0.50",
+    "wheelTrack": "#000000",
+    "wheelTrackOpacity": "0.18",
+    "text": "#ffffff",
+    "textOn": "#ffffff"
+  }
+}

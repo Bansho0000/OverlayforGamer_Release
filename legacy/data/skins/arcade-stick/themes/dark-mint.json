@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・ミント",
+  "vars": {
+    "body": "#023023",
+    "bodyInner": "#073527",
+    "bodyTrim": "#00261b",
+    "bodyBorder": "#369b7b",
+    "socket": "#002318",
+    "button": "#1c4638",
+    "buttonBorder": "#47a988",
+    "stickCap": "#244e40",
+    "stickRing": "#4cae8d",
+    "dot": "#edf6f2",
+    "dotMuted": "#4bad8c",
+    "accent": "#58e0b4",
+    "accentGlow": "#58e0b4",
+    "accentBorder": "#bfffe5",
+    "text": "#edf6f2",
+    "textOn": "#02140d"
+  }
+}

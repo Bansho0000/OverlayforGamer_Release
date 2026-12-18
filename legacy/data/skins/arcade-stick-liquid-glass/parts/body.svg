@@ -1,0 +1,86 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="360" viewBox="0 0 576 360">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{sheenOpacity}}" />
+      <stop offset="0.45" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bounce" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{bounceOpacity}}" />
+      <stop offset="0.4" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.95" />
+      <stop offset="0.3" stop-color="{{rim}}" stop-opacity="0.2" />
+      <stop offset="0.62" stop-color="{{rim}}" stop-opacity="0.08" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.6" />
+    </linearGradient>
+    <linearGradient id="rimIn" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.75" />
+      <stop offset="0.35" stop-color="{{rim}}" stop-opacity="0.12" />
+      <stop offset="0.65" stop-color="{{rim}}" stop-opacity="0.05" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+  <!-- Outer glass enclosure -->
+  <rect x="14" y="16" width="548" height="328" rx="22" ry="22" fill="{{boardTint}}" fill-opacity="{{boardTintOpacity}}" />
+  <rect x="14" y="16" width="548" height="328" rx="22" ry="22" fill="url(#sheen)" />
+  <rect x="14" y="16" width="548" height="328" rx="22" ry="22" fill="url(#bounce)" />
+  <rect x="14" y="16" width="548" height="328" rx="22" ry="22" fill="none" stroke="{{glassLight}}" stroke-width="5" stroke-opacity="{{edgeOpacity}}" />
+  <rect x="14" y="16" width="548" height="328" rx="22" ry="22" fill="none" stroke="{{outline}}" stroke-width="2.5" stroke-opacity="{{outlineOpacity}}" />
+  <rect x="14" y="16" width="548" height="328" rx="22" ry="22" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+  <!-- Top control bar divider -->
+  <line x1="16" y1="58" x2="560" y2="58" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <line x1="16" y1="58" x2="560" y2="58" stroke="url(#rim)" stroke-width="1.2" stroke-opacity="0.7" />
+  <!-- Top-left system button bay -->
+  <rect x="32" y="25" width="140" height="28" rx="14" ry="14" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <rect x="32" y="25" width="140" height="28" rx="14" ry="14" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <rect x="32" y="25" width="140" height="28" rx="14" ry="14" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <!-- Top-right L3/R3 sub-button bay -->
+  <rect x="448" y="25" width="96" height="28" rx="14" ry="14" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <rect x="448" y="25" width="96" height="28" rx="14" ry="14" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <rect x="448" y="25" width="96" height="28" rx="14" ry="14" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <!-- Inner top plate frame -->
+  <rect x="26" y="68" width="524" height="264" rx="14" ry="14" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <rect x="26" y="68" width="524" height="264" rx="14" ry="14" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <!-- Joystick well & dust washer -->
+  <circle cx="136" cy="198" r="68" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="136" cy="198" r="68" fill="none" stroke="{{outline}}" stroke-width="2" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="136" cy="198" r="68" fill="none" stroke="url(#rimIn)" stroke-width="1.5" />
+  <circle cx="136" cy="198" r="24" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="136" cy="198" r="24" fill="none" stroke="url(#rimIn)" stroke-width="1.1" />
+  <!-- 8-way gate guide ticks -->
+  <line x1="192.0" y1="198.0" x2="199.0" y2="198.0" stroke="{{text}}" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
+  <line x1="177.0" y1="239.0" x2="180.5" y2="242.5" stroke="{{text}}" stroke-width="1.3" stroke-opacity="0.45" stroke-linecap="round" />
+  <line x1="136.0" y1="254.0" x2="136.0" y2="261.0" stroke="{{text}}" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
+  <line x1="95.0" y1="239.0" x2="91.5" y2="242.5" stroke="{{text}}" stroke-width="1.3" stroke-opacity="0.45" stroke-linecap="round" />
+  <line x1="80.0" y1="198.0" x2="73.0" y2="198.0" stroke="{{text}}" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
+  <line x1="95.0" y1="157.0" x2="91.5" y2="153.5" stroke="{{text}}" stroke-width="1.3" stroke-opacity="0.45" stroke-linecap="round" />
+  <line x1="136.0" y1="142.0" x2="136.0" y2="135.0" stroke="{{text}}" stroke-width="1.8" stroke-opacity="0.45" stroke-linecap="round" />
+  <line x1="177.0" y1="157.0" x2="180.5" y2="153.5" stroke="{{text}}" stroke-width="1.3" stroke-opacity="0.45" stroke-linecap="round" />
+  <!-- Attack button socket recesses -->
+  <circle cx="286" cy="174" r="27.5" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="286" cy="174" r="27.5" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="286" cy="174" r="27.5" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <circle cx="352" cy="156" r="27.5" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="352" cy="156" r="27.5" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="352" cy="156" r="27.5" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <circle cx="419" cy="156" r="27.5" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="419" cy="156" r="27.5" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="419" cy="156" r="27.5" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <circle cx="486" cy="168" r="27.5" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="486" cy="168" r="27.5" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="486" cy="168" r="27.5" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <circle cx="286" cy="240" r="27.5" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="286" cy="240" r="27.5" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="286" cy="240" r="27.5" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <circle cx="352" cy="222" r="27.5" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="352" cy="222" r="27.5" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="352" cy="222" r="27.5" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <circle cx="419" cy="222" r="27.5" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="419" cy="222" r="27.5" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="419" cy="222" r="27.5" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+  <circle cx="486" cy="234" r="27.5" fill="{{socket}}" fill-opacity="{{socketOpacity}}" />
+  <circle cx="486" cy="234" r="27.5" fill="none" stroke="{{outline}}" stroke-width="1.5" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="486" cy="234" r="27.5" fill="none" stroke="url(#rimIn)" stroke-width="1.2" />
+</svg>

@@ -1,0 +1,188 @@
+{
+  "license": "GPL-2.0-or-later",
+  "id": "leverless-liquid-glass",
+  "name": "レバーレス（透過）",
+  "type": "gamepad",
+  "width": 576,
+  "height": 360,
+  "elements": [
+    {
+      "kind": "image",
+      "x": 0,
+      "y": 0,
+      "w": 576,
+      "h": 360,
+      "src": "parts/body.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.back",
+      "x": 41,
+      "y": 29,
+      "w": 34,
+      "h": 20,
+      "normal": "parts/sys_back.svg",
+      "pressed": "parts/sys_back_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.guide",
+      "x": 85,
+      "y": 29,
+      "w": 34,
+      "h": 20,
+      "normal": "parts/sys_guide.svg",
+      "pressed": "parts/sys_guide_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.start",
+      "x": 129,
+      "y": 29,
+      "w": 34,
+      "h": 20,
+      "normal": "parts/sys_start.svg",
+      "pressed": "parts/sys_start_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.dpad_left",
+      "x": 49,
+      "y": 135,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/dir_left.svg",
+      "pressed": "parts/dir_left_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.dpad_down",
+      "x": 112,
+      "y": 125,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/dir_down.svg",
+      "pressed": "parts/dir_down_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.dpad_right",
+      "x": 173,
+      "y": 143,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/dir_right.svg",
+      "pressed": "parts/dir_right_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.dpad_up",
+      "x": 213,
+      "y": 237,
+      "w": 74,
+      "h": 74,
+      "normal": "parts/dir_up.svg",
+      "pressed": "parts/dir_up_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.l3",
+      "x": 225,
+      "y": 77,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn_extra.svg",
+      "pressed": "parts/btn_extra_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.r3",
+      "x": 305,
+      "y": 251,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn_extra.svg",
+      "pressed": "parts/btn_extra_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.west",
+      "x": 276,
+      "y": 127,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn.svg",
+      "pressed": "parts/btn_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.north",
+      "x": 338,
+      "y": 109,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn.svg",
+      "pressed": "parts/btn_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.rb",
+      "x": 402,
+      "y": 109,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn.svg",
+      "pressed": "parts/btn_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.lb",
+      "x": 465,
+      "y": 121,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn.svg",
+      "pressed": "parts/btn_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.south",
+      "x": 276,
+      "y": 191,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn.svg",
+      "pressed": "parts/btn_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.east",
+      "x": 338,
+      "y": 173,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn.svg",
+      "pressed": "parts/btn_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.rt",
+      "x": 402,
+      "y": 173,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn.svg",
+      "pressed": "parts/btn_on.svg"
+    },
+    {
+      "kind": "button",
+      "input": "pad.lt",
+      "x": 465,
+      "y": 185,
+      "w": 62,
+      "h": 62,
+      "normal": "parts/btn.svg",
+      "pressed": "parts/btn_on.svg"
+    }
+  ]
+}

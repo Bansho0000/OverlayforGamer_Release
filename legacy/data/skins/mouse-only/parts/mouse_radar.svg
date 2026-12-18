@@ -1,0 +1,12 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <circle cx="36" cy="36" r="33" fill="{{wheelTrack}}" fill-opacity="0.72" stroke="{{mouseBorder}}" stroke-width="1.5" />
+  <circle cx="36" cy="36" r="17" fill="none" stroke="{{mouseBorder}}" stroke-width="1" stroke-opacity="0.42" />
+  <line x1="9" y1="36" x2="63" y2="36" stroke="{{mouseBorder}}" stroke-width="1" stroke-opacity="0.22" />
+  <line x1="36" y1="9" x2="36" y2="63" stroke="{{mouseBorder}}" stroke-width="1" stroke-opacity="0.22" />
+  <line x1="36" y1="3" x2="36" y2="8.5" stroke="{{mouseBorder}}" stroke-width="1.6" stroke-opacity="0.8" stroke-linecap="round" />
+  <line x1="36" y1="63.5" x2="36" y2="69" stroke="{{mouseBorder}}" stroke-width="1.6" stroke-opacity="0.8" stroke-linecap="round" />
+  <line x1="3" y1="36" x2="8.5" y2="36" stroke="{{mouseBorder}}" stroke-width="1.6" stroke-opacity="0.8" stroke-linecap="round" />
+  <line x1="63.5" y1="36" x2="69" y2="36" stroke="{{mouseBorder}}" stroke-width="1.6" stroke-opacity="0.8" stroke-linecap="round" />
+  <circle cx="36" cy="36" r="2" fill="{{mouseBorder}}" fill-opacity="0.75" />
+</svg>

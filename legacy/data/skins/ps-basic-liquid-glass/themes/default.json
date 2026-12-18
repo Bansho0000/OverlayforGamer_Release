@@ -1,0 +1,25 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "クリア（標準）",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#ffffff",
+    "boardTint": "#10141e",
+    "boardTintOpacity": "0.16",
+    "keyTint": "#10141e",
+    "keyTintOpacity": "0.14",
+    "sheenOpacity": "0.22",
+    "bounceOpacity": "0.08",
+    "edgeOpacity": "0.10",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#ffffff",
+    "pressOpacity": "0.78",
+    "pressGlow": "#ffffff",
+    "pressGlowOpacity": "0.30",
+    "text": "#ffffff",
+    "textOn": "#0b1220",
+    "socket": "#000000",
+    "socketOpacity": "0.18"
+  }
+}

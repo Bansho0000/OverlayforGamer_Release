@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・銀",
+  "vars": {
+    "body": "#f1f3f5",
+    "bodyInner": "#f6f7f8",
+    "bodyTrim": "#e1e4e8",
+    "bodyBorder": "#bcc1c8",
+    "socket": "#d9dce1",
+    "button": "#fbfbfb",
+    "buttonBorder": "#b3b8c0",
+    "dot": "#222426",
+    "dotMuted": "#a7acb3",
+    "accent": "#b9c0ca",
+    "accentGlow": "#d3dae4",
+    "accentBorder": "#8e949e",
+    "text": "#222426",
+    "textOn": "#0b1016"
+  }
+}

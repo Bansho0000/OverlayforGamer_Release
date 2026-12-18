@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "name": "inputs",
+  "device": "keyboardMouse",
+  "width": 480,
+  "height": 32,
+  "elements": [
+    { "id": "i0", "type": "button", "input": "mouse.wheel_up", "label": "", "x": 0, "y": 0, "width": 32, "height": 32 },
+    { "id": "i1", "type": "button", "input": "mouse.wheel_down", "label": "", "x": 32, "y": 0, "width": 32, "height": 32 },
+    { "id": "i2", "type": "button", "input": "mouse.middle", "label": "", "x": 64, "y": 0, "width": 32, "height": 32 },
+    { "id": "i3", "type": "button", "input": "mouse.x1", "label": "", "x": 96, "y": 0, "width": 32, "height": 32 },
+    { "id": "i4", "type": "button", "input": "mouse.x2", "label": "", "x": 128, "y": 0, "width": 32, "height": 32 },
+    { "id": "i5", "type": "button", "input": "key.LShift", "label": "", "x": 160, "y": 0, "width": 32, "height": 32 },
+    { "id": "i6", "type": "button", "input": "key.RShift", "label": "", "x": 192, "y": 0, "width": 32, "height": 32 },
+    { "id": "i7", "type": "button", "input": "key.8", "label": "", "x": 224, "y": 0, "width": 32, "height": 32 },
+    { "id": "i8", "type": "button", "input": "key.Numpad8", "label": "", "x": 256, "y": 0, "width": 32, "height": 32 },
+    { "id": "i9", "type": "button", "input": "key.NumpadEnter", "label": "", "x": 288, "y": 0, "width": 32, "height": 32 },
+    { "id": "i10", "type": "button", "input": "key.Enter", "label": "", "x": 320, "y": 0, "width": 32, "height": 32 },
+    { "id": "i11", "type": "button", "input": "key.Oem102", "label": "", "x": 352, "y": 0, "width": 32, "height": 32 },
+    { "id": "i12", "type": "button", "input": "key.Kana", "label": "", "x": 384, "y": 0, "width": 32, "height": 32 },
+    { "id": "i13", "type": "button", "input": "key.LWin", "label": "", "x": 416, "y": 0, "width": 32, "height": 32 },
+    { "id": "i14", "type": "button", "input": "key.F24", "label": "", "x": 448, "y": 0, "width": 32, "height": 32 }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "name": "Arrow Keys + Space",
+  "device": "keyboardMouse",
+  "width": 380,
+  "height": 128,
+  "elements": [
+    { "id": "space", "type": "button", "input": "key.Space", "label": "SPACE", "x": 8, "y": 66, "width": 182, "height": 54 },
+    { "id": "up", "type": "button", "input": "key.Up", "label": "↑", "x": 260, "y": 8, "width": 54, "height": 54 },
+    { "id": "left", "type": "button", "input": "key.Left", "label": "←", "x": 202, "y": 66, "width": 54, "height": 54 },
+    { "id": "down", "type": "button", "input": "key.Down", "label": "↓", "x": 260, "y": 66, "width": 54, "height": 54 },
+    { "id": "right", "type": "button", "input": "key.Right", "label": "→", "x": 318, "y": 66, "width": 54, "height": 54 }
+  ]
+}

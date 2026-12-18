@@ -1,0 +1,20 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・ワインレッド",
+  "vars": {
+    "body": "#ffe6e8",
+    "bodyInner": "#ffeced",
+    "bodyTrim": "#ffd0d5",
+    "bodyBorder": "#d76f7f",
+    "socket": "#ffc5cb",
+    "button": "#f9f4f4",
+    "buttonBorder": "#ce6677",
+    "dot": "#341b1f",
+    "dotMuted": "#c05a6b",
+    "accent": "#a3123f",
+    "accentGlow": "#bf3455",
+    "accentBorder": "#650022",
+    "text": "#341b1f",
+    "textOn": "#ffffff"
+  }
+}

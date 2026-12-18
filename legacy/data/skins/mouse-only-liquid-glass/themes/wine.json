@@ -1,0 +1,25 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ワインレッド",
+  "vars": {
+    "glassLight": "#ffffff",
+    "rim": "#ff8799",
+    "boardTint": "#6e0b29",
+    "boardTintOpacity": "0.38",
+    "keyTint": "#6e0b29",
+    "keyTintOpacity": "0.34",
+    "sheenOpacity": "0.22",
+    "bounceOpacity": "0.08",
+    "edgeOpacity": "0.10",
+    "outline": "#000000",
+    "outlineOpacity": "0",
+    "press": "#b02349",
+    "pressOpacity": "0.88",
+    "pressGlow": "#b02349",
+    "pressGlowOpacity": "0.50",
+    "wheelTrack": "#000000",
+    "wheelTrackOpacity": "0.18",
+    "text": "#ffffff",
+    "textOn": "#ffffff"
+  }
+}

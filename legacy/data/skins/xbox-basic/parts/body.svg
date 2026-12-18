@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="440" viewBox="0 0 640 440">
+  <path d="M 184 94 C 134 94 94 118 76 168 L 40 286 C 24 342 36 402 82 414 C 122 424 152 400 174 370 C 194 342 224 330 264 330 L 376 330 C 416 330 446 342 466 370 C 488 400 518 424 558 414 C 604 402 616 342 600 286 L 564 168 C 546 118 506 94 456 94 L 388 94 C 368 94 358 102 320 102 C 282 102 272 94 252 94 Z" fill="{{body}}" stroke="{{bodyBorder}}" stroke-width="3" />
+  <path d="M 188 110 C 144 110 110 132 94 176 L 62 284 C 50 326 56 376 88 388 C 116 398 142 380 160 352 C 182 322 218 314 264 314 L 376 314 C 422 314 458 322 480 352 C 498 380 524 398 552 388 C 584 376 590 326 578 284 L 546 176 C 530 132 496 110 452 110 Z" fill="{{bodyInner}}" fill-opacity="0.55" />
+  <circle cx="168" cy="188" r="46" fill="{{socket}}" stroke="{{bodyBorder}}" stroke-width="2" />
+  <circle cx="404" cy="262" r="46" fill="{{socket}}" stroke="{{bodyBorder}}" stroke-width="2" />
+  <circle cx="232" cy="262" r="48" fill="{{socket}}" stroke="{{bodyBorder}}" stroke-width="2" />
+</svg>

@@ -1,0 +1,16 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・ミント",
+  "vars": {
+    "bg": "#e2f9ef",
+    "bgBorder": "#84e0be",
+    "key": "#f8fcfa",
+    "keyTop": "#eefdf7",
+    "keyBorder": "#7ed9b8",
+    "accent": "#58e0b4",
+    "accentGlow": "#76fbcd",
+    "accentBorder": "#10b289",
+    "text": "#0f2820",
+    "textOn": "#02140d"
+  }
+}

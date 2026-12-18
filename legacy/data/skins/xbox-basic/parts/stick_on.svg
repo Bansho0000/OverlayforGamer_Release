@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="29" fill="none" stroke="{{accentGlow}}" stroke-width="5" stroke-opacity="0.35" />
+  <circle cx="32" cy="32" r="29" fill="{{accent}}" stroke="{{accentBorder}}" stroke-width="2.5" />
+  <circle cx="32" cy="32" r="19" fill="{{accent}}" stroke="{{textOn}}" stroke-width="1.8" stroke-opacity="0.7" />
+  <circle cx="32" cy="32" r="6" fill="{{textOn}}" fill-opacity="0.85" />
+</svg>

@@ -1,0 +1,29 @@
+{
+  "formatVersion": 1,
+  "name": "WASD + Mouse",
+  "device": "keyboardMouse",
+  "width": 520,
+  "height": 186,
+  "elements": [
+    { "id": "tab", "type": "button", "input": "key.Tab", "label": "TAB", "x": 8, "y": 8, "width": 80, "height": 54 },
+    { "id": "q", "type": "button", "input": "key.Q", "label": "Q", "x": 92, "y": 8, "width": 54, "height": 54 },
+    { "id": "w", "type": "button", "input": "key.W", "label": "W", "x": 150, "y": 8, "width": 54, "height": 54 },
+    { "id": "e", "type": "button", "input": "key.E", "label": "E", "x": 208, "y": 8, "width": 54, "height": 54 },
+    { "id": "r", "type": "button", "input": "key.R", "label": "R", "x": 266, "y": 8, "width": 54, "height": 54 },
+    { "id": "lshift", "type": "button", "input": "key.LShift", "label": "SHIFT", "x": 8, "y": 66, "width": 96, "height": 54 },
+    { "id": "a", "type": "button", "input": "key.A", "label": "A", "x": 108, "y": 66, "width": 54, "height": 54 },
+    { "id": "s", "type": "button", "input": "key.S", "label": "S", "x": 166, "y": 66, "width": 54, "height": 54 },
+    { "id": "d", "type": "button", "input": "key.D", "label": "D", "x": 224, "y": 66, "width": 54, "height": 54 },
+    { "id": "f", "type": "button", "input": "key.F", "label": "F", "x": 282, "y": 66, "width": 54, "height": 54 },
+    { "id": "lctrl", "type": "button", "input": "key.LCtrl", "label": "CTRL", "x": 8, "y": 124, "width": 84, "height": 54 },
+    { "id": "space", "type": "button", "input": "key.Space", "label": "SPACE", "x": 96, "y": 124, "width": 182, "height": 54 },
+    { "id": "v", "type": "button", "input": "key.V", "label": "V", "x": 282, "y": 124, "width": 54, "height": 54 },
+    { "id": "mouse-left", "type": "button", "input": "mouse.left", "label": "L", "x": 352, "y": 8, "width": 64, "height": 88 },
+    { "id": "wheel-up", "type": "button", "input": "mouse.wheel_up", "label": "W↑", "x": 420, "y": 8, "width": 24, "height": 24 },
+    { "id": "mouse-middle", "type": "button", "input": "mouse.middle", "label": "M", "x": 420, "y": 36, "width": 24, "height": 24 },
+    { "id": "wheel-down", "type": "button", "input": "mouse.wheel_down", "label": "W↓", "x": 420, "y": 64, "width": 24, "height": 24 },
+    { "id": "mouse-right", "type": "button", "input": "mouse.right", "label": "R", "x": 448, "y": 8, "width": 64, "height": 88 },
+    { "id": "mouse-x2", "type": "button", "input": "mouse.x2", "label": "X2", "x": 352, "y": 100, "width": 76, "height": 36 },
+    { "id": "mouse-x1", "type": "button", "input": "mouse.x1", "label": "X1", "x": 352, "y": 142, "width": 76, "height": 36 }
+  ]
+}

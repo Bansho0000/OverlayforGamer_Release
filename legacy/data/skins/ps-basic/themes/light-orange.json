@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・オレンジ",
+  "vars": {
+    "body": "#ffefe7",
+    "bodyTrim": "#ffd9c6",
+    "bodyBorder": "#fd9960",
+    "padSurface": "#fdf9f6",
+    "socket": "#ffcfb6",
+    "button": "#fdf9f6",
+    "buttonBorder": "#f6935a",
+    "stickCap": "#ffdfce",
+    "stickRing": "#e9874f",
+    "dot": "#331e12",
+    "dotMuted": "#fb975f",
+    "accent": "#ff7a1a",
+    "accentGlow": "#ffa676",
+    "accentBorder": "#c25800",
+    "text": "#331e12",
+    "textOn": "#1a0b04"
+  }
+}

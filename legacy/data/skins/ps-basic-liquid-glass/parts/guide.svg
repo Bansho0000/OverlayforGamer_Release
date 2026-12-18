@@ -1,0 +1,32 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{sheenOpacity}}" />
+      <stop offset="0.45" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bounce" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="{{bounceOpacity}}" />
+      <stop offset="0.4" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.95" />
+      <stop offset="0.3" stop-color="{{rim}}" stop-opacity="0.2" />
+      <stop offset="0.62" stop-color="{{rim}}" stop-opacity="0.08" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.6" />
+    </linearGradient>
+    <linearGradient id="rimIn" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="0.75" />
+      <stop offset="0.35" stop-color="{{rim}}" stop-opacity="0.12" />
+      <stop offset="0.65" stop-color="{{rim}}" stop-opacity="0.05" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.35" />
+    </linearGradient>
+  </defs>
+  <circle cx="20" cy="20" r="17" fill="{{keyTint}}" fill-opacity="{{keyTintOpacity}}" />
+  <circle cx="20" cy="20" r="17" fill="url(#sheen)" />
+  <circle cx="20" cy="20" r="17" fill="url(#bounce)" />
+  <circle cx="20" cy="20" r="17" fill="none" stroke="{{glassLight}}" stroke-width="3" stroke-opacity="{{edgeOpacity}}" />
+  <circle cx="20" cy="20" r="17" fill="none" stroke="{{outline}}" stroke-width="2" stroke-opacity="{{outlineOpacity}}" />
+  <circle cx="20" cy="20" r="17" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+  <circle cx="20" cy="20" r="8" fill="none" stroke="{{text}}" stroke-width="2" stroke-opacity="0.6" />
+</svg>

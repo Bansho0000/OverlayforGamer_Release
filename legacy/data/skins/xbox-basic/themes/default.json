@@ -1,0 +1,18 @@
+{
+  "name": "ダーク（標準）",
+  "vars": {
+    "body": "#1b212e",
+    "bodyInner": "#232b3d",
+    "bodyBorder": "#3b4866",
+    "socket": "#111621",
+    "button": "#262f42",
+    "buttonBorder": "#4a597a",
+    "stickCap": "#2d374d",
+    "stickRing": "#526387",
+    "accent": "#22d37a",
+    "accentGlow": "#22d37a",
+    "accentBorder": "#8ef7c0",
+    "text": "#eef4ff",
+    "textOn": "#0b1a12"
+  }
+}

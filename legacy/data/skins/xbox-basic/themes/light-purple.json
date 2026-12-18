@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・紫",
+  "vars": {
+    "body": "#f1eaff",
+    "bodyInner": "#f7f3ff",
+    "bodyBorder": "#b380fc",
+    "socket": "#e2d2ff",
+    "button": "#f7f6fa",
+    "buttonBorder": "#ae7bf6",
+    "stickCap": "#e9deff",
+    "stickRing": "#a470ea",
+    "accent": "#8a35e0",
+    "accentGlow": "#a253fc",
+    "accentBorder": "#5f00a5",
+    "text": "#271f34",
+    "textOn": "#ffffff"
+  }
+}

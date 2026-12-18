@@ -1,0 +1,22 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ライト・ゴールド",
+  "vars": {
+    "body": "#fbf2e1",
+    "bodyTrim": "#f2e0be",
+    "bodyBorder": "#d5b16c",
+    "padSurface": "#fbf9f6",
+    "socket": "#efd8ad",
+    "button": "#fbf9f6",
+    "buttonBorder": "#ceab66",
+    "stickCap": "#f4e5c7",
+    "stickRing": "#c2a05b",
+    "dot": "#2c220f",
+    "dotMuted": "#d3b06b",
+    "accent": "#cfa039",
+    "accentGlow": "#e9b956",
+    "accentBorder": "#a07600",
+    "text": "#2c220f",
+    "textOn": "#160e02"
+  }
+}

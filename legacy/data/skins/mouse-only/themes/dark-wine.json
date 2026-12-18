@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・ワインレッド",
+  "vars": {
+    "bg": "#2d0910",
+    "bgBorder": "#862139",
+    "key": "#3c161d",
+    "keyTop": "#4b242a",
+    "keyBorder": "#942e44",
+    "accent": "#b02349",
+    "accentGlow": "#b02349",
+    "accentBorder": "#d66d7d",
+    "mouseBody": "#39131a",
+    "mouseBorder": "#942e44",
+    "wheelTrack": "#29060d",
+    "text": "#fcf1f2",
+    "textOn": "#ffffff"
+  }
+}

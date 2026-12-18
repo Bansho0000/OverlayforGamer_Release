@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10.5" fill="{{pressGlow}}" fill-opacity="0.22" />
+  <circle cx="12" cy="12" r="8.2" fill="{{pressGlow}}" fill-opacity="0.38" />
+  <circle cx="12" cy="12" r="6" fill="{{press}}" fill-opacity="{{pressOpacity}}" stroke="{{rim}}" stroke-width="1.4" stroke-opacity="0.85" />
+  <circle cx="10.4" cy="10.4" r="1.8" fill="{{glassLight}}" fill-opacity="0.65" />
+</svg>

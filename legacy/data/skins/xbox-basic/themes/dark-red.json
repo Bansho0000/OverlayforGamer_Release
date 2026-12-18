@@ -1,0 +1,19 @@
+{
+  "license": "GPL-2.0-or-later",
+  "name": "ダーク・赤",
+  "vars": {
+    "body": "#3e1816",
+    "bodyInner": "#4a2220",
+    "bodyBorder": "#b72e31",
+    "socket": "#310c0b",
+    "button": "#4e2624",
+    "buttonBorder": "#c2383a",
+    "stickCap": "#572f2c",
+    "stickRing": "#c83e3f",
+    "accent": "#f0323c",
+    "accentGlow": "#f0323c",
+    "accentBorder": "#ff9790",
+    "text": "#fcf1f0",
+    "textOn": "#ffffff"
+  }
+}

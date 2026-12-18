@@ -1,0 +1,20 @@
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="54" viewBox="0 0 82 54">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="{{glassLight}}" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="{{glassLight}}" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="{{rim}}" stop-opacity="1" />
+      <stop offset="0.35" stop-color="{{rim}}" stop-opacity="0.55" />
+      <stop offset="0.65" stop-color="{{rim}}" stop-opacity="0.35" />
+      <stop offset="1" stop-color="{{rim}}" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="79" height="51" rx="11" ry="11" fill="none" stroke="{{pressGlow}}" stroke-width="3" stroke-opacity="{{pressGlowOpacity}}" />
+  <rect x="1.5" y="1.5" width="79" height="51" rx="11" ry="11" fill="{{press}}" fill-opacity="{{pressOpacity}}" />
+  <rect x="1.5" y="1.5" width="79" height="51" rx="11" ry="11" fill="url(#sheen)" />
+  <rect x="1.5" y="1.5" width="79" height="51" rx="11" ry="11" fill="none" stroke="{{outline}}" stroke-width="2" stroke-opacity="{{outlineOpacity}}" />
+  <rect x="1.5" y="1.5" width="79" height="51" rx="11" ry="11" fill="none" stroke="url(#rim)" stroke-width="1.5" />
+</svg>
