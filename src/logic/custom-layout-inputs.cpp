@@ -80,6 +80,10 @@ constexpr InputInfo kInputs[] = {
 	{"pad.r3", GP}, {"pad.dpad_up", GP}, {"pad.dpad_down", GP},
 	{"pad.dpad_left", GP}, {"pad.dpad_right", GP},
 	{"pad.arcade_stick", GP, InputKind::Stick},
+	// 0.6.0 extra buttons (plugin 0.6.0 and later)
+	{"pad.misc1", GP}, {"pad.touchpad", GP},
+	{"pad.right_paddle1", GP}, {"pad.right_paddle2", GP},
+	{"pad.left_paddle1", GP}, {"pad.left_paddle2", GP},
 };
 
 } // namespace

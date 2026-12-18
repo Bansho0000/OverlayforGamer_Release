@@ -82,6 +82,18 @@ const char *map_gamepad_button(Uint8 button)
 		return "pad.dpad_left";
 	case SDL_GAMEPAD_BUTTON_DPAD_RIGHT:
 		return "pad.dpad_right";
+	case SDL_GAMEPAD_BUTTON_MISC1:
+		return "pad.misc1";
+	case SDL_GAMEPAD_BUTTON_TOUCHPAD:
+		return "pad.touchpad";
+	case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE1:
+		return "pad.right_paddle1";
+	case SDL_GAMEPAD_BUTTON_LEFT_PADDLE1:
+		return "pad.left_paddle1";
+	case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE2:
+		return "pad.right_paddle2";
+	case SDL_GAMEPAD_BUTTON_LEFT_PADDLE2:
+		return "pad.left_paddle2";
 	default:
 		return nullptr;
 	}

@@ -20,13 +20,18 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 
 #include "skin/skin-loader.hpp"
 
+#include "logic/stamp-cache.hpp"
+
 #include <obs-module.h>
 
 #include <algorithm>
 #include <cctype>
 #include <climits>
+#include <cmath>
 #include <filesystem>
+#include <mutex>
 #include <unordered_map>
+#include <unordered_set>
 
 namespace ofg {
 
@@ -211,6 +216,43 @@ bool check_label_length(const std::string &text, const std::string &where,
 	return true;
 }
 
+// Reads an optional history digit style object ("frames" / "numpad").
+// obj may be nullptr (the object is missing); then only the fallbacks are
+// used. Values that are present must be inside their ranges.
+bool parse_history_digit_style(obs_data_t *obj, const std::string &where,
+			       int fallback_text_size,
+			       const std::string &fallback_text_color,
+			       HistoryDigitStyleSpec &out_style,
+			       std::string &out_error)
+{
+	out_style = HistoryDigitStyleSpec{};
+	out_style.text_size = fallback_text_size;
+	out_style.text_color = fallback_text_color;
+	if (!obj) {
+		return true;
+	}
+
+	if (obs_data_has_user_value(obj, "textSize") &&
+	    !get_int_in_range(obj, "textSize", 1, kMaxLabelSize, where,
+			      out_style.text_size, out_error)) {
+		return false;
+	}
+	out_style.text_color = get_string_field(obj, "textColor",
+						fallback_text_color.c_str());
+	out_style.outline_color = get_string_field(obj, "outlineColor");
+	if (obs_data_has_user_value(obj, "outlineWidth")) {
+		if (!get_int_in_range(obj, "outlineWidth", 0, kMaxOutlineWidth,
+				      where, out_style.outline_width,
+				      out_error)) {
+			return false;
+		}
+	} else {
+		out_style.outline_width = out_style.outline_color.empty() ? 0
+									  : 2;
+	}
+	return true;
+}
+
 bool has_layout_json(const fs::path &dir)
 {
 	std::error_code ec;
@@ -234,8 +276,7 @@ template<typename Fn> void for_each_subdirectory(const fs::path &dir, Fn fn)
 	}
 }
 
-void add_skin(const fs::path &skin_dir, bool is_user_skin,
-	      std::unordered_map<std::string, SkinSummary> &out_map)
+SkinSummary read_skin_summary(const fs::path &skin_dir, bool is_user_skin)
 {
 	const fs::path layout_path = skin_dir / "layout.json";
 	const std::string folder_name = skin_dir.filename().u8string();
@@ -262,8 +303,60 @@ void add_skin(const fs::path &skin_dir, bool is_user_skin,
 		summary.type = parse_skin_type(
 			obs_data_get_string(json.ptr, "type"));
 	}
+	return summary;
+}
 
-	out_map[summary.id] = std::move(summary);
+// What discover_skins() read from each layout.json, keyed by the file's
+// path (0.6.0, A3). One per process; guarded by g_scan_mutex because skins
+// are listed from the UI thread and from the threads that create sources.
+std::mutex g_scan_mutex;
+StampCache<SkinSummary> g_scan_cache;
+
+// The stamp (last write time and size) of a file. False when either cannot
+// be read; the file is then read every time and not remembered.
+bool get_file_stamp(const fs::path &path, FileStamp &out_stamp)
+{
+	std::error_code ec;
+	const auto time = fs::last_write_time(path, ec);
+	if (ec) {
+		return false;
+	}
+	const auto size = fs::file_size(path, ec);
+	if (ec) {
+		return false;
+	}
+	out_stamp.write_time =
+		static_cast<int64_t>(time.time_since_epoch().count());
+	out_stamp.size = static_cast<uint64_t>(size);
+	return true;
+}
+
+// Called with g_scan_mutex held. seen_keys collects the layout.json paths
+// found in this scan (only those with a stamp), for keep_only().
+void add_skin(const fs::path &skin_dir, bool is_user_skin,
+	      std::unordered_map<std::string, SkinSummary> &out_map,
+	      std::unordered_set<std::string> &seen_keys)
+{
+	const fs::path layout_path = skin_dir / "layout.json";
+
+	SkinSummary summary;
+	FileStamp stamp;
+	if (get_file_stamp(layout_path, stamp)) {
+		const std::string key = layout_path.u8string();
+		seen_keys.insert(key);
+		if (const SkinSummary *cached = g_scan_cache.find(key, stamp)) {
+			summary = *cached;
+		} else {
+			summary = read_skin_summary(skin_dir, is_user_skin);
+			g_scan_cache.put(key, stamp, summary);
+		}
+	} else {
+		summary = read_skin_summary(skin_dir, is_user_skin);
+	}
+	summary.is_user_skin = is_user_skin;
+
+	std::string id = summary.id;
+	out_map[id] = std::move(summary);
 }
 
 // Finds skins up to two folders deep:
@@ -272,7 +365,8 @@ void add_skin(const fs::path &skin_dir, bool is_user_skin,
 // A folder that has its own layout.json is a skin; its sub-folders are not
 // searched. Deeper folders are not searched, to keep the scan cheap.
 void scan_skins_directory(const std::string &base_dir, bool is_user_skin,
-			  std::unordered_map<std::string, SkinSummary> &out_map)
+			  std::unordered_map<std::string, SkinSummary> &out_map,
+			  std::unordered_set<std::string> &seen_keys)
 {
 	if (base_dir.empty()) {
 		return;
@@ -286,12 +380,13 @@ void scan_skins_directory(const std::string &base_dir, bool is_user_skin,
 
 	for_each_subdirectory(root, [&](const fs::path &dir) {
 		if (has_layout_json(dir)) {
-			add_skin(dir, is_user_skin, out_map);
+			add_skin(dir, is_user_skin, out_map, seen_keys);
 			return;
 		}
 		for_each_subdirectory(dir, [&](const fs::path &sub) {
 			if (has_layout_json(sub)) {
-				add_skin(sub, is_user_skin, out_map);
+				add_skin(sub, is_user_skin, out_map,
+					 seen_keys);
 			}
 		});
 	});
@@ -336,10 +431,18 @@ std::vector<SkinSummary>
 discover_skins(const std::vector<SkinType> &allowed_types)
 {
 	std::unordered_map<std::string, SkinSummary> skin_map;
+	const std::string bundled_dir = get_bundled_skins_dir();
+	const std::string user_dir = get_user_skins_dir(true);
 
-	// Scan bundled first, then user skins so user skins override matching IDs.
-	scan_skins_directory(get_bundled_skins_dir(), false, skin_map);
-	scan_skins_directory(get_user_skins_dir(true), true, skin_map);
+	{
+		std::lock_guard<std::mutex> lock(g_scan_mutex);
+		std::unordered_set<std::string> seen_keys;
+		// Scan bundled first, then user skins so user skins override
+		// matching IDs.
+		scan_skins_directory(bundled_dir, false, skin_map, seen_keys);
+		scan_skins_directory(user_dir, true, skin_map, seen_keys);
+		g_scan_cache.keep_only(seen_keys);
+	}
 
 	std::vector<SkinSummary> results;
 	results.reserve(skin_map.size());
@@ -362,6 +465,12 @@ discover_skins(const std::vector<SkinType> &allowed_types)
 			  return a.id < b.id;
 		  });
 	return results;
+}
+
+void clear_skin_scan_cache()
+{
+	std::lock_guard<std::mutex> lock(g_scan_mutex);
+	g_scan_cache.clear();
 }
 
 std::vector<SkinThemeInfo> list_skin_themes(const std::string &skin_dir)
@@ -763,6 +872,51 @@ bool load_history_skin_layout(const std::string &skin_dir,
 					out_layout.label_text[key] = val;
 				}
 			}
+		}
+	}
+
+	// Optional "frames" object (frame count digits, 0.6.0). Older plugin
+	// versions do not read it, so it must stay optional.
+	{
+		ObsDataGuard frames_obj(obs_data_get_obj(json.ptr, "frames"));
+		if (!parse_history_digit_style(
+			    frames_obj.ptr, "frames.", out_layout.badge.text_size,
+			    out_layout.badge.text_color, out_layout.frames.style,
+			    out_error)) {
+			return false;
+		}
+		out_layout.frames.width = 0;
+		out_layout.frames.gap = out_layout.badge.gap;
+		if (frames_obj.ptr) {
+			if (obs_data_has_user_value(frames_obj.ptr, "width") &&
+			    !get_int_in_range(frames_obj.ptr, "width", 0,
+					      kMaxSkinPixels, "frames.",
+					      out_layout.frames.width,
+					      out_error)) {
+				return false;
+			}
+			if (obs_data_has_user_value(frames_obj.ptr, "gap") &&
+			    !get_int_in_range(frames_obj.ptr, "gap", 0,
+					      kMaxSkinPixels, "frames.",
+					      out_layout.frames.gap, out_error)) {
+				return false;
+			}
+		}
+	}
+
+	// Optional "numpad" object (numpad-notation digits, 0.6.0). The
+	// default size is 0.8 x arrow.size, kept within the label size limit.
+	{
+		const int numpad_default_size = std::clamp(
+			static_cast<int>(std::lround(
+				static_cast<double>(out_layout.arrow.size) * 0.8)),
+			1, kMaxLabelSize);
+		ObsDataGuard numpad_obj(obs_data_get_obj(json.ptr, "numpad"));
+		if (!parse_history_digit_style(
+			    numpad_obj.ptr, "numpad.", numpad_default_size,
+			    out_layout.badge.text_color, out_layout.numpad.style,
+			    out_error)) {
+			return false;
 		}
 	}
 

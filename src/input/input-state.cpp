@@ -168,6 +168,9 @@ constexpr std::string_view kPadSlotNames[kPadSlotCount] = {
 	"pad.lb",      "pad.rb",       "pad.back",      "pad.start",
 	"pad.guide",   "pad.l3",       "pad.r3",        "pad.dpad_up",
 	"pad.dpad_down", "pad.dpad_left", "pad.dpad_right",
+	// 0.6.0 extra buttons (same order as PadSlot)
+	"pad.misc1",   "pad.touchpad", "pad.right_paddle1", "pad.left_paddle1",
+	"pad.right_paddle2", "pad.left_paddle2",
 };
 
 const std::unordered_map<std::string_view, uint16_t> &button_index_map()

@@ -28,6 +28,7 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 #include "logic/display-name-logic.hpp"
 #include "logic/gamepad-demand-logic.hpp"
 #include "logic/mouse-motion-logic.hpp"
+#include "logic/skin-catalog-logic.hpp"
 #include "skin/custom-render.hpp"
 #include "skin/loaded-skin.hpp"
 #include "skin/skin-loader.hpp"
@@ -62,6 +63,10 @@ namespace cl = custom_layout;
 
 constexpr const char *kPropSkinError = "skin_error";
 constexpr const char *kPropSkinId = "skin_id";
+// 0.6.0 (A2): the design of the skin list. Always skin_design_key(skin_id)
+// (written in create, by the design list and by design_sync_task), so that
+// opening the properties never changes the settings.
+constexpr const char *kPropSkinDesign = "skin_design";
 constexpr const char *kPropThemeId = "theme_id";
 constexpr const char *kPropScalePercent = "scale_percent";
 constexpr const char *kPropGamepadId = "gamepad_id";
@@ -1505,9 +1510,10 @@ std::string refresh_custom_ui(obs_properties_t *props, InputOverlaySource *ctx,
 	const bool involved = custom || is_custom(c);
 	const bool dirty = d != c;
 
-	static const char *kSkinOnly[] = {kPropSkinId,          kPropThemeId,
-					  kPropStickDeadzone,   kPropMouseSensitivity,
-					  kPropReloadSkin,      kPropOpenSkinsFolder};
+	static const char *kSkinOnly[] = {kPropSkinDesign,    kPropSkinId,
+					  kPropThemeId,       kPropStickDeadzone,
+					  kPropMouseSensitivity, kPropReloadSkin,
+					  kPropOpenSkinsFolder};
 	for (const char *name : kSkinOnly) {
 		set_visible(props, name, !custom, sig);
 	}
@@ -1650,20 +1656,126 @@ std::string refresh_custom_ui(obs_properties_t *props, InputOverlaySource *ctx,
 	return sig;
 }
 
+// ---- Design list (0.6.0, A2) ----------------------------------------------
+
+// The design of a skin ID; "" when there is no skin at all.
+std::string design_key_of(const std::string &skin_id)
+{
+	return skin_id.empty() ? std::string() : skin_design_key(skin_id);
+}
+
+std::vector<SkinDesignGroup>
+design_groups(const std::vector<SkinSummary> &skins)
+{
+	std::vector<CatalogSkin> catalog;
+	catalog.reserve(skins.size());
+	for (const SkinSummary &s : skins) {
+		catalog.push_back(CatalogSkin{s.id, !s.is_user_skin});
+	}
+	return group_skins_by_design(catalog);
+}
+
+// Name of a design in the list: "スタンダード" / "その他", or the part in
+// brackets of the first skin's name ("キーマウ広域（透過）" -> "透過"; in
+// English "Keyboard + Mouse Compact (Liquid Glass)" -> "Liquid Glass").
+std::string design_label(const std::string &key,
+			 const std::vector<SkinDesignGroup> &groups,
+			 const std::vector<SkinSummary> &skins,
+			 const std::string &locale)
+{
+	if (key == kDesignStandard) {
+		return T("Property.Design.Standard");
+	}
+	if (key == kDesignOther) {
+		return T("Property.Design.Other");
+	}
+	for (const SkinDesignGroup &g : groups) {
+		if (g.key != key || g.skin_ids.empty()) {
+			continue;
+		}
+		if (const SkinSummary *s =
+			    find_skin_by_id(skins, g.skin_ids.front())) {
+			const std::string name = design_name_from_display_name(
+				skin_display_name(s->id, s->name, locale));
+			if (!name.empty()) {
+				return name;
+			}
+		}
+		break;
+	}
+	return title_case_id(key);
+}
+
+void populate_design_list_property(obs_property_t *design_prop,
+				   const std::vector<SkinDesignGroup> &groups,
+				   const std::vector<SkinSummary> &skins,
+				   const std::string &current_design)
+{
+	obs_property_list_clear(design_prop);
+	const std::string locale = obs_get_locale();
+	bool found = false;
+	for (const SkinDesignGroup &g : groups) {
+		const std::string label = design_label(g.key, groups, skins, locale);
+		obs_property_list_add_string(design_prop, label.c_str(),
+					     g.key.c_str());
+		found = found || g.key == current_design;
+	}
+	// The current skin is missing and its design has no skin left.
+	if (!current_design.empty() && !found) {
+		const std::string label =
+			design_label(current_design, groups, skins, locale);
+		const size_t idx = obs_property_list_add_string(
+			design_prop, label.c_str(), current_design.c_str());
+		obs_property_list_item_disable(design_prop, idx, true);
+	}
+}
+
+// The theme to use after the skin changed by a design change: the same ID
+// when the new skin has it, otherwise "default", otherwise the first one
+// (what load_skin_theme() would show).
+std::string theme_for_skin(const std::string &skin_dir,
+			   const std::string &theme_id)
+{
+	const auto themes = list_skin_themes(skin_dir);
+	const auto has = [&](const std::string &id) {
+		return std::any_of(themes.begin(), themes.end(),
+				   [&](const SkinThemeInfo &t) {
+					   return t.id == id;
+				   });
+	};
+	if (!theme_id.empty() && has(theme_id)) {
+		return theme_id;
+	}
+	if (themes.empty() || has(kDefaultThemeId)) {
+		return kDefaultThemeId;
+	}
+	return themes.front().id;
+}
+
+// The skin list shows the skins of the design of current_skin_id only.
 void populate_skin_list_property(obs_property_t *skin_prop,
 				 const std::vector<SkinSummary> &skins,
+				 const std::vector<SkinDesignGroup> &groups,
 				 const std::string &current_skin_id)
 {
 	obs_property_list_clear(skin_prop);
 	const std::string locale = obs_get_locale();
+	const std::string design = design_key_of(current_skin_id);
 	bool found = false;
-	for (const auto &s : skins) {
-		const std::string label =
-			skin_display_name(s.id, s.name, locale);
-		obs_property_list_add_string(skin_prop, label.c_str(),
-					     s.id.c_str());
-		if (s.id == current_skin_id) {
-			found = true;
+	for (const SkinDesignGroup &g : groups) {
+		if (g.key != design) {
+			continue;
+		}
+		for (const std::string &id : g.skin_ids) {
+			const SkinSummary *s = find_skin_by_id(skins, id);
+			if (!s) {
+				continue;
+			}
+			const std::string label =
+				skin_display_name(s->id, s->name, locale);
+			obs_property_list_add_string(skin_prop, label.c_str(),
+						     s->id.c_str());
+			found = found || s->id == current_skin_id;
 		}
 	}
 	if (!current_skin_id.empty() && !found) {
@@ -1758,6 +1870,96 @@ bool on_skin_selection_changed_impl(void *priv, obs_properties_t *props,
 	sync_edit_state(ctx, settings);
 	ctx->ui_signature = refresh_custom_ui(props, ctx, settings);
 	return true;
+}
+
+// Modified callback of the design list (0.6.0, A2). OBS also calls it each
+// time the dialog builds its list; then skin_design already matches skin_id
+// and nothing is written (so closing the dialog with × asks nothing). Only a
+// design that differs from the skin's own is a choice of the user.
+bool on_design_selection_changed_impl(void *priv, obs_properties_t *props,
+				      obs_property_t *, obs_data_t *settings)
+{
+	auto *ctx = static_cast<InputOverlaySource *>(priv);
+	if (!ctx) {
+		return false;
+	}
+	std::lock_guard<std::mutex> settings_lock(ctx->settings_mutex);
+
+	std::string skin_id = get_string(settings, kPropSkinId);
+	std::string theme_id = get_string(settings, kPropThemeId);
+	if (theme_id.empty()) {
+		theme_id = kDefaultThemeId;
+	}
+	const std::string selected = get_string(settings, kPropSkinDesign);
+	const auto groups = design_groups(ctx->available_skins);
+
+	if (selected != design_key_of(skin_id)) {
+		const std::string next =
+			pick_skin_for_design(groups, selected, skin_id);
+		if (!next.empty()) {
+			skin_id = next;
+			std::string dir;
+			if (const SkinSummary *s =
+				    find_skin_by_id(ctx->available_skins, next)) {
+				dir = s->dir_path;
+			}
+			theme_id = theme_for_skin(dir, theme_id);
+			obs_data_set_string(settings, kPropSkinId, skin_id.c_str());
+			obs_data_set_string(settings, kPropThemeId,
+					    theme_id.c_str());
+		}
+	}
+
+	if (obs_property_t *p = obs_properties_get(props, kPropSkinDesign)) {
+		populate_design_list_property(p, groups, ctx->available_skins,
+					      design_key_of(skin_id));
+	}
+	if (obs_property_t *p = obs_properties_get(props, kPropSkinId)) {
+		populate_skin_list_property(p, ctx->available_skins, groups,
+					    skin_id);
+	}
+	if (obs_property_t *p = obs_properties_get(props, kPropThemeId)) {
+		std::string dir;
+		if (const SkinSummary *s =
+			    find_skin_by_id(ctx->available_skins, skin_id)) {
+			dir = s->dir_path;
+		}
+		populate_theme_list_property(p, dir, theme_id);
+	}
+
+	update_error_property(props, ctx);
+	sync_edit_state(ctx, settings);
+	ctx->ui_signature = refresh_custom_ui(props, ctx, settings);
+	return true;
+}
+
+// update() saw a skin_id whose design is not skin_design (a tool changed
+// skin_id only): set skin_design on the UI thread (update() never writes
+// the settings). Same source lifetime handling as commit_task.
+void design_sync_task(void *param)
+{
+	auto *weak = static_cast<obs_weak_source_t *>(param);
+	run_guarded("design sync task", [&] {
+		obs_source_t *src = obs_weak_source_get_source(weak);
+		if (!src) {
+			return;
+		}
+		if (InputOverlaySource *ctx = ctx_from_source(src)) {
+			std::lock_guard<std::mutex> lock(ctx->settings_mutex);
+			obs_data_t *s = obs_source_get_settings(src);
+			const std::string want =
+				design_key_of(get_string(s, kPropSkinId));
+			// Check again: it may have been fixed in the meantime.
+			if (!want.empty() &&
+			    get_string(s, kPropSkinDesign) != want) {
+				obs_data_set_string(s, kPropSkinDesign,
+						    want.c_str());
+			}
+			obs_data_release(s);
+		}
+		obs_source_release(src);
+	});
+	obs_weak_source_release(weak);
 }
 
 // Modified callback of the custom layout properties and of the shared ones
@@ -1866,11 +2068,19 @@ bool on_reload_skin_clicked_impl(obs_properties_t *props, obs_property_t *,
 	}
 	std::lock_guard<std::mutex> settings_lock(ctx->settings_mutex);
 
+	clear_skin_scan_cache();
 	reload_skin_for_source(ctx, true);
 
+	const auto groups = design_groups(ctx->available_skins);
+	if (obs_property_t *design_prop =
+		    obs_properties_get(props, kPropSkinDesign)) {
+		populate_design_list_property(design_prop, groups,
+					      ctx->available_skins,
+					      design_key_of(ctx->skin_id));
+	}
 	if (obs_property_t *skin_prop = obs_properties_get(props, kPropSkinId)) {
 		populate_skin_list_property(skin_prop, ctx->available_skins,
-					    ctx->skin_id);
+					    groups, ctx->skin_id);
 	}
 	if (obs_property_t *theme_prop =
 		    obs_properties_get(props, kPropThemeId)) {
@@ -2076,6 +2286,15 @@ bool on_skin_selection_changed(void *priv, obs_properties_t *props, obs_property
 	});
 }
 
+bool on_design_selection_changed(void *priv, obs_properties_t *props,
+				 obs_property_t *prop, obs_data_t *settings)
+{
+	return run_guarded("on_design_selection_changed", false, [&] {
+		return on_design_selection_changed_impl(priv, props, prop,
+							settings);
+	});
+}
+
 bool on_reload_skin_clicked(obs_properties_t *props, obs_property_t *prop,
 	void *priv)
 {
@@ -2236,15 +2455,25 @@ const char *input_overlay_get_name(void *)
 	return obs_module_text("Source.InputOverlay");
 }
 
+std::vector<std::string> skin_ids(const std::vector<SkinSummary> &skins)
+{
+	std::vector<std::string> ids;
+	ids.reserve(skins.size());
+	for (const SkinSummary &s : skins) {
+		ids.push_back(s.id);
+	}
+	return ids;
+}
+
 void input_overlay_get_defaults(obs_data_t *settings)
 {
-	const auto skins = discover_skins(overlay_skin_types());
-	if (!skins.empty()) {
-		obs_data_set_default_string(settings, kPropSkinId,
-					    skins.front().id.c_str());
-	} else {
-		obs_data_set_default_string(settings, kPropSkinId, "");
-	}
+	// 0.6.0 (A1): a new source starts with "ow-wasd" when it is installed
+	// (discover_skins() lists in ID order, so the fallback is the old one).
+	const std::string default_skin =
+		preferred_default_skin_id(skin_ids(discover_skins(
+			overlay_skin_types())));
+	obs_data_set_default_string(settings, kPropSkinId,
+				    default_skin.c_str());
 	obs_data_set_default_string(settings, kPropThemeId, kDefaultThemeId);
 	obs_data_set_default_int(settings, kPropScalePercent,
 				 kDefaultScalePercent);
@@ -2276,6 +2505,47 @@ void input_overlay_get_defaults(obs_data_t *settings)
 	obs_data_set_default_string(settings, kPropEditSelected, "");
 	obs_data_set_default_int(settings, kPropEditX, 0);
 	obs_data_set_default_int(settings, kPropEditY, 0);
+}
+
+// True when at least one key of settings has a stored (user) value.
+bool has_any_user_value(obs_data_t *settings)
+{
+	for (obs_data_item_t *item = obs_data_first(settings); item;
+	     obs_data_item_next(&item)) {
+		if (obs_data_item_has_user_value(item)) {
+			obs_data_item_release(&item);
+			return true;
+		}
+	}
+	return false;
+}
+
+// create(), before restore_committed() (0.6.0, A1): skin_id is always
+// stored as a user value, so that a source made with 0.6.0 is never taken
+// for an old one. OBS does not save values equal to the default, so a
+// source saved by 0.5.0 or earlier without choosing a skin has no skin_id;
+// it keeps the skin it showed then (the first one in ID order).
+void ensure_skin_id_saved(obs_data_t *settings)
+{
+	if (obs_data_has_user_value(settings, kPropSkinId)) {
+		return;
+	}
+	const bool old_source = has_any_user_value(settings);
+	const auto skins = discover_skins(overlay_skin_types());
+	if (skins.empty()) {
+		return;
+	}
+	if (old_source) {
+		const std::string &id = skins.front().id;
+		obs_data_set_string(settings, kPropSkinId, id.c_str());
+		blog(LOG_INFO,
+		     "[overlay-for-gamer] skin kept from the previous version: %s",
+		     id.c_str());
+	} else {
+		const std::string id =
+			preferred_default_skin_id(skin_ids(skins));
+		obs_data_set_string(settings, kPropSkinId, id.c_str());
+	}
 }
 
 // create(): only the committed values survive a reload, restart, duplicate
@@ -2372,11 +2642,21 @@ obs_properties_t *input_overlay_get_properties(void *data)
 		(ctx && !ctx->theme_id.empty()) ? ctx->theme_id
 						: kDefaultThemeId;
 
+	// Design selector (0.6.0, A2), then the skins of that design.
+	const auto groups = design_groups(skins);
+	obs_property_t *design_prop = obs_properties_add_list(
+		props, kPropSkinDesign, obs_module_text("Property.Design"),
+		OBS_COMBO_TYPE_LIST, OBS_COMBO_FORMAT_STRING);
+	populate_design_list_property(design_prop, groups, skins,
+				      design_key_of(current_skin));
+	obs_property_set_modified_callback2(design_prop,
+					    on_design_selection_changed, ctx);
+
 	// Skin selector.
 	obs_property_t *skin_prop = obs_properties_add_list(
 		props, kPropSkinId, obs_module_text("Property.Skin"),
 		OBS_COMBO_TYPE_LIST, OBS_COMBO_FORMAT_STRING);
-	populate_skin_list_property(skin_prop, skins, current_skin);
+	populate_skin_list_property(skin_prop, skins, groups, current_skin);
 	obs_property_set_modified_callback2(skin_prop,
 					    on_skin_selection_changed, ctx);
 
@@ -2550,6 +2830,15 @@ void input_overlay_update(void *data, obs_data_t *settings)
 		 (new_scale != ctx->scale_percent) ||
 		 (!ctx->loaded_skin && ctx->last_error.empty()));
 
+	// 0.6.0 (A2): skin_id changed without skin_design (e.g. by a tool).
+	// Fixed on the UI thread; update() never writes the settings.
+	if (new_skin_id != ctx->skin_id && !new_skin_id.empty() &&
+	    get_string(settings, kPropSkinDesign) !=
+		    design_key_of(new_skin_id)) {
+		obs_queue_task(OBS_TASK_UI, design_sync_task,
+			       obs_source_get_weak_source(ctx->source), false);
+	}
+
 	ctx->skin_id = new_skin_id;
 	ctx->theme_id = new_theme_id;
 	ctx->scale_percent = new_scale;
@@ -2659,6 +2948,17 @@ void *input_overlay_create(obs_data_t *settings, obs_source_t *source)
 	auto *ctx = new InputOverlaySource();
 	ctx->source = source;
 	InputManager::instance().acquire();
+	run_guarded("skin_id", [&] {
+		ensure_skin_id_saved(settings);
+		// 0.6.0 (A2): the design list matches the skin before any
+		// dialog opens (no change made by just opening it).
+		const std::string design =
+			design_key_of(get_string(settings, kPropSkinId));
+		if (!design.empty()) {
+			obs_data_set_string(settings, kPropSkinDesign,
+					    design.c_str());
+		}
+	});
 	run_guarded("restore", [&] { restore_committed(ctx, settings); });
 	run_guarded("update", [&] { input_overlay_update(ctx, settings); });
 	return ctx;

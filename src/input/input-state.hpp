@@ -78,6 +78,14 @@ enum class PadSlot : uint8_t {
 	DpadDown,
 	DpadLeft,
 	DpadRight,
+	// 0.6.0: extra buttons. Skins and custom layouts only (never mapped to
+	// the input history).
+	Misc1,
+	Touchpad,
+	RightPaddle1,
+	LeftPaddle1,
+	RightPaddle2,
+	LeftPaddle2,
 	Count,
 };
 
@@ -89,7 +97,7 @@ enum class InputRefKind : uint8_t {
 	Button,    // key.* or mouse.left/right/middle/x1/x2 (index into buttons)
 	WheelUp,   // mouse.wheel_up
 	WheelDown, // mouse.wheel_down
-	PadButton, // pad.south ... pad.dpad_right (index = PadSlot)
+	PadButton, // pad.south ... pad.left_paddle2 (index = PadSlot)
 	PadTrigger, // pad.lt (0) / pad.rt (1)
 	PadStick,  // pad.left_stick (0) / pad.right_stick (1) / pad.arcade_stick (2)
 };

@@ -58,6 +58,9 @@ add_library(
     src/logic/gamepad-demand-logic.cpp
     src/logic/japanese-key-logic.hpp
     src/logic/japanese-key-logic.cpp
+    src/logic/skin-catalog-logic.hpp
+    src/logic/skin-catalog-logic.cpp
+    src/logic/stamp-cache.hpp
     src/logic/custom-layout-errors.hpp
     src/logic/custom-layout-errors.cpp
     src/logic/custom-layout-json.hpp

@@ -30,8 +30,15 @@ namespace ofg {
 std::string get_bundled_skins_dir();
 std::string get_user_skins_dir(bool create_if_missing);
 
+// Lists the skins in the bundled and user folders. What was read from each
+// layout.json is remembered with the file's last write time and size, and
+// read again only when one of them changes (or the file is new).
 std::vector<SkinSummary>
 discover_skins(const std::vector<SkinType> &allowed_types);
+
+// Forgets what discover_skins() remembered, so the next call reads every
+// layout.json again ("reload skin" buttons).
+void clear_skin_scan_cache();
 
 std::vector<SkinThemeInfo> list_skin_themes(const std::string &skin_dir);
 

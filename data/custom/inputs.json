@@ -3707,6 +3707,144 @@
         "ja": "十字キー（ハットスイッチ）を優先し、未入力のときは左スティックの傾きに連動します。",
         "en": "Follows the D-pad (hat switch) first, falling back to the left stick."
       }
+    },
+    {
+      "id": "pad.misc1",
+      "device": "gamepad",
+      "group": "padExtra",
+      "name": {
+        "ja": "共有ボタン（Xbox：共有／PS5：マイク／Switch：キャプチャ）",
+        "en": "Share (Xbox Share / PS5 Mic / Switch Capture)"
+      },
+      "defaultLabel": "SHARE",
+      "browser": {
+        "capturable": false
+      },
+      "windows": [
+        {
+          "sdl": "SDL_GAMEPAD_BUTTON_MISC1"
+        }
+      ],
+      "notes": {
+        "ja": "ブラウザでは押して選べない（Gamepad API の標準の並びにない）。一覧から選ぶ。Xbox 系のパッドは、つなぎ方によっては Windows 標準の読み方（XInput）になり、取れないことがある。",
+        "en": "The browser cannot detect this button (not in the standard Gamepad API mapping). Pick it from the list. Xbox-type pads may be read through XInput depending on the connection, and then this button cannot be read."
+      },
+      "minPlugin": "0.6.0"
+    },
+    {
+      "id": "pad.touchpad",
+      "device": "gamepad",
+      "group": "padExtra",
+      "name": {
+        "ja": "タッチパッド押し込み（DualShock 4・DualSense）",
+        "en": "Touchpad Click (DualShock 4 / DualSense)"
+      },
+      "defaultLabel": "TOUCH",
+      "browser": {
+        "capturable": false
+      },
+      "windows": [
+        {
+          "sdl": "SDL_GAMEPAD_BUTTON_TOUCHPAD"
+        }
+      ],
+      "notes": {
+        "ja": "ブラウザでは押して選べない（Gamepad API の標準の並びにない）。一覧から選ぶ。押し込みだけ対応。触った位置は対象外。",
+        "en": "The browser cannot detect this button (not in the standard Gamepad API mapping). Pick it from the list. Only the click is read, not the touch position."
+      },
+      "minPlugin": "0.6.0"
+    },
+    {
+      "id": "pad.right_paddle1",
+      "device": "gamepad",
+      "group": "padExtra",
+      "name": {
+        "ja": "右上の背面パドル（Xbox Elite：P1）",
+        "en": "Upper Right Paddle (Xbox Elite P1)"
+      },
+      "defaultLabel": "P1",
+      "browser": {
+        "capturable": false
+      },
+      "windows": [
+        {
+          "sdl": "SDL_GAMEPAD_BUTTON_RIGHT_PADDLE1"
+        }
+      ],
+      "notes": {
+        "ja": "ブラウザでは押して選べない（Gamepad API の標準の並びにない）。一覧から選ぶ。Xbox 系のパッドは、つなぎ方によっては Windows 標準の読み方（XInput）になり、取れないことがある。",
+        "en": "The browser cannot detect this button (not in the standard Gamepad API mapping). Pick it from the list. Xbox-type pads may be read through XInput depending on the connection, and then this button cannot be read."
+      },
+      "minPlugin": "0.6.0"
+    },
+    {
+      "id": "pad.right_paddle2",
+      "device": "gamepad",
+      "group": "padExtra",
+      "name": {
+        "ja": "右下の背面パドル（Xbox Elite：P2）",
+        "en": "Lower Right Paddle (Xbox Elite P2)"
+      },
+      "defaultLabel": "P2",
+      "browser": {
+        "capturable": false
+      },
+      "windows": [
+        {
+          "sdl": "SDL_GAMEPAD_BUTTON_RIGHT_PADDLE2"
+        }
+      ],
+      "notes": {
+        "ja": "ブラウザでは押して選べない（Gamepad API の標準の並びにない）。一覧から選ぶ。Xbox 系のパッドは、つなぎ方によっては Windows 標準の読み方（XInput）になり、取れないことがある。",
+        "en": "The browser cannot detect this button (not in the standard Gamepad API mapping). Pick it from the list. Xbox-type pads may be read through XInput depending on the connection, and then this button cannot be read."
+      },
+      "minPlugin": "0.6.0"
+    },
+    {
+      "id": "pad.left_paddle1",
+      "device": "gamepad",
+      "group": "padExtra",
+      "name": {
+        "ja": "左上の背面パドル（Xbox Elite：P3）",
+        "en": "Upper Left Paddle (Xbox Elite P3)"
+      },
+      "defaultLabel": "P3",
+      "browser": {
+        "capturable": false
+      },
+      "windows": [
+        {
+          "sdl": "SDL_GAMEPAD_BUTTON_LEFT_PADDLE1"
+        }
+      ],
+      "notes": {
+        "ja": "ブラウザでは押して選べない（Gamepad API の標準の並びにない）。一覧から選ぶ。Xbox 系のパッドは、つなぎ方によっては Windows 標準の読み方（XInput）になり、取れないことがある。",
+        "en": "The browser cannot detect this button (not in the standard Gamepad API mapping). Pick it from the list. Xbox-type pads may be read through XInput depending on the connection, and then this button cannot be read."
+      },
+      "minPlugin": "0.6.0"
+    },
+    {
+      "id": "pad.left_paddle2",
+      "device": "gamepad",
+      "group": "padExtra",
+      "name": {
+        "ja": "左下の背面パドル（Xbox Elite：P4）",
+        "en": "Lower Left Paddle (Xbox Elite P4)"
+      },
+      "defaultLabel": "P4",
+      "browser": {
+        "capturable": false
+      },
+      "windows": [
+        {
+          "sdl": "SDL_GAMEPAD_BUTTON_LEFT_PADDLE2"
+        }
+      ],
+      "notes": {
+        "ja": "ブラウザでは押して選べない（Gamepad API の標準の並びにない）。一覧から選ぶ。Xbox 系のパッドは、つなぎ方によっては Windows 標準の読み方（XInput）になり、取れないことがある。",
+        "en": "The browser cannot detect this button (not in the standard Gamepad API mapping). Pick it from the list. Xbox-type pads may be read through XInput depending on the connection, and then this button cannot be read."
+      },
+      "minPlugin": "0.6.0"
     }
   ]
 }

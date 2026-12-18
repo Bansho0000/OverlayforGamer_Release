@@ -35,4 +35,8 @@ std::string skin_display_name(const std::string &id, const std::string &name,
 std::string theme_display_name(const std::string &id, const std::string &name,
 			       const std::string &locale);
 
+// The English name made from an id: "cyber-white" -> "Cyber White" (also
+// used for a design key when no design name can be taken from a skin name).
+std::string title_case_id(const std::string &id);
+
 } // namespace ofg

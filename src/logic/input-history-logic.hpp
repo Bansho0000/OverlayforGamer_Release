@@ -66,6 +66,8 @@ enum class PadButton : size_t {
 	RT,
 	L3,
 	R3,
+	// 0.6.0: Back (Xbox View / PS4 SHARE / PS5 Create / Switch -).
+	Back,
 	Count,
 };
 
@@ -86,10 +88,47 @@ enum class HistoryAction {
 	H,
 	SP,
 	AUTO,
-	// Common
+	// Dedicated Parry / Impact / Throw buttons. Modern only since 0.6.0
+	// (classic uses combos; see migrate_classic_action()).
 	DP,
 	DI,
 	THROW,
+	// 0.6.0: combo bindings (specification 0.6.0, 4.10). One pad button
+	// bound to a combo acts as pressing all of its parts. History rows
+	// never contain these values: they are split with
+	// expand_history_action().
+	// Classic combos
+	LP_LK,
+	MP_MK,
+	HP_HK,
+	LP_MP,
+	LP_HP,
+	MP_HP,
+	LP_MP_HP,
+	LK_MK,
+	LK_HK,
+	MK_HK,
+	LK_MK_HK,
+	// Modern combos
+	L_M,
+	L_H,
+	M_H,
+	L_M_H,
+	H_SP,
+};
+
+// Most parts a combo binding can have (e.g. LP+MP+HP).
+constexpr size_t kMaxExpandedActions = 3;
+
+// The parts of one binding, in display order. Fixed size, no allocation.
+struct ExpandedHistoryAction {
+	std::array<HistoryAction, kMaxExpandedActions> actions{};
+	size_t count = 0;
+
+	const HistoryAction *begin() const { return actions.data(); }
+	const HistoryAction *end() const { return actions.data() + count; }
+	bool empty() const { return count == 0; }
+	bool contains(HistoryAction action) const;
 };
 
 using ButtonBindings = std::array<HistoryAction, kPadButtonCount>;
@@ -111,6 +150,15 @@ constexpr int kMinExpireSeconds = 0;
 constexpr int kMaxExpireSeconds = 30;
 constexpr int kDefaultExpireSeconds = 0;
 
+// Frame count of a history row (specification 0.6.0, 4.5).
+constexpr int kHistoryFramesPerSecond = 60;
+constexpr int kMaxHistoryFrameCount = 99;
+
+// Converts a duration in milliseconds to frames at kHistoryFramesPerSecond,
+// rounded to the nearest frame and clamped to [1, kMaxHistoryFrameCount].
+// Negative durations give 1.
+int frames_from_duration_ms(int64_t ms);
+
 // Direction helpers.
 Direction resolve_direction(const DirectionInput &input,
 			    float stick_threshold = kDefaultStickThreshold);
@@ -124,6 +172,10 @@ bool stick_move_may_change_direction(float prev_x, float prev_y, float x,
 				     float y);
 const char *direction_to_string(Direction dir);
 
+// Numpad notation: Up 8, UpRight 9, Right 6, DownRight 3, Down 2, DownLeft 1,
+// Left 4, UpLeft 7, Neutral 5.
+int numpad_digit(Direction dir);
+
 // PadButton helpers.
 const char *pad_button_to_key(PadButton button);
 bool pad_button_from_key(std::string_view key, PadButton &out_button);
@@ -134,6 +186,17 @@ bool history_action_from_key(std::string_view key, HistoryAction &out_action);
 int history_action_sort_order(ControlMode mode, HistoryAction action);
 bool is_action_valid_for_mode(ControlMode mode, HistoryAction action);
 const std::vector<HistoryAction> &available_actions_for_mode(ControlMode mode);
+
+// Splits a binding into the actions shown in a history row: a combo gives
+// its parts in order (e.g. LP_MP -> LP, MP), a single action gives itself,
+// None gives nothing.
+ExpandedHistoryAction expand_history_action(HistoryAction action);
+
+// Classic bindings saved before 0.6.0 may hold DP / DI / THROW, which are no
+// longer classic choices (specification 0.6.0, 4.11). Returns the combo with
+// the same meaning (DP -> MP_MK, DI -> HP_HK, THROW -> LP_LK); any other
+// action is returned unchanged.
+HistoryAction migrate_classic_action(HistoryAction action);
 
 // Default button bindings per control mode (specification 8.4).
 ButtonBindings default_bindings(ControlMode mode);
@@ -157,7 +220,11 @@ struct HistoryConfig {
 struct HistoryEntry {
 	Direction direction = Direction::Neutral;
 	std::vector<HistoryAction> buttons;
+	// Time the row started.
 	int64_t timestamp_ms = 0;
+	// Time the row's input stopped lasting, or -1 while it is still going
+	// on. Only the newest row can be ongoing.
+	int64_t end_ms = -1;
 };
 
 class InputHistoryEngine {
@@ -182,11 +249,13 @@ public:
 	void on_button_pressed(PadButton button, int64_t timestamp_ms);
 
 	// Handles a button release event at timestamp_ms (updates held state
-	// without adding a new history row).
+	// without adding a new history row). Ends the newest row when none of
+	// its actions is held any more.
 	void on_button_released(PadButton button, int64_t timestamp_ms);
 
-	// Marks all buttons as released without adding or removing rows.
-	void release_all_buttons();
+	// Marks all buttons as released at timestamp_ms without adding or
+	// removing rows (same end judgement as on_button_released).
+	void release_all_buttons(int64_t timestamp_ms);
 
 	// Removes entries that have exceeded config_.expire_seconds at now_ms.
 	void prune(int64_t now_ms);
@@ -202,12 +271,23 @@ public:
 	// Entries are ordered newest-first (index 0 is the most recent entry).
 	const std::deque<HistoryEntry> &entries() const { return entries_; }
 
+	// Frame count (1..kMaxHistoryFrameCount) of entries()[index]: from its
+	// start to its end, or to now_ms while it is still going on. Returns 0
+	// when index is out of range.
+	int frame_count(size_t index, int64_t now_ms) const;
+
 private:
 	bool can_combine_with_latest(int64_t timestamp_ms) const;
 	std::vector<HistoryAction> collect_held_actions() const;
 	void merge_actions_into_latest(
 		const std::vector<HistoryAction> &actions);
 	void trim_to_max_entries();
+	// Ends the newest row at timestamp_ms if it is still going on.
+	void end_latest(int64_t timestamp_ms);
+	// Ends the newest row at timestamp_ms if it is ongoing and its input
+	// no longer lasts (direction differs, or none of its actions is held).
+	void update_latest_end(int64_t timestamp_ms);
+	bool is_any_action_held(const std::vector<HistoryAction> &actions) const;
 
 	HistoryConfig config_{};
 	Direction current_direction_ = Direction::Neutral;
