@@ -29,7 +29,7 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 #include <string_view>
 #include <vector>
 
-// Custom layout file (.ofg.json), format version 1: read (bytes -> checked
+// Custom layout file (.ofg.json), format versions 1 and 2: read (bytes -> checked
 // layout or error code + location) and write (layout -> canonical UTF-8
 // bytes without BOM). The Web editor has the same rules in
 // web/js/format/layout-format.js; both are tested with
@@ -38,7 +38,12 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 
 namespace ofg::custom_layout {
 
+// Version 1: the layout only. Version 2 adds the look chosen when the file
+// was written ("style" and "color"). Layouts kept inside the plugin and the
+// editor are version 1; files written for the user are version 2.
 constexpr uint32_t kFormatVersion = 1;
+constexpr uint32_t kFormatVersionWithLook = 2;
+constexpr uint32_t kLatestFormatVersion = 2;
 constexpr uint32_t kMaxCanvasSize = 4096;
 constexpr uint32_t kMaxCoordinate = 4095;
 constexpr uint32_t kMaxElementSize = 4096;
@@ -47,6 +52,7 @@ constexpr size_t kMaxElements = 256;
 constexpr size_t kMaxNameLength = 64;  // code points
 constexpr size_t kMaxLabelLength = 64; // code points
 constexpr size_t kMaxIdLength = 64;
+constexpr size_t kMaxLookIdLength = 64; // style / color IDs
 
 struct LayoutElement {
 	std::string id;
@@ -67,6 +73,11 @@ struct Layout {
 	uint32_t format_version = kFormatVersion;
 	std::string name;
 	LayoutDevice device = LayoutDevice::KeyboardMouse;
+	// Version 2 only (empty in version 1). Any ID with the allowed
+	// characters is read; whether this plugin has that style / colour is
+	// decided by the caller.
+	std::string style;
+	std::string color;
 	uint32_t width = 0;
 	uint32_t height = 0;
 	std::vector<LayoutElement> elements; // later elements are drawn on top

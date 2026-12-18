@@ -130,6 +130,12 @@ cl::Layout layout_from_json(const JsonValue &j)
 	layout.format_version = num(j.find("formatVersion"));
 	layout.name = str(j.find("name"));
 	cl::device_from_name(str(j.find("device")), layout.device);
+	if (const JsonValue *style = j.find("style")) {
+		layout.style = str(style);
+	}
+	if (const JsonValue *color = j.find("color")) {
+		layout.color = str(color);
+	}
 	layout.width = num(j.find("width"));
 	layout.height = num(j.find("height"));
 	for (const JsonValue &e : j.find("elements")->items) {

@@ -1,8 +1,9 @@
 {
   "formatVersion": 2,
   "name": "My FPS Layout",
-  "theme": "neon",
   "device": "keyboardMouse",
+  "style": "liquid-glass",
+  "color": "dark-blue",
   "width": 320,
   "height": 160,
   "elements": [
