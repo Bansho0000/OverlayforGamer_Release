@@ -86,6 +86,10 @@ bool map_keyboard_to_pad_button(std::string_view name, PadButton &out_button)
 		out_button = PadButton::R3;
 		return true;
 	}
+	if (name == "key.V") {
+		out_button = PadButton::Back;
+		return true;
+	}
 	return false;
 }
 

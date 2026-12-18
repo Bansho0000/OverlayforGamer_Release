@@ -58,6 +58,8 @@ constexpr const char *kPropThemeId = "theme_id";
 constexpr const char *kPropScalePercent = "scale_percent";
 constexpr const char *kPropLayoutDirection = "layout_direction";
 constexpr const char *kPropMaxEntries = "max_entries";
+constexpr const char *kPropDirectionStyle = "direction_style";
+constexpr const char *kPropShowFrames = "show_frames";
 constexpr const char *kPropGamepadId = "gamepad_id";
 constexpr const char *kPropControlMode = "control_mode";
 constexpr const char *kPropResetBindings = "reset_bindings";
@@ -70,6 +72,9 @@ constexpr const char *kPropOpenSkinsFolder = "open_skins_folder";
 
 constexpr const char *kLayoutVertical = "vertical";
 constexpr const char *kLayoutHorizontal = "horizontal";
+
+constexpr const char *kDirectionStyleArrow = "arrow";
+constexpr const char *kDirectionStyleNumpad = "numpad";
 
 constexpr const char *kControlModeClassic = "classic";
 constexpr const char *kControlModeModern = "modern";
@@ -105,12 +110,15 @@ constexpr std::array<BindSlotSpec, kPadButtonCount> kBindSlots = {{
 	 "Property.Bind.L3"},
 	{PadButton::R3, "bind_classic_r3", "bind_modern_r3",
 	 "Property.Bind.R3"},
+	{PadButton::Back, "bind_classic_back", "bind_modern_back",
+	 "Property.Bind.Back"},
 }};
 
 struct RenderHistoryEntry {
 	Direction direction = Direction::Neutral;
 	std::array<HistoryAction, 14> buttons{};
 	size_t button_count = 0;
+	int frames = 0; // 1..kMaxHistoryFrameCount; 0 when not shown
 };
 
 std::vector<SkinType> history_skin_types()
@@ -163,6 +171,11 @@ bool parse_is_horizontal(const char *dir_str)
 	return dir_str && std::string(dir_str) == kLayoutHorizontal;
 }
 
+bool parse_is_numpad_style(const char *style_str)
+{
+	return style_str && std::string(style_str) == kDirectionStyleNumpad;
+}
+
 const SkinSummary *find_skin_by_id(const std::vector<SkinSummary> &skins,
 				   const std::string &id)
 {
@@ -198,6 +211,8 @@ struct InputHistorySource {
 	mutable std::mutex render_mutex;
 	std::shared_ptr<LoadedHistorySkin> loaded_skin;
 	bool is_horizontal = false;
+	bool show_frames = false;  // "show_frames"
+	bool numpad_style = false; // "direction_style" == "numpad"
 	int max_entries = kDefaultHistoryEntries;
 	uint32_t active_gamepad_selector = kGamepadAuto;
 	InputHistoryEngine engine;
@@ -447,6 +462,7 @@ bool on_reload_skin_clicked_impl(obs_properties_t *props, obs_property_t *,
 	}
 	std::lock_guard<std::mutex> settings_lock(ctx->settings_mutex);
 
+	clear_skin_scan_cache();
 	reload_skin_for_source(ctx, true);
 
 	if (obs_property_t *skin_prop = obs_properties_get(props, kPropSkinId)) {
@@ -533,6 +549,56 @@ void draw_rotated_arrow(gs_effect_t *effect, gs_texture_t *tex, float x,
 	gs_matrix_pop();
 }
 
+// Draws one prepared digit in the cell whose top-left is (cell_x, cell_y).
+// Nothing is drawn when the digit has no image (e.g. no font).
+void draw_digit(gs_effect_t *effect, const PreparedHistoryDigitSet &set,
+		int value, float cell_x, float cell_y)
+{
+	const PreparedHistoryDigit *d = set.digit(value);
+	if (!d || !texture_of(d->tex) || d->tex->width == 0 ||
+	    d->tex->height == 0) {
+		return;
+	}
+	draw_texture(effect, texture_of(d->tex),
+		     std::round(cell_x + d->offset_x),
+		     std::round(cell_y + d->offset_y),
+		     static_cast<float>(d->tex->width),
+		     static_cast<float>(d->tex->height));
+}
+
+// Number of digit cells needed for a frame count (1..99).
+int frame_count_digit_count(int frames)
+{
+	return frames >= 10 ? 2 : 1;
+}
+
+// Draws a frame count (1..99) one digit per cell, starting at the cell whose
+// top-left is (x, y). x / y should already be whole pixels.
+void draw_frame_count(gs_effect_t *effect, const PreparedHistoryDigitSet &set,
+		      int frames, float x, float y)
+{
+	if (frames <= 0) {
+		return;
+	}
+	const int value = std::min(frames, kMaxHistoryFrameCount);
+	if (value >= 10) {
+		draw_digit(effect, set, value / 10, x, y);
+		x += set.cell_width;
+	}
+	draw_digit(effect, set, value % 10, x, y);
+}
+
+// Numpad notation: draws the direction's digit (neutral = 5) in the middle
+// of the arrow square whose top-left is (ax, ay).
+void draw_numpad_direction(gs_effect_t *effect,
+			   const PreparedHistoryDigitSet &set, Direction dir,
+			   float ax, float ay, float arrow_size)
+{
+	const float cx = std::round(ax + (arrow_size - set.cell_width) * 0.5f);
+	const float cy = std::round(ay + (arrow_size - set.cell_height) * 0.5f);
+	draw_digit(effect, set, numpad_digit(dir), cx, cy);
+}
+
 // Exception-safe wrappers for the property callbacks above.
 bool on_skin_selection_changed(void *priv, obs_properties_t *props, obs_property_t *prop,
 	obs_data_t *settings)
@@ -595,6 +661,9 @@ void input_history_get_defaults(obs_data_t *settings)
 				    kLayoutVertical);
 	obs_data_set_default_int(settings, kPropMaxEntries,
 				 kDefaultHistoryEntries);
+	obs_data_set_default_string(settings, kPropDirectionStyle,
+				    kDirectionStyleArrow);
+	obs_data_set_default_bool(settings, kPropShowFrames, false);
 	obs_data_set_default_string(settings, kPropGamepadId, kGamepadIdAuto);
 	obs_data_set_default_string(settings, kPropControlMode,
 				    kControlModeClassic);
@@ -694,6 +763,27 @@ obs_properties_t *input_history_get_properties(void *data)
 				      kMinHistoryEntries, kMaxHistoryEntries,
 				      1);
 
+	// Direction style (arrows / numpad digits).
+	obs_property_t *style_prop = obs_properties_add_list(
+		props, kPropDirectionStyle,
+		obs_module_text("Property.DirectionStyle"), OBS_COMBO_TYPE_LIST,
+		OBS_COMBO_FORMAT_STRING);
+	obs_property_list_add_string(
+		style_prop, obs_module_text("Property.DirectionStyle.Arrow"),
+		kDirectionStyleArrow);
+	obs_property_list_add_string(
+		style_prop, obs_module_text("Property.DirectionStyle.Numpad"),
+		kDirectionStyleNumpad);
+	obs_property_set_long_description(
+		style_prop,
+		obs_module_text("Property.DirectionStyle.Description"));
+
+	// Frame count checkbox.
+	obs_property_t *frames_prop = obs_properties_add_bool(
+		props, kPropShowFrames, obs_module_text("Property.ShowFrames"));
+	obs_property_set_long_description(
+		frames_prop, obs_module_text("Property.ShowFrames.Description"));
+
 	// Gamepad selector.
 	obs_property_t *gamepad_prop = obs_properties_add_list(
 		props, kPropGamepadId, obs_module_text("Property.Gamepad"),
@@ -747,7 +837,7 @@ obs_properties_t *input_history_get_properties(void *data)
 	obs_property_set_modified_callback2(mode_prop, on_control_mode_changed,
 					    ctx);
 
-	// Button bindings: 10 Classic + 10 Modern (separate keys; only active mode visible).
+	// Button bindings: 11 Classic + 11 Modern (separate keys; only active mode visible).
 	for (const auto &slot : kBindSlots) {
 		obs_property_t *cp = obs_properties_add_list(
 			props, slot.classic_prop,
@@ -828,6 +918,10 @@ void input_history_update(void *data, obs_data_t *settings)
 
 	const bool new_horizontal = parse_is_horizontal(
 		obs_data_get_string(settings, kPropLayoutDirection));
+	const bool new_numpad_style = parse_is_numpad_style(
+		obs_data_get_string(settings, kPropDirectionStyle));
+	const bool new_show_frames =
+		obs_data_get_bool(settings, kPropShowFrames);
 
 	const char *gp_id = obs_data_get_string(settings, kPropGamepadId);
 	const std::string new_gamepad_id =
@@ -861,7 +955,12 @@ void input_history_update(void *data, obs_data_t *settings)
 		const char *c_str =
 			obs_data_get_string(settings, slot.classic_prop);
 		HistoryAction c_act = HistoryAction::None;
-		if (c_str && history_action_from_key(c_str, c_act) &&
+		const bool c_known =
+			c_str && history_action_from_key(c_str, c_act);
+		// Before 0.6.0, classic could hold DP / DI / THROW; they mean
+		// the combos now (specification 0.6.0, 4.11).
+		c_act = migrate_classic_action(c_act);
+		if (c_known &&
 		    is_action_valid_for_mode(ControlMode::Classic, c_act)) {
 			cfg.set_binding(ControlMode::Classic, slot.button,
 					c_act);
@@ -900,6 +999,8 @@ void input_history_update(void *data, obs_data_t *settings)
 	{
 		std::lock_guard<std::mutex> lock(ctx->render_mutex);
 		ctx->is_horizontal = new_horizontal;
+		ctx->numpad_style = new_numpad_style;
+		ctx->show_frames = new_show_frames;
 		ctx->max_entries = cfg.max_entries;
 		ctx->active_gamepad_selector =
 			gamepad_selector_from_id(new_gamepad_id);
@@ -914,6 +1015,31 @@ void input_history_update(void *data, obs_data_t *settings)
 	}
 }
 
+// create() (0.6.0, 4.11): classic bindings saved before 0.6.0 may hold
+// "DP" / "DI" / "THROW", which are no longer in the classic list, so the
+// property would show an empty choice. The stored value is rewritten to the
+// combo with the same meaning ("MP+MK" / "HP+HK" / "LP+LK"). Only values the
+// user stored are touched; defaults come from default_bindings().
+void migrate_saved_classic_bindings(obs_data_t *settings)
+{
+	for (const auto &slot : kBindSlots) {
+		if (!obs_data_has_user_value(settings, slot.classic_prop)) {
+			continue;
+		}
+		const char *str =
+			obs_data_get_string(settings, slot.classic_prop);
+		HistoryAction action = HistoryAction::None;
+		if (!str || !history_action_from_key(str, action)) {
+			continue;
+		}
+		const HistoryAction migrated = migrate_classic_action(action);
+		if (migrated != action) {
+			obs_data_set_string(settings, slot.classic_prop,
+					    history_action_to_key(migrated));
+		}
+	}
+}
+
 void *input_history_create(obs_data_t *settings, obs_source_t *source)
 {
 	auto *ctx = new InputHistorySource();
@@ -922,6 +1048,8 @@ void *input_history_create(obs_data_t *settings, obs_source_t *source)
 	InputManager::instance().acquire_gamepad(); // history always uses a pad
 	ctx->subscriber_id =
 		InputManager::instance().subscribe_history_events();
+	run_guarded("migrate_bindings",
+		    [&] { migrate_saved_classic_bindings(settings); });
 	run_guarded("update", [&] { input_history_update(ctx, settings); });
 	return ctx;
 }
@@ -953,6 +1081,22 @@ float horizontal_column_height(const LoadedHistorySkin &skin)
 	return std::max(skin.row_max_width, min_h);
 }
 
+// Vertical layout with the frame count on: how far each row moves right
+// (digit column + gap).
+float vertical_frames_offset(const LoadedHistorySkin &skin)
+{
+	return std::max(0.0f, skin.frames_column_width) +
+	       std::max(0.0f, skin.frames_gap);
+}
+
+// Horizontal layout with the frame count on: how far each column moves down
+// (digit band + gap).
+float horizontal_frames_offset(const LoadedHistorySkin &skin)
+{
+	return std::max(0.0f, skin.frame_digits.cell_height) +
+	       std::max(0.0f, skin.frames_gap);
+}
+
 uint32_t input_history_get_width(void *data)
 {
 	auto *ctx = static_cast<InputHistorySource *>(data);
@@ -962,8 +1106,12 @@ uint32_t input_history_get_width(void *data)
 	}
 	const auto &skin = *ctx->loaded_skin;
 	if (!ctx->is_horizontal) {
+		float row_w = skin.row_max_width;
+		if (ctx->show_frames) {
+			row_w += vertical_frames_offset(skin);
+		}
 		return static_cast<uint32_t>(
-			std::max<long>(1L, std::lround(skin.row_max_width)));
+			std::max<long>(1L, std::lround(row_w)));
 	}
 	const int count = std::max(1, ctx->max_entries);
 	const float total_w =
@@ -980,8 +1128,12 @@ uint32_t input_history_get_height(void *data)
 	}
 	const auto &skin = *ctx->loaded_skin;
 	if (ctx->is_horizontal) {
-		return static_cast<uint32_t>(std::max<long>(
-			1L, std::lround(horizontal_column_height(skin))));
+		float col_h = horizontal_column_height(skin);
+		if (ctx->show_frames) {
+			col_h += horizontal_frames_offset(skin);
+		}
+		return static_cast<uint32_t>(
+			std::max<long>(1L, std::lround(col_h)));
 	}
 	const int count = std::max(1, ctx->max_entries);
 	const float total_h = static_cast<float>(count) * skin.row_height +
@@ -1017,7 +1169,7 @@ void input_history_video_tick(void *data, float)
 			ctx->engine.on_button_released(ev.button,
 						       ev.timestamp_ms);
 		} else if (ev.type == GamepadHistoryEventType::DeviceReset) {
-			ctx->engine.release_all_buttons();
+			ctx->engine.release_all_buttons(ev.timestamp_ms);
 			ctx->engine.update_direction(ev.direction_input,
 						     ev.timestamp_ms);
 		}
@@ -1032,19 +1184,27 @@ void input_history_video_render(void *data, gs_effect_t *effect)
 
 	std::shared_ptr<LoadedHistorySkin> skin;
 	bool is_horizontal = false;
+	bool show_frames = false;
+	bool numpad_style = false;
 	std::array<RenderHistoryEntry, kMaxHistoryEntries> render_entries{};
 	size_t entry_count = 0;
+
+	// Same clock as the event timestamps (frame count of an ongoing row).
+	const int64_t now = InputManager::now_ms();
 
 	{
 		std::lock_guard<std::mutex> lock(ctx->render_mutex);
 		skin = ctx->loaded_skin;
 		is_horizontal = ctx->is_horizontal;
+		show_frames = ctx->show_frames;
+		numpad_style = ctx->numpad_style;
 		if (skin) {
 			const auto &entries = ctx->engine.entries();
 			for (const auto &e : entries) {
 				if (entry_count >= render_entries.size()) {
 					break;
 				}
+				const size_t src_index = entry_count;
 				RenderHistoryEntry &dst =
 					render_entries[entry_count++];
 				dst.direction = e.direction;
@@ -1056,6 +1216,10 @@ void input_history_video_render(void *data, gs_effect_t *effect)
 					}
 					dst.buttons[dst.button_count++] = act;
 				}
+				dst.frames = show_frames
+						     ? ctx->engine.frame_count(
+							       src_index, now)
+						     : 0;
 			}
 		}
 	}
@@ -1088,9 +1252,13 @@ void input_history_video_render(void *data, gs_effect_t *effect)
 		// Horizontal layout: arrows packed tightly across the top row with
 		// zero gap between columns, and action badges stacked vertically
 		// beneath each entry's arrow.
+		// With the frame count on, a digit band sits above every column
+		// and the columns move down by band height + gap.
 		float col_x = 0.0f;
+		const float col_y =
+			show_frames ? horizontal_frames_offset(*skin) : 0.0f;
 		const float col_h = horizontal_column_height(*skin);
-		const float max_bottom = col_h - pad + 0.5f;
+		const float max_bottom = col_y + col_h - pad + 0.5f;
 
 		for (size_t i = 0; i < entry_count; ++i) {
 			const RenderHistoryEntry &entry = render_entries[i];
@@ -1110,16 +1278,37 @@ void input_history_video_render(void *data, gs_effect_t *effect)
 			if (texture_of(skin->tex_row_bg)) {
 				draw_texture(effect,
 					     texture_of(skin->tex_row_bg),
-					     std::round(col_x), 0.0f, col_w,
+					     std::round(col_x), col_y, col_w,
 					     col_h);
 			}
 
+			// Frame count band (above the column, centered).
+			if (show_frames && entry.frames > 0) {
+				const float digits_w =
+					static_cast<float>(
+						frame_count_digit_count(
+							entry.frames)) *
+					skin->frame_digits.cell_width;
+				const float fx = std::round(
+					col_x + (col_w - digits_w) * 0.5f);
+				draw_frame_count(effect, skin->frame_digits,
+						 entry.frames, fx, 0.0f);
+			}
+
 			// Arrow slot (top of the column, horizontally centered).
-			if (entry.direction != Direction::Neutral &&
-			    texture_of(skin->tex_arrow)) {
+			if (numpad_style) {
 				const float ax = std::round(
 					col_x + (col_w - arrow_sz) * 0.5f);
-				const float ay = std::round(pad);
+				const float ay = std::round(col_y + pad);
+				draw_numpad_direction(effect,
+						      skin->numpad_digits,
+						      entry.direction, ax, ay,
+						      arrow_sz);
+			} else if (entry.direction != Direction::Neutral &&
+				   texture_of(skin->tex_arrow)) {
+				const float ax = std::round(
+					col_x + (col_w - arrow_sz) * 0.5f);
+				const float ay = std::round(col_y + pad);
 				draw_rotated_arrow(effect,
 						   texture_of(skin->tex_arrow),
 						   ax, ay, arrow_sz,
@@ -1127,7 +1316,7 @@ void input_history_video_render(void *data, gs_effect_t *effect)
 			}
 
 			// Action badges stacked vertically under the arrow.
-			float by = pad + arrow_sz + badge_gap;
+			float by = col_y + pad + arrow_sz + badge_gap;
 			for (size_t b = 0; b < entry.button_count; ++b) {
 				const PreparedHistoryBadge *badge =
 					skin->badge_for(entry.buttons[b]);
@@ -1176,10 +1365,15 @@ void input_history_video_render(void *data, gs_effect_t *effect)
 			col_x += col_w;
 		}
 	} else {
+		// With the frame count on, a digit column sits left of every row
+		// and the rows move right by column width + gap.
+		const float row_x =
+			show_frames ? vertical_frames_offset(*skin) : 0.0f;
+		const float frames_col_w = skin->frames_column_width;
+
 		for (size_t i = 0; i < entry_count; ++i) {
 			const RenderHistoryEntry &entry = render_entries[i];
 
-			const float row_x = 0.0f;
 			const float row_y =
 				static_cast<float>(i) * (row_h + row_gap);
 
@@ -1189,9 +1383,35 @@ void input_history_video_render(void *data, gs_effect_t *effect)
 					     row_x, row_y, row_w, row_h);
 			}
 
+			// Frame count column (right-aligned, vertically centered).
+			if (show_frames && entry.frames > 0) {
+				const float digits_w =
+					static_cast<float>(
+						frame_count_digit_count(
+							entry.frames)) *
+					skin->frame_digits.cell_width;
+				const float fx =
+					std::round(frames_col_w - digits_w);
+				const float fy = std::round(
+					row_y +
+					(row_h -
+					 skin->frame_digits.cell_height) *
+						0.5f);
+				draw_frame_count(effect, skin->frame_digits,
+						 entry.frames, fx, fy);
+			}
+
 			// Arrow slot (left side of the row).
-			if (entry.direction != Direction::Neutral &&
-			    texture_of(skin->tex_arrow)) {
+			if (numpad_style) {
+				const float ax = std::round(row_x + pad);
+				const float ay = std::round(
+					row_y + (row_h - arrow_sz) * 0.5f);
+				draw_numpad_direction(effect,
+						      skin->numpad_digits,
+						      entry.direction, ax, ay,
+						      arrow_sz);
+			} else if (entry.direction != Direction::Neutral &&
+				   texture_of(skin->tex_arrow)) {
 				const float ax = std::round(row_x + pad);
 				const float ay = std::round(
 					row_y + (row_h - arrow_sz) * 0.5f);

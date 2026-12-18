@@ -78,6 +78,16 @@ public:
 						 int pixel_size,
 						 const ColorRGBA &color);
 
+	// Phase 1 (outside the graphics context). Same as above, with an
+	// outline of outline_width pixels in outline_color around the text
+	// (the text coverage grown by a disc, drawn under the text). With
+	// outline_width <= 0 the result is exactly the plain label above.
+	const CachedTexture *get_or_create_label(const std::string &text,
+						 int pixel_size,
+						 const ColorRGBA &color,
+						 const ColorRGBA &outline_color,
+						 int outline_width);
+
 	// Phase 2: must be called inside obs_enter_graphics() /
 	// obs_leave_graphics(). Returns false if an image texture could not be
 	// created (labels that fail are only logged).

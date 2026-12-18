@@ -140,6 +140,104 @@ struct GlyphLayout {
 	int y1 = 0;
 };
 
+// Largest label outline in pixels: outlineWidth 16 at 400 %.
+constexpr int kMaxLabelOutlinePixels =
+	kMaxOutlineWidth * kMaxScalePercent / 100;
+
+// Grows the glyph coverage by a disc of the given radius: every output
+// pixel is the maximum of the input pixels (dx, dy) away with
+// dx*dx + dy*dy <= radius*radius. Each disc row is a horizontal window,
+// computed with a sliding-window maximum (monotonic queue).
+std::vector<unsigned char>
+dilate_coverage_disc(const std::vector<unsigned char> &src, int width,
+		     int height, int radius)
+{
+	std::vector<unsigned char> dst(src.size(), 0);
+	if (width <= 0 || height <= 0 || radius <= 0) {
+		return dst;
+	}
+
+	std::vector<int> queue(static_cast<size_t>(width));
+	for (int dy = -radius; dy <= radius; ++dy) {
+		const int half = static_cast<int>(std::floor(std::sqrt(
+			static_cast<double>(radius * radius - dy * dy))));
+		for (int y = 0; y < height; ++y) {
+			const int sy = y + dy;
+			if (sy < 0 || sy >= height) {
+				continue;
+			}
+			const unsigned char *row =
+				src.data() + static_cast<size_t>(sy) *
+						     static_cast<size_t>(width);
+			unsigned char *out =
+				dst.data() + static_cast<size_t>(y) *
+						     static_cast<size_t>(width);
+			size_t head = 0;
+			size_t tail = 0;
+			int next = 0;
+			for (int x = 0; x < width; ++x) {
+				const int right = std::min(width - 1, x + half);
+				while (next <= right) {
+					while (tail > head &&
+					       row[queue[tail - 1]] <= row[next]) {
+						--tail;
+					}
+					queue[tail++] = next;
+					++next;
+				}
+				while (queue[head] < x - half) {
+					++head;
+				}
+				const unsigned char v = row[queue[head]];
+				if (v > out[x]) {
+					out[x] = v;
+				}
+			}
+		}
+	}
+	return dst;
+}
+
+// Draws the text (coverage text_a, color) over the outline (coverage
+// outline_a, outline_color) into straight-alpha RGBA pixels.
+void composite_outlined_label(const std::vector<unsigned char> &text_a,
+			      const std::vector<unsigned char> &outline_a,
+			      const ColorRGBA &color,
+			      const ColorRGBA &outline_color,
+			      std::vector<unsigned char> &rgba)
+{
+	for (size_t i = 0; i < text_a.size(); ++i) {
+		const float ft = (static_cast<float>(text_a[i]) / 255.0f) *
+				 (static_cast<float>(color.a) / 255.0f);
+		const float fo = (static_cast<float>(outline_a[i]) / 255.0f) *
+				 (static_cast<float>(outline_color.a) / 255.0f);
+		const float out_a = ft + fo * (1.0f - ft);
+		unsigned char *px = &rgba[i * 4u];
+		if (out_a <= 0.0f) {
+			// Transparent: keep the outline color so that texture
+			// filtering does not pull in a different color.
+			px[0] = outline_color.r;
+			px[1] = outline_color.g;
+			px[2] = outline_color.b;
+			px[3] = 0;
+			continue;
+		}
+		const float wo = fo * (1.0f - ft);
+		auto mix = [&](uint8_t t, uint8_t o) -> unsigned char {
+			const float v = (static_cast<float>(t) * ft +
+					 static_cast<float>(o) * wo) /
+					out_a;
+			return static_cast<unsigned char>(
+				std::clamp(std::lround(v), 0L, 255L));
+		};
+		px[0] = mix(color.r, outline_color.r);
+		px[1] = mix(color.g, outline_color.g);
+		px[2] = mix(color.b, outline_color.b);
+		px[3] = static_cast<unsigned char>(
+			std::clamp(std::lround(out_a * 255.0f), 0L, 255L));
+	}
+}
+
 } // namespace
 
 struct SkinTextureCache::FontImpl {
@@ -378,17 +476,36 @@ const CachedTexture *SkinTextureCache::get_or_load_image(
 const CachedTexture *SkinTextureCache::get_or_create_label(
 	const std::string &text, int pixel_size, const ColorRGBA &color)
 {
+	return get_or_create_label(text, pixel_size, color, ColorRGBA{}, 0);
+}
+
+const CachedTexture *SkinTextureCache::get_or_create_label(
+	const std::string &text, int pixel_size, const ColorRGBA &color,
+	const ColorRGBA &outline_color, int outline_width)
+{
 	if (text.empty() || !font_->loaded) {
 		return nullptr;
 	}
 
 	const int safe_size = std::max(4, pixel_size);
+	// 0 = no outline (identical to the plain label, same cache entry).
+	const int outline_px =
+		std::clamp(outline_width, 0, kMaxLabelOutlinePixels);
 
 	char color_buf[16];
 	std::snprintf(color_buf, sizeof(color_buf), "%02x%02x%02x%02x", color.r,
 		      color.g, color.b, color.a);
-	const std::string cache_key = text + "|" + std::to_string(safe_size) +
-				      "|" + std::string(color_buf);
+	std::string cache_key = text + "|" + std::to_string(safe_size) + "|" +
+				std::string(color_buf);
+	if (outline_px > 0) {
+		char outline_buf[16];
+		std::snprintf(outline_buf, sizeof(outline_buf),
+			      "%02x%02x%02x%02x", outline_color.r,
+			      outline_color.g, outline_color.b,
+			      outline_color.a);
+		cache_key += "|o" + std::string(outline_buf) + "x" +
+			     std::to_string(outline_px);
+	}
 
 	const auto it = label_cache_.find(cache_key);
 	if (it != label_cache_.end()) {
@@ -466,7 +583,8 @@ const CachedTexture *SkinTextureCache::get_or_create_label(
 		return nullptr;
 	}
 
-	constexpr int kPad = 1;
+	// The outline needs outline_px more room on every side.
+	const int kPad = 1 + outline_px;
 	const int tex_w = (max_x - min_x) + kPad * 2;
 	const int tex_h = (max_y - min_y) + kPad * 2;
 	if (tex_w > kMaxTextureSize || tex_h > kMaxTextureSize) {
@@ -526,14 +644,23 @@ const CachedTexture *SkinTextureCache::get_or_create_label(
 
 	std::vector<unsigned char> rgba(static_cast<size_t>(tex_w) *
 					static_cast<size_t>(tex_h) * 4u);
-	for (size_t i = 0; i < alpha_buf.size(); ++i) {
-		const uint32_t out_a =
-			(static_cast<uint32_t>(alpha_buf[i]) * color.a + 127u) /
-			255u;
-		rgba[i * 4u + 0u] = color.r;
-		rgba[i * 4u + 1u] = color.g;
-		rgba[i * 4u + 2u] = color.b;
-		rgba[i * 4u + 3u] = static_cast<unsigned char>(out_a);
+	if (outline_px <= 0) {
+		for (size_t i = 0; i < alpha_buf.size(); ++i) {
+			const uint32_t out_a =
+				(static_cast<uint32_t>(alpha_buf[i]) * color.a +
+				 127u) /
+				255u;
+			rgba[i * 4u + 0u] = color.r;
+			rgba[i * 4u + 1u] = color.g;
+			rgba[i * 4u + 2u] = color.b;
+			rgba[i * 4u + 3u] = static_cast<unsigned char>(out_a);
+		}
+	} else {
+		const std::vector<unsigned char> outline_buf =
+			dilate_coverage_disc(alpha_buf, tex_w, tex_h,
+					     outline_px);
+		composite_outlined_label(alpha_buf, outline_buf, color,
+					 outline_color, rgba);
 	}
 
 	// The GPU texture is created later by upload_pending().

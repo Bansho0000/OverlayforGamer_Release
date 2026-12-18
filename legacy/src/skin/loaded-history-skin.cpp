@@ -50,7 +50,74 @@ constexpr HistoryAction kAllActions[] = {
 	HistoryAction::DI,   HistoryAction::THROW,
 };
 
+// Phase 1 (no graphics context): renders the digits first_digit..9 of one
+// style into CPU pixel buffers and places them in a uniform cell.
+void prepare_digit_set(SkinTextureCache &cache,
+		       const HistoryDigitStyleSpec &style,
+		       const SkinTheme &theme, const std::string &where,
+		       float scale, int first_digit,
+		       PreparedHistoryDigitSet &out_set)
+{
+	out_set = PreparedHistoryDigitSet{};
+
+	const int text_px = std::max(
+		4, static_cast<int>(std::lround(style.text_size * scale)));
+
+	const std::string text_ctx = where + ".textColor";
+	const ColorRGBA text_color = parse_hex_color(
+		substitute_theme_vars(style.text_color, theme, text_ctx),
+		text_ctx);
+
+	ColorRGBA outline_color{};
+	int outline_px = 0;
+	if (!style.outline_color.empty() && style.outline_width > 0) {
+		const std::string outline_ctx = where + ".outlineColor";
+		outline_color = parse_hex_color(
+			substitute_theme_vars(style.outline_color, theme,
+					      outline_ctx),
+			outline_ctx);
+		outline_px = std::max(1, static_cast<int>(std::lround(
+						 style.outline_width * scale)));
+	}
+
+	for (int d = first_digit; d <= 9; ++d) {
+		const char text[2] = {static_cast<char>('0' + d), '\0'};
+		const CachedTexture *ct = cache.get_or_create_label(
+			text, text_px, text_color, outline_color, outline_px);
+		out_set.digits[static_cast<size_t>(d)].tex = ct;
+		if (ct) {
+			out_set.cell_width = std::max(
+				out_set.cell_width, static_cast<float>(ct->width));
+			out_set.cell_height =
+				std::max(out_set.cell_height,
+					 static_cast<float>(ct->height));
+		}
+	}
+
+	// Center each digit in the cell on whole pixels (no blurry edges).
+	for (PreparedHistoryDigit &digit : out_set.digits) {
+		if (!digit.tex) {
+			continue;
+		}
+		digit.offset_x = std::floor(
+			(out_set.cell_width - static_cast<float>(digit.tex->width)) *
+			0.5f);
+		digit.offset_y = std::floor((out_set.cell_height -
+					     static_cast<float>(digit.tex->height)) *
+					    0.5f);
+	}
+}
+
 } // namespace
+
+const PreparedHistoryDigit *PreparedHistoryDigitSet::digit(int value) const
+{
+	if (value < 0 || value > 9) {
+		return nullptr;
+	}
+	const PreparedHistoryDigit &d = digits[static_cast<size_t>(value)];
+	return d.tex ? &d : nullptr;
+}
 
 const PreparedHistoryBadge *
 LoadedHistorySkin::badge_for(HistoryAction action) const
@@ -95,6 +162,39 @@ const char *default_action_display_name(HistoryAction action)
 		return obs_module_text("Action.DI");
 	case HistoryAction::THROW:
 		return obs_module_text("Action.THROW");
+	// 0.6.0: combo bindings (only shown in the binding lists).
+	case HistoryAction::LP_LK:
+		return obs_module_text("Action.LP_LK");
+	case HistoryAction::MP_MK:
+		return obs_module_text("Action.MP_MK");
+	case HistoryAction::HP_HK:
+		return obs_module_text("Action.HP_HK");
+	case HistoryAction::LP_MP:
+		return obs_module_text("Action.LP_MP");
+	case HistoryAction::LP_HP:
+		return obs_module_text("Action.LP_HP");
+	case HistoryAction::MP_HP:
+		return obs_module_text("Action.MP_HP");
+	case HistoryAction::LP_MP_HP:
+		return obs_module_text("Action.LP_MP_HP");
+	case HistoryAction::LK_MK:
+		return obs_module_text("Action.LK_MK");
+	case HistoryAction::LK_HK:
+		return obs_module_text("Action.LK_HK");
+	case HistoryAction::MK_HK:
+		return obs_module_text("Action.MK_HK");
+	case HistoryAction::LK_MK_HK:
+		return obs_module_text("Action.LK_MK_HK");
+	case HistoryAction::L_M:
+		return obs_module_text("Action.L_M");
+	case HistoryAction::L_H:
+		return obs_module_text("Action.L_H");
+	case HistoryAction::M_H:
+		return obs_module_text("Action.M_H");
+	case HistoryAction::L_M_H:
+		return obs_module_text("Action.L_M_H");
+	case HistoryAction::H_SP:
+		return obs_module_text("Action.H_SP");
 	default:
 		return "";
 	}
@@ -349,6 +449,20 @@ load_prepared_history_skin(const std::string &skin_dir,
 		prepared.label = loaded->texture_cache.get_or_create_label(
 			label_str, act_label_px, act_label_color);
 	}
+
+	// Digits for the frame count and numpad notation (0.6.0). Made even
+	// while those options are off, so switching them needs no reload.
+	prepare_digit_set(loaded->texture_cache, layout.frames.style, theme,
+			  layout.id + " frames", scale, 0,
+			  loaded->frame_digits);
+	prepare_digit_set(loaded->texture_cache, layout.numpad.style, theme,
+			  layout.id + " numpad", scale, 1,
+			  loaded->numpad_digits);
+	loaded->frames_column_width =
+		(layout.frames.width > 0)
+			? static_cast<float>(layout.frames.width) * scale
+			: loaded->frame_digits.cell_width * 2.0f;
+	loaded->frames_gap = static_cast<float>(layout.frames.gap) * scale;
 
 	// Phase 2 (graphics context): only create the GPU textures.
 	bool uploaded = false;

@@ -654,6 +654,56 @@ void validate_skin_dir(const fs::path &skin_dir, bool require_light_theme)
 						kv.second, folder_name);
 		}
 
+		// Optional "frames" / "numpad" digit styles (0.6.0): value
+		// ranges and colors that resolve in every theme.
+		for (const char *digit_key : {"frames", "numpad"}) {
+			ObsDataGuard digit_obj(
+				obs_data_get_obj(layout_json.ptr, digit_key));
+			if (!digit_obj.ptr) {
+				continue;
+			}
+			const std::string ctx = folder_name + " " + digit_key;
+			auto check_optional_int = [&](const char *key,
+						      long long min_value,
+						      long long max_value) {
+				if (obs_data_has_user_value(digit_obj.ptr, key)) {
+					check_limit(obs_data_get_int(
+							    digit_obj.ptr, key),
+						    min_value, max_value,
+						    ctx + "." + key);
+				}
+			};
+			check_optional_int("textSize", 1, ofg::kMaxLabelSize);
+			check_optional_int("outlineWidth", 0,
+					   ofg::kMaxOutlineWidth);
+			if (std::string(digit_key) == "frames") {
+				check_optional_int("width", 0,
+						   ofg::kMaxSkinPixels);
+				check_optional_int("gap", 0, ofg::kMaxSkinPixels);
+			}
+			for (const char *color_key :
+			     {"textColor", "outlineColor"}) {
+				const std::string color =
+					get_str(digit_obj.ptr, color_key);
+				if (color.empty()) {
+					continue;
+				}
+				for (const auto &theme : themes) {
+					const std::string color_ctx =
+						ctx + "." + color_key +
+						" [theme=" + theme.id + "]";
+					std::string resolved;
+					if (substitute_vars_strict(
+						    color, theme.vars, color_ctx,
+						    resolved) &&
+					    !is_valid_hex_color(resolved)) {
+						fail("Invalid color '" + resolved +
+						     "' in " + color_ctx);
+					}
+				}
+			}
+		}
+
 		std::cout << "[PASS] History skin '" << folder_name << "' ("
 			  << themes.size() << " themes, "
 			  << total_badge_variants << " badge variants)\n";

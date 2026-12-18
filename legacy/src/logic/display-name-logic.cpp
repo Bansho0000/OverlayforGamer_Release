@@ -20,6 +20,8 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 
 #include "logic/display-name-logic.hpp"
 
+#include "logic/skin-catalog-logic.hpp"
+
 #include <algorithm>
 #include <cstddef>
 
@@ -27,26 +29,10 @@ namespace ofg {
 
 namespace {
 
-// Shapes a skin can have; a design adds "-<design name>" to the id. A longer
-// id must come before a shorter one it starts with.
-struct Shape {
-	const char *id;
-	const char *name;
-};
-constexpr Shape kShapes[] = {
-	{"ow-wasd-keyboard", "Keyboard Compact"},
-	{"ow-wasd", "Keyboard + Mouse Compact"},
-	{"fps-wide-keyboard", "Keyboard Wide"},
-	{"fps-wide", "Keyboard + Mouse Wide"},
-	{"keyboard-65", "Keyboard 65%"},
-	{"arrows-space", "Space + Arrow Keys"},
-	{"mouse-only", "Mouse Only"},
-	{"ps-basic", "Gamepad Layout 1"},
-	{"xbox-basic", "Gamepad Layout 2"},
-	{"leverless", "Leverless"},
-	{"arcade-stick", "Arcade Stick"},
-	{"history-basic", "Input History Basic"},
-};
+// The input history skin is not one of the shapes of the input overlay
+// (kSkinShapes in skin-catalog-logic), but has an English name too.
+constexpr const char *kHistoryShapeId = "history-basic";
+constexpr const char *kHistoryShapeName = "Input History Basic";
 
 bool is_ascii(const std::string &text)
 {
@@ -72,8 +58,22 @@ bool keeps_its_name(const std::string &id, const std::string &name,
 	       id.empty() || !is_ascii(id);
 }
 
+// "<shape name>" for the shape itself, "<shape name> (<Design>)" for a
+// design of it ("ow-wasd-" gives "<shape name> ()", as before 0.6.0).
+std::string shape_display_name(const std::string &id, const std::string &shape,
+			       const char *shape_name)
+{
+	if (id.size() == shape.size()) {
+		return shape_name;
+	}
+	return std::string(shape_name) + " (" +
+	       title_case_id(id.substr(shape.size() + 1)) + ")";
+}
+
+} // namespace
+
 // "cyber-white" -> "Cyber White"
-std::string title_case(const std::string &id)
+std::string title_case_id(const std::string &id)
 {
 	std::string out;
 	size_t start = 0;
@@ -101,31 +101,30 @@ std::string title_case(const std::string &id)
 	return out;
 }
 
-} // namespace
-
 std::string skin_display_name(const std::string &id, const std::string &name,
 			      const std::string &locale)
 {
 	if (keeps_its_name(id, name, locale)) {
 		return name;
 	}
-	for (const Shape &shape : kShapes) {
-		if (id == shape.id) {
-			return shape.name;
-		}
-		const std::string prefix = std::string(shape.id) + "-";
-		if (id.compare(0, prefix.size(), prefix) == 0) {
-			return std::string(shape.name) + " (" +
-			       title_case(id.substr(prefix.size())) + ")";
-		}
+	const size_t shape = match_skin_shape(id);
+	if (shape != kNoSkinShape) {
+		return shape_display_name(id, kSkinShapes[shape].id,
+					  kSkinShapes[shape].english_name);
 	}
-	return title_case(id);
+	const std::string history = kHistoryShapeId;
+	if (id == history || (id.size() > history.size() &&
+			      id.compare(0, history.size(), history) == 0 &&
+			      id[history.size()] == '-')) {
+		return shape_display_name(id, history, kHistoryShapeName);
+	}
+	return title_case_id(id);
 }
 
 std::string theme_display_name(const std::string &id, const std::string &name,
 			       const std::string &locale)
 {
-	return keeps_its_name(id, name, locale) ? name : title_case(id);
+	return keeps_its_name(id, name, locale) ? name : title_case_id(id);
 }
 
 } // namespace ofg

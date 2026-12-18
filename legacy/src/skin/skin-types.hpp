@@ -40,6 +40,7 @@ constexpr int kMaxSkinPixels = 4096;
 constexpr int kMaxTextureSize = 16384;
 constexpr int kMaxLabelSize = 512;          // label.size / badge.textSize
 constexpr size_t kMaxLabelChars = 64;       // characters in one label
+constexpr int kMaxOutlineWidth = 16;        // frames/numpad.outlineWidth
 constexpr int kMaxFlashMs = 60000;
 constexpr uintmax_t kMaxFontFileBytes = 30ull * 1024ull * 1024ull; // 30 MB
 constexpr uintmax_t kMaxSvgFileBytes = 1024ull * 1024ull;          // 1 MB
@@ -158,6 +159,28 @@ struct HistoryBadgeSpec {
 	std::unordered_map<std::string, HistoryActionBadgeSpec> actions;
 };
 
+// Text style of the history digits (optional "frames" / "numpad" objects).
+// load_history_skin_layout() fills in the fallbacks, so every field holds
+// the value to use.
+struct HistoryDigitStyleSpec {
+	int text_size = 18;
+	std::string text_color = "#ffffff"; // may contain {{vars}}
+	std::string outline_color;          // empty = no outline
+	int outline_width = 0;              // 0 = no outline
+};
+
+// "frames": frame count shown next to each history row.
+struct HistoryFramesSpec {
+	HistoryDigitStyleSpec style;
+	int width = 0; // column width in vertical layout (0 = auto: 2 digits)
+	int gap = 4;   // space between the digits and the row
+};
+
+// "numpad": numpad-notation digit drawn instead of the arrow.
+struct HistoryNumpadSpec {
+	HistoryDigitStyleSpec style;
+};
+
 struct HistorySkinLayout {
 	std::string id;
 	std::string name;
@@ -166,6 +189,8 @@ struct HistorySkinLayout {
 	HistoryRowSpec row;
 	HistoryArrowSpec arrow;
 	HistoryBadgeSpec badge;
+	HistoryFramesSpec frames;
+	HistoryNumpadSpec numpad;
 	std::unordered_map<std::string, std::string> label_text;
 	std::string dir_path;
 };

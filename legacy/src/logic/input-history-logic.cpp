@@ -21,10 +21,54 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 #include "logic/input-history-logic.hpp"
 
 #include <algorithm>
+#include <initializer_list>
+#include <iterator>
 
 namespace ofg {
 
 namespace {
+
+// Combo bindings in list order (specification 0.6.0, 4.10).
+constexpr HistoryAction kClassicComboActions[] = {
+	HistoryAction::LP_LK, HistoryAction::MP_MK,    HistoryAction::HP_HK,
+	HistoryAction::LP_MP, HistoryAction::LP_HP,    HistoryAction::MP_HP,
+	HistoryAction::LP_MP_HP, HistoryAction::LK_MK, HistoryAction::LK_HK,
+	HistoryAction::MK_HK, HistoryAction::LK_MK_HK,
+};
+constexpr HistoryAction kModernComboActions[] = {
+	HistoryAction::L_M, HistoryAction::L_H,   HistoryAction::M_H,
+	HistoryAction::L_M_H, HistoryAction::H_SP,
+};
+constexpr HistoryAction kComboActions[] = {
+	HistoryAction::LP_LK, HistoryAction::MP_MK,    HistoryAction::HP_HK,
+	HistoryAction::LP_MP, HistoryAction::LP_HP,    HistoryAction::MP_HP,
+	HistoryAction::LP_MP_HP, HistoryAction::LK_MK, HistoryAction::LK_HK,
+	HistoryAction::MK_HK, HistoryAction::LK_MK_HK, HistoryAction::L_M,
+	HistoryAction::L_H,   HistoryAction::M_H,      HistoryAction::L_M_H,
+	HistoryAction::H_SP,
+};
+
+template <size_t N>
+bool contains_action(const HistoryAction (&list)[N], HistoryAction action)
+{
+	for (HistoryAction a : list) {
+		if (a == action) {
+			return true;
+		}
+	}
+	return false;
+}
+
+ExpandedHistoryAction make_expanded(std::initializer_list<HistoryAction> parts)
+{
+	ExpandedHistoryAction out;
+	for (HistoryAction part : parts) {
+		if (out.count < kMaxExpandedActions) {
+			out.actions[out.count++] = part;
+		}
+	}
+	return out;
+}
 
 Direction direction_from_axes(int dx, int dy)
 {
@@ -71,6 +115,24 @@ HistoryConfig clamp_config(HistoryConfig cfg)
 }
 
 } // namespace
+
+int frames_from_duration_ms(int64_t ms)
+{
+	if (ms <= 0) {
+		return 1;
+	}
+	// Any duration at or above this is already past the maximum; checking
+	// first also keeps ms * 60 from overflowing.
+	constexpr int64_t kSaturateMs =
+		(static_cast<int64_t>(kMaxHistoryFrameCount) + 1) * 1000 /
+		kHistoryFramesPerSecond;
+	if (ms >= kSaturateMs) {
+		return kMaxHistoryFrameCount;
+	}
+	const int64_t frames = (ms * kHistoryFramesPerSecond + 500) / 1000;
+	return static_cast<int>(std::clamp<int64_t>(
+		frames, 1, static_cast<int64_t>(kMaxHistoryFrameCount)));
+}
 
 Direction resolve_direction(const DirectionInput &input, float stick_threshold)
 {
@@ -179,6 +241,31 @@ const char *direction_to_string(Direction dir)
 	}
 }
 
+int numpad_digit(Direction dir)
+{
+	switch (dir) {
+	case Direction::Up:
+		return 8;
+	case Direction::UpRight:
+		return 9;
+	case Direction::Right:
+		return 6;
+	case Direction::DownRight:
+		return 3;
+	case Direction::Down:
+		return 2;
+	case Direction::DownLeft:
+		return 1;
+	case Direction::Left:
+		return 4;
+	case Direction::UpLeft:
+		return 7;
+	case Direction::Neutral:
+	default:
+		return 5;
+	}
+}
+
 const char *pad_button_to_key(PadButton button)
 {
 	switch (button) {
@@ -202,6 +289,8 @@ const char *pad_button_to_key(PadButton button)
 		return "pad.l3";
 	case PadButton::R3:
 		return "pad.r3";
+	case PadButton::Back:
+		return "pad.back";
 	case PadButton::Count:
 	default:
 		return "";
@@ -250,6 +339,10 @@ bool pad_button_from_key(std::string_view key, PadButton &out_button)
 		out_button = PadButton::R3;
 		return true;
 	}
+	if (key == "pad.back") {
+		out_button = PadButton::Back;
+		return true;
+	}
 	return false;
 }
 
@@ -286,6 +379,38 @@ const char *history_action_to_key(HistoryAction action)
 		return "DI";
 	case HistoryAction::THROW:
 		return "THROW";
+	case HistoryAction::LP_LK:
+		return "LP+LK";
+	case HistoryAction::MP_MK:
+		return "MP+MK";
+	case HistoryAction::HP_HK:
+		return "HP+HK";
+	case HistoryAction::LP_MP:
+		return "LP+MP";
+	case HistoryAction::LP_HP:
+		return "LP+HP";
+	case HistoryAction::MP_HP:
+		return "MP+HP";
+	case HistoryAction::LP_MP_HP:
+		return "LP+MP+HP";
+	case HistoryAction::LK_MK:
+		return "LK+MK";
+	case HistoryAction::LK_HK:
+		return "LK+HK";
+	case HistoryAction::MK_HK:
+		return "MK+HK";
+	case HistoryAction::LK_MK_HK:
+		return "LK+MK+HK";
+	case HistoryAction::L_M:
+		return "L+M";
+	case HistoryAction::L_H:
+		return "L+H";
+	case HistoryAction::M_H:
+		return "M+H";
+	case HistoryAction::L_M_H:
+		return "L+M+H";
+	case HistoryAction::H_SP:
+		return "H+SP";
 	default:
 		return "";
 	}
@@ -353,6 +478,12 @@ bool history_action_from_key(std::string_view key, HistoryAction &out_action)
 		out_action = HistoryAction::THROW;
 		return true;
 	}
+	for (HistoryAction combo : kComboActions) {
+		if (key == history_action_to_key(combo)) {
+			out_action = combo;
+			return true;
+		}
+	}
 	return false;
 }
 
@@ -407,37 +538,120 @@ int history_action_sort_order(ControlMode mode, HistoryAction action)
 
 bool is_action_valid_for_mode(ControlMode mode, HistoryAction action)
 {
-	if (action == HistoryAction::None || action == HistoryAction::DP ||
-	    action == HistoryAction::DI || action == HistoryAction::THROW) {
+	if (action == HistoryAction::None) {
 		return true;
 	}
+	// Classic has no dedicated Parry / Impact / Throw buttons in SF6, only
+	// combos (specification 0.6.0, 4.11), so DP / DI / THROW are modern only.
 	if (mode == ControlMode::Classic) {
 		return action == HistoryAction::LP ||
 		       action == HistoryAction::MP ||
 		       action == HistoryAction::HP ||
 		       action == HistoryAction::LK ||
 		       action == HistoryAction::MK ||
-		       action == HistoryAction::HK;
+		       action == HistoryAction::HK ||
+		       contains_action(kClassicComboActions, action);
 	}
 	return action == HistoryAction::L || action == HistoryAction::M ||
 	       action == HistoryAction::H || action == HistoryAction::SP ||
-	       action == HistoryAction::AUTO;
+	       action == HistoryAction::AUTO || action == HistoryAction::DP ||
+	       action == HistoryAction::DI || action == HistoryAction::THROW ||
+	       contains_action(kModernComboActions, action);
 }
 
 const std::vector<HistoryAction> &available_actions_for_mode(ControlMode mode)
 {
-	static const std::vector<HistoryAction> kClassicActions = {
-		HistoryAction::None,  HistoryAction::LP, HistoryAction::MP,
-		HistoryAction::HP,    HistoryAction::LK, HistoryAction::MK,
-		HistoryAction::HK,    HistoryAction::DP, HistoryAction::DI,
-		HistoryAction::THROW,
-	};
-	static const std::vector<HistoryAction> kModernActions = {
-		HistoryAction::None, HistoryAction::L,  HistoryAction::M,
-		HistoryAction::H,    HistoryAction::SP, HistoryAction::AUTO,
-		HistoryAction::DP,   HistoryAction::DI, HistoryAction::THROW,
-	};
+	static const std::vector<HistoryAction> kClassicActions = [] {
+		std::vector<HistoryAction> list = {
+			HistoryAction::None,  HistoryAction::LP,
+			HistoryAction::MP,    HistoryAction::HP,
+			HistoryAction::LK,    HistoryAction::MK,
+			HistoryAction::HK,
+		};
+		list.insert(list.end(), std::begin(kClassicComboActions),
+			    std::end(kClassicComboActions));
+		return list;
+	}();
+	static const std::vector<HistoryAction> kModernActions = [] {
+		std::vector<HistoryAction> list = {
+			HistoryAction::None, HistoryAction::L,
+			HistoryAction::M,    HistoryAction::H,
+			HistoryAction::SP,   HistoryAction::AUTO,
+			HistoryAction::DP,   HistoryAction::DI,
+			HistoryAction::THROW,
+		};
+		list.insert(list.end(), std::begin(kModernComboActions),
+			    std::end(kModernComboActions));
+		return list;
+	}();
 	return mode == ControlMode::Classic ? kClassicActions : kModernActions;
+}
+
+bool ExpandedHistoryAction::contains(HistoryAction action) const
+{
+	for (size_t i = 0; i < count; ++i) {
+		if (actions[i] == action) {
+			return true;
+		}
+	}
+	return false;
+}
+
+ExpandedHistoryAction expand_history_action(HistoryAction action)
+{
+	using A = HistoryAction;
+	switch (action) {
+	case A::None:
+		return ExpandedHistoryAction{};
+	case A::LP_LK:
+		return make_expanded({A::LP, A::LK});
+	case A::MP_MK:
+		return make_expanded({A::MP, A::MK});
+	case A::HP_HK:
+		return make_expanded({A::HP, A::HK});
+	case A::LP_MP:
+		return make_expanded({A::LP, A::MP});
+	case A::LP_HP:
+		return make_expanded({A::LP, A::HP});
+	case A::MP_HP:
+		return make_expanded({A::MP, A::HP});
+	case A::LP_MP_HP:
+		return make_expanded({A::LP, A::MP, A::HP});
+	case A::LK_MK:
+		return make_expanded({A::LK, A::MK});
+	case A::LK_HK:
+		return make_expanded({A::LK, A::HK});
+	case A::MK_HK:
+		return make_expanded({A::MK, A::HK});
+	case A::LK_MK_HK:
+		return make_expanded({A::LK, A::MK, A::HK});
+	case A::L_M:
+		return make_expanded({A::L, A::M});
+	case A::L_H:
+		return make_expanded({A::L, A::H});
+	case A::M_H:
+		return make_expanded({A::M, A::H});
+	case A::L_M_H:
+		return make_expanded({A::L, A::M, A::H});
+	case A::H_SP:
+		return make_expanded({A::H, A::SP});
+	default:
+		return make_expanded({action});
+	}
+}
+
+HistoryAction migrate_classic_action(HistoryAction action)
+{
+	switch (action) {
+	case HistoryAction::DP:
+		return HistoryAction::MP_MK;
+	case HistoryAction::DI:
+		return HistoryAction::HP_HK;
+	case HistoryAction::THROW:
+		return HistoryAction::LP_LK;
+	default:
+		return action;
+	}
 }
 
 ButtonBindings default_bindings(ControlMode mode)
@@ -459,9 +673,9 @@ ButtonBindings default_bindings(ControlMode mode)
 		bindings[static_cast<size_t>(PadButton::RT)] =
 			HistoryAction::HK;
 		bindings[static_cast<size_t>(PadButton::LB)] =
-			HistoryAction::DI;
+			HistoryAction::HP_HK;
 		bindings[static_cast<size_t>(PadButton::LT)] =
-			HistoryAction::DP;
+			HistoryAction::MP_MK;
 	} else {
 		bindings[static_cast<size_t>(PadButton::West)] =
 			HistoryAction::L;
@@ -552,6 +766,8 @@ void InputHistoryEngine::on_direction_changed(Direction dir,
 	current_direction_ = dir;
 
 	if (dir == Direction::Neutral && config_.hide_neutral) {
+		// No row is made, but the newest row's direction stopped lasting.
+		update_latest_end(timestamp_ms);
 		return;
 	}
 
@@ -560,10 +776,15 @@ void InputHistoryEngine::on_direction_changed(Direction dir,
 	std::vector<HistoryAction> active_actions = collect_held_actions();
 
 	if (can_combine_with_latest(timestamp_ms)) {
-		entries_.front().direction = dir;
+		HistoryEntry &latest = entries_.front();
+		latest.direction = dir;
 		merge_actions_into_latest(active_actions);
+		latest.end_ms = -1;
+		update_latest_end(timestamp_ms);
 		return;
 	}
+
+	end_latest(timestamp_ms);
 
 	HistoryEntry entry;
 	entry.direction = dir;
@@ -603,8 +824,12 @@ void InputHistoryEngine::on_button_pressed(PadButton button,
 			latest.direction = current_direction_;
 		}
 		merge_actions_into_latest(active_actions);
+		latest.end_ms = -1;
+		update_latest_end(timestamp_ms);
 		return;
 	}
+
+	end_latest(timestamp_ms);
 
 	HistoryEntry entry;
 	entry.direction = current_direction_;
@@ -614,17 +839,30 @@ void InputHistoryEngine::on_button_pressed(PadButton button,
 	trim_to_max_entries();
 }
 
-void InputHistoryEngine::on_button_released(PadButton button, int64_t)
+void InputHistoryEngine::on_button_released(PadButton button,
+					    int64_t timestamp_ms)
 {
 	const size_t idx = static_cast<size_t>(button);
 	if (idx < kPadButtonCount) {
 		held_buttons_[idx] = false;
+		update_latest_end(timestamp_ms);
 	}
 }
 
-void InputHistoryEngine::release_all_buttons()
+void InputHistoryEngine::release_all_buttons(int64_t timestamp_ms)
 {
 	held_buttons_.fill(false);
+	update_latest_end(timestamp_ms);
+}
+
+int InputHistoryEngine::frame_count(size_t index, int64_t now_ms) const
+{
+	if (index >= entries_.size()) {
+		return 0;
+	}
+	const HistoryEntry &entry = entries_[index];
+	const int64_t end = entry.end_ms >= 0 ? entry.end_ms : now_ms;
+	return frames_from_duration_ms(end - entry.timestamp_ms);
 }
 
 void InputHistoryEngine::prune(int64_t now_ms)
@@ -672,14 +910,15 @@ std::vector<HistoryAction> InputHistoryEngine::collect_held_actions() const
 		if (!held_buttons_[i]) {
 			continue;
 		}
-		const HistoryAction act =
-			config_.binding_for(static_cast<PadButton>(i));
-		if (act == HistoryAction::None) {
-			continue;
-		}
-		if (std::find(actions.begin(), actions.end(), act) ==
-		    actions.end()) {
-			actions.push_back(act);
+		// A combo binding adds each of its parts; the same action is
+		// added only once.
+		const ExpandedHistoryAction parts = expand_history_action(
+			config_.binding_for(static_cast<PadButton>(i)));
+		for (HistoryAction act : parts) {
+			if (std::find(actions.begin(), actions.end(), act) ==
+			    actions.end()) {
+				actions.push_back(act);
+			}
 		}
 	}
 	const ControlMode mode = config_.control_mode;
@@ -722,6 +961,57 @@ void InputHistoryEngine::trim_to_max_entries()
 	while (entries_.size() > limit) {
 		entries_.pop_back();
 	}
+}
+
+void InputHistoryEngine::end_latest(int64_t timestamp_ms)
+{
+	if (entries_.empty()) {
+		return;
+	}
+	HistoryEntry &latest = entries_.front();
+	if (latest.end_ms < 0) {
+		latest.end_ms = timestamp_ms;
+	}
+}
+
+void InputHistoryEngine::update_latest_end(int64_t timestamp_ms)
+{
+	if (entries_.empty()) {
+		return;
+	}
+	HistoryEntry &latest = entries_.front();
+	if (latest.end_ms >= 0) {
+		return;
+	}
+	// Every row starts with the direction held at that time, so a different
+	// current direction means the row's direction was let go or changed.
+	const bool direction_gone = latest.direction != current_direction_;
+	const bool buttons_gone = !latest.buttons.empty() &&
+				  !is_any_action_held(latest.buttons);
+	if (direction_gone || buttons_gone) {
+		latest.end_ms = timestamp_ms;
+	}
+}
+
+bool InputHistoryEngine::is_any_action_held(
+	const std::vector<HistoryAction> &actions) const
+{
+	for (size_t i = 0; i < kPadButtonCount; ++i) {
+		if (!held_buttons_[i]) {
+			continue;
+		}
+		// A held combo button keeps the row going if any of its parts
+		// is in the row.
+		const ExpandedHistoryAction parts = expand_history_action(
+			config_.binding_for(static_cast<PadButton>(i)));
+		for (HistoryAction act : parts) {
+			if (std::find(actions.begin(), actions.end(), act) !=
+			    actions.end()) {
+				return true;
+			}
+		}
+	}
+	return false;
 }
 
 } // namespace ofg

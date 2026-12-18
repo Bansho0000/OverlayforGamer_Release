@@ -107,5 +107,7 @@
       }
     }
   },
+  "frames": { "textSize": 16, "textColor": "{{arrow}}", "outlineColor": "{{arrowBorder}}", "outlineWidth": 2, "gap": 4 },
+  "numpad": { "textSize": 26, "textColor": "{{arrow}}", "outlineColor": "{{arrowBorder}}", "outlineWidth": 2 },
   "labelText": {}
 }

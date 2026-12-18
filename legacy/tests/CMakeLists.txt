@@ -133,3 +133,15 @@ add_test(
   NAME test-japanese-key-logic
   COMMAND test-japanese-key-logic
 )
+
+# First skin of a new source (0.6.0 A1) and the remembered skin list
+# (stamp cache, 0.6.0 A3).
+add_executable(test-skin-catalog-logic test-skin-catalog-logic.cpp)
+
+target_compile_features(test-skin-catalog-logic PRIVATE cxx_std_17)
+target_link_libraries(test-skin-catalog-logic PRIVATE ofg-logic)
+
+add_test(
+  NAME test-skin-catalog-logic
+  COMMAND test-skin-catalog-logic
+)
