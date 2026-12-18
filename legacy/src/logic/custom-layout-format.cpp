@@ -33,8 +33,12 @@ namespace {
 
 using Kind = JsonValue::Kind;
 
-constexpr std::string_view kRootKeys[] = {"formatVersion", "name",   "device",
-					  "width",         "height", "elements"};
+constexpr std::string_view kRootKeysV1[] = {"formatVersion", "name",
+					    "device",        "width",
+					    "height",        "elements"};
+constexpr std::string_view kRootKeysV2[] = {"formatVersion", "name",  "device",
+					    "style",         "color", "width",
+					    "height",        "elements"};
 constexpr std::string_view kElementKeys[] = {"id",        "type", "shape",
 					     "input",     "label", "labelSize",
 					     "x",         "y", "width",
@@ -111,12 +115,15 @@ public:
 			return fail(ErrorCode::NumberFormat, "/formatVersion",
 				    version->offset);
 		}
-		if (version->text != "1") {
+		if (version->text != "1" && version->text != "2") {
 			return fail(ErrorCode::UnsupportedVersion,
 				    "/formatVersion", version->offset);
 		}
-		out.format_version = kFormatVersion;
-		if (!check_unknown_keys(root, kRootKeys, "")) {
+		const bool with_look = version->text == "2";
+		out.format_version = with_look ? kFormatVersionWithLook
+					       : kFormatVersion;
+		if (with_look ? !check_unknown_keys(root, kRootKeysV2, "")
+			      : !check_unknown_keys(root, kRootKeysV1, "")) {
 			return false;
 		}
 
@@ -131,6 +138,10 @@ public:
 		if (!device_from_name(device, out.device)) {
 			return fail(ErrorCode::UnknownDevice, "/device",
 				    root.find("device")->offset);
+		}
+		if (with_look && (!get_look_id(root, "style", out.style) ||
+				  !get_look_id(root, "color", out.color))) {
+			return false;
 		}
 		if (!get_integer(root, "width", "/width", 1, kMaxCanvasSize,
 				 out.width) ||
@@ -229,6 +240,28 @@ private:
 		}
 		if (has_control_char(v->text)) {
 			return fail(ErrorCode::ControlChar, path, v->offset);
+		}
+		return true;
+	}
+
+	// "style" / "color" (version 2): 1-64 characters, the same characters
+	// as element IDs.
+	bool get_look_id(const JsonValue &object, std::string_view key,
+			 std::string &out)
+	{
+		const std::string path = "/" + std::string(key);
+		if (!get_string(object, key, path, out)) {
+			return false;
+		}
+		const JsonValue *v = object.find(key);
+		const size_t len = utf8_code_point_count(out);
+		if (len < 1 || len > kMaxLookIdLength) {
+			return fail(ErrorCode::StringLength, path, v->offset);
+		}
+		for (const char c : out) {
+			if (!is_id_char(c)) {
+				return fail(ErrorCode::InvalidId, path, v->offset);
+			}
 		}
 		return true;
 	}
@@ -429,6 +462,12 @@ std::string canonical_text(const Layout &layout)
 	out += ",\n  ";
 	append_member(out, "device", device_name(layout.device));
 	out += ",\n  ";
+	if (layout.format_version == kFormatVersionWithLook) {
+		append_member(out, "style", layout.style);
+		out += ",\n  ";
+		append_member(out, "color", layout.color);
+		out += ",\n  ";
+	}
 	append_member(out, "width", layout.width);
 	out += ",\n  ";
 	append_member(out, "height", layout.height);
@@ -518,6 +557,14 @@ WriteResult write_layout(const Layout &layout, const LayoutOptions &options)
 	if (!string_is_utf8(layout.name)) {
 		return bad_text("/name");
 	}
+	if (layout.format_version == kFormatVersionWithLook) {
+		if (!string_is_utf8(layout.style)) {
+			return bad_text("/style");
+		}
+		if (!string_is_utf8(layout.color)) {
+			return bad_text("/color");
+		}
+	}
 	for (size_t i = 0; i < layout.elements.size(); ++i) {
 		const LayoutElement &e = layout.elements[i];
 		const std::string base = "/elements/" + std::to_string(i);
@@ -558,7 +605,8 @@ WriteResult write_layout(const Layout &layout, const LayoutOptions &options)
 bool layouts_equal(const Layout &a, const Layout &b)
 {
 	if (a.format_version != b.format_version || a.name != b.name ||
-	    a.device != b.device || a.width != b.width ||
+	    a.device != b.device || a.style != b.style ||
+	    a.color != b.color || a.width != b.width ||
 	    a.height != b.height || a.elements.size() != b.elements.size()) {
 		return false;
 	}

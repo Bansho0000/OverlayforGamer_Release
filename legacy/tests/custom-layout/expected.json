@@ -4361,8 +4361,8 @@
       }
     },
     {
-      "name": "ng-version-2",
-      "file": "ng-version-2.ofg.json",
+      "name": "ng-version-3",
+      "file": "ng-version-3.ofg.json",
       "expect": "reject",
       "error": {
         "code": "UNSUPPORTED_VERSION",
@@ -4438,8 +4438,8 @@
       }
     },
     {
-      "name": "ng-version-2-with-new-field",
-      "file": "ng-version-2-with-new-field.ofg.json",
+      "name": "ng-version-3-with-new-field",
+      "file": "ng-version-3-with-new-field.ofg.json",
       "expect": "reject",
       "error": {
         "code": "UNSUPPORTED_VERSION",
@@ -4527,6 +4527,344 @@
         "offset": 40
       },
       "note": "unknown members are reported before the other members are checked"
+    },
+    {
+      "name": "ok-v2-look",
+      "file": "ok-v2-look.ofg.json",
+      "expect": "accept",
+      "layout": {
+        "formatVersion": 2,
+        "name": "My FPS Layout",
+        "device": "keyboardMouse",
+        "style": "liquid-glass",
+        "color": "dark-blue",
+        "width": 320,
+        "height": 160,
+        "elements": [
+          {
+            "id": "w",
+            "type": "button",
+            "input": "key.W",
+            "label": "W",
+            "x": 64,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "id": "space",
+            "type": "button",
+            "input": "key.Space",
+            "label": "SPACE",
+            "x": 8,
+            "y": 72,
+            "width": 160,
+            "height": 48
+          },
+          {
+            "id": "left",
+            "type": "button",
+            "input": "mouse.left",
+            "label": "L",
+            "x": 200,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          }
+        ]
+      },
+      "canonical": "canonical/ok-v2-look.ofg.json",
+      "note": "format version 2, canonical form"
+    },
+    {
+      "name": "ok-v2-unknown-look",
+      "file": "ok-v2-unknown-look.ofg.json",
+      "expect": "accept",
+      "layout": {
+        "formatVersion": 2,
+        "name": "My FPS Layout",
+        "device": "keyboardMouse",
+        "style": "future-style",
+        "color": "Color_9",
+        "width": 320,
+        "height": 160,
+        "elements": [
+          {
+            "id": "w",
+            "type": "button",
+            "input": "key.W",
+            "label": "W",
+            "x": 64,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "id": "space",
+            "type": "button",
+            "input": "key.Space",
+            "label": "SPACE",
+            "x": 8,
+            "y": 72,
+            "width": 160,
+            "height": 48
+          },
+          {
+            "id": "left",
+            "type": "button",
+            "input": "mouse.left",
+            "label": "L",
+            "x": 200,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          }
+        ]
+      },
+      "canonical": "canonical/ok-v2-unknown-look.ofg.json",
+      "note": "any ID is read; whether the style and colour exist is decided by the app"
+    },
+    {
+      "name": "ok-v2-look-64",
+      "file": "ok-v2-look-64.ofg.json",
+      "expect": "accept",
+      "layout": {
+        "formatVersion": 2,
+        "name": "My FPS Layout",
+        "device": "keyboardMouse",
+        "style": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        "color": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "width": 320,
+        "height": 160,
+        "elements": [
+          {
+            "id": "w",
+            "type": "button",
+            "input": "key.W",
+            "label": "W",
+            "x": 64,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "id": "space",
+            "type": "button",
+            "input": "key.Space",
+            "label": "SPACE",
+            "x": 8,
+            "y": 72,
+            "width": 160,
+            "height": 48
+          },
+          {
+            "id": "left",
+            "type": "button",
+            "input": "mouse.left",
+            "label": "L",
+            "x": 200,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          }
+        ]
+      },
+      "canonical": "canonical/ok-v2-look-64.ofg.json"
+    },
+    {
+      "name": "ok-v2-minified-reordered",
+      "file": "ok-v2-minified-reordered.ofg.json",
+      "expect": "accept",
+      "layout": {
+        "formatVersion": 2,
+        "name": "My FPS Layout",
+        "device": "keyboardMouse",
+        "style": "liquid-glass",
+        "color": "dark-blue",
+        "width": 320,
+        "height": 160,
+        "elements": [
+          {
+            "id": "w",
+            "type": "button",
+            "input": "key.W",
+            "label": "W",
+            "x": 64,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "id": "space",
+            "type": "button",
+            "input": "key.Space",
+            "label": "SPACE",
+            "x": 8,
+            "y": 72,
+            "width": 160,
+            "height": 48
+          },
+          {
+            "id": "left",
+            "type": "button",
+            "input": "mouse.left",
+            "label": "L",
+            "x": 200,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          }
+        ]
+      },
+      "canonical": "canonical/ok-v2-minified-reordered.ofg.json",
+      "note": "no whitespace, other member order"
+    },
+    {
+      "name": "ng-v1-with-style",
+      "file": "ng-v1-with-style.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "UNKNOWN_FIELD",
+        "category": "unsupported",
+        "path": "/style",
+        "offset": 53
+      },
+      "note": "style and color are part of format version 2 only"
+    },
+    {
+      "name": "ng-v2-style-missing",
+      "file": "ng-v2-style-missing.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "MISSING_FIELD",
+        "category": "format",
+        "path": "/style",
+        "offset": 0
+      }
+    },
+    {
+      "name": "ng-v2-color-missing",
+      "file": "ng-v2-color-missing.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "MISSING_FIELD",
+        "category": "format",
+        "path": "/color",
+        "offset": 0
+      }
+    },
+    {
+      "name": "ng-v2-style-number",
+      "file": "ng-v2-style-number.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "TYPE_MISMATCH",
+        "category": "format",
+        "path": "/style",
+        "offset": 91
+      }
+    },
+    {
+      "name": "ng-v2-color-null",
+      "file": "ng-v2-color-null.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "TYPE_MISMATCH",
+        "category": "format",
+        "path": "/color",
+        "offset": 118
+      }
+    },
+    {
+      "name": "ng-v2-style-empty",
+      "file": "ng-v2-style-empty.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "STRING_LENGTH",
+        "category": "value",
+        "path": "/style",
+        "offset": 91
+      }
+    },
+    {
+      "name": "ng-v2-color-too-long",
+      "file": "ng-v2-color-too-long.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "STRING_LENGTH",
+        "category": "value",
+        "path": "/color",
+        "offset": 118
+      }
+    },
+    {
+      "name": "ng-v2-style-space",
+      "file": "ng-v2-style-space.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "INVALID_ID",
+        "category": "value",
+        "path": "/style",
+        "offset": 91
+      }
+    },
+    {
+      "name": "ng-v2-color-japanese",
+      "file": "ng-v2-color-japanese.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "INVALID_ID",
+        "category": "value",
+        "path": "/color",
+        "offset": 118
+      }
+    },
+    {
+      "name": "ng-v2-unknown-field",
+      "file": "ng-v2-unknown-field.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "UNKNOWN_FIELD",
+        "category": "unsupported",
+        "path": "/theme",
+        "offset": 82
+      }
+    },
+    {
+      "name": "ng-v2-device-before-style",
+      "file": "ng-v2-device-before-style.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "UNKNOWN_DEVICE",
+        "category": "unsupported",
+        "path": "/device",
+        "offset": 63
+      },
+      "note": "device is checked before style"
+    },
+    {
+      "name": "ng-v2-style-before-color",
+      "file": "ng-v2-style-before-color.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "INVALID_ID",
+        "category": "value",
+        "path": "/style",
+        "offset": 91
+      },
+      "note": "style is checked before color"
+    },
+    {
+      "name": "ng-v2-color-before-width",
+      "file": "ng-v2-color-before-width.ofg.json",
+      "expect": "reject",
+      "error": {
+        "code": "STRING_LENGTH",
+        "category": "value",
+        "path": "/color",
+        "offset": 118
+      },
+      "note": "color is checked before width"
     },
     {
       "name": "ng-missing-name",
@@ -5855,9 +6193,9 @@
       }
     },
     {
-      "name": "write-version-2",
+      "name": "write-version-3",
       "layout": {
-        "formatVersion": 2,
+        "formatVersion": 3,
         "name": "My FPS Layout",
         "device": "keyboardMouse",
         "width": 320,
@@ -5899,6 +6237,104 @@
         "code": "UNSUPPORTED_VERSION",
         "category": "unsupported",
         "path": "/formatVersion"
+      }
+    },
+    {
+      "name": "write-v2-style-empty",
+      "layout": {
+        "formatVersion": 2,
+        "name": "My FPS Layout",
+        "device": "keyboardMouse",
+        "width": 320,
+        "height": 160,
+        "elements": [
+          {
+            "id": "w",
+            "type": "button",
+            "input": "key.W",
+            "label": "W",
+            "x": 64,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "id": "space",
+            "type": "button",
+            "input": "key.Space",
+            "label": "SPACE",
+            "x": 8,
+            "y": 72,
+            "width": 160,
+            "height": 48
+          },
+          {
+            "id": "left",
+            "type": "button",
+            "input": "mouse.left",
+            "label": "L",
+            "x": 200,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "style": "",
+        "color": "dark-blue"
+      },
+      "error": {
+        "code": "STRING_LENGTH",
+        "category": "value",
+        "path": "/style"
+      }
+    },
+    {
+      "name": "write-v2-color-invalid",
+      "layout": {
+        "formatVersion": 2,
+        "name": "My FPS Layout",
+        "device": "keyboardMouse",
+        "width": 320,
+        "height": 160,
+        "elements": [
+          {
+            "id": "w",
+            "type": "button",
+            "input": "key.W",
+            "label": "W",
+            "x": 64,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "id": "space",
+            "type": "button",
+            "input": "key.Space",
+            "label": "SPACE",
+            "x": 8,
+            "y": 72,
+            "width": 160,
+            "height": 48
+          },
+          {
+            "id": "left",
+            "type": "button",
+            "input": "mouse.left",
+            "label": "L",
+            "x": 200,
+            "y": 8,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "style": "liquid-glass",
+        "color": "dark blue"
+      },
+      "error": {
+        "code": "INVALID_ID",
+        "category": "value",
+        "path": "/color"
       }
     }
   ],

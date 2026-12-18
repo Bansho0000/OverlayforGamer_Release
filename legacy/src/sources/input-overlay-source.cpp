@@ -104,6 +104,13 @@ constexpr const char *kPropCustomExportHelp = "custom_export_help";
 constexpr const char *kPropCustomSmallNotice = "custom_small_notice";
 constexpr const char *kPropCustomPaidNotice = "custom_paid_notice";
 constexpr const char *kPropTemplatePrefix = "custom_template_";
+constexpr const char *kPropWebEditorHelp = "custom_web_editor_help";
+constexpr const char *kPropWebEditorOpen = "custom_web_editor_open";
+
+// Opened by OBS itself (OBS_BUTTON_URL asks before starting the browser); the
+// plugin does not connect anywhere.
+constexpr const char *kWebEditorUrl =
+	"https://bansho0000.github.io/OverlayforGamer-LayoutEditor/";
 
 // Edit mode (requirements O02, O03, 3.2, 3.3). These keys are bound to the
 // properties widgets but are not part of the draft / committed values: they
@@ -1078,7 +1085,16 @@ void load_layout_bytes(InputOverlaySource *ctx, obs_data_t *settings,
 		     cl::error_code_name(parsed.error.code));
 		return;
 	}
-	const cl::WriteResult canonical = cl::write_layout(parsed.layout);
+	// The layout is kept in format 1; the look of a format-2 file goes to
+	// the style and colour of the draft instead.
+	cl::Layout layout = parsed.layout;
+	const bool has_look = layout.format_version == cl::kFormatVersionWithLook;
+	const std::string file_style = layout.style;
+	const std::string file_color = layout.color;
+	layout.format_version = cl::kFormatVersion;
+	layout.style.clear();
+	layout.color.clear();
+	const cl::WriteResult canonical = cl::write_layout(layout);
 	if (!canonical.ok) {
 		ctx->custom_message = {
 			layout_error_text(canonical.error, std::string()), true};
@@ -1086,17 +1102,37 @@ void load_layout_bytes(InputOverlaySource *ctx, obs_data_t *settings,
 	}
 	CustomDraft d = read_draft(settings);
 	d.layout = canonical.bytes;
+	bool look_missing = false;
+	if (has_look) {
+		// A style or colour this plugin does not have is not an error:
+		// the current look (or the style's default colour) is kept.
+		const auto themes = custom_themes();
+		if (themes && themes->find_style(file_style)) {
+			d.style = file_style;
+			d.color = themes->resolve_color(file_style, file_color);
+			look_missing = d.color != file_color;
+		} else {
+			look_missing = true;
+		}
+	}
 	std::string err;
 	if (!ensure_custom_render(ctx, d, err)) {
 		ctx->custom_message = {err, true};
 		return;
 	}
 	obs_data_set_string(settings, kPropCustomLayout, d.layout.c_str());
+	obs_data_set_string(settings, kPropCustomStyle, d.style.c_str());
+	obs_data_set_string(settings, kPropCustomColor, d.color.c_str());
 	ctx->custom_restore_failed = false;
-	ctx->custom_message = {
+	std::string loaded =
 		fill(T("CustomLayout.Loaded"),
-		     {{"name", cl::quote_file_text(parsed.layout.name)}}),
-		false};
+		     {{"name", cl::quote_file_text(parsed.layout.name)}});
+	if (look_missing) {
+		loaded += "\n" + fill(T("CustomLayout.LookMissing"),
+				      {{"style", cl::quote_file_text(file_style)},
+				       {"color", cl::quote_file_text(file_color)}});
+	}
+	ctx->custom_message = {loaded, false};
 	refresh_custom_gamepad(ctx, d);
 	blog(LOG_INFO,
 	     "[overlay-for-gamer] custom layout: loaded into the draft (%zu elements)",
@@ -1173,7 +1209,19 @@ void export_committed_layout(InputOverlaySource *ctx, obs_data_t *settings,
 				       true};
 		return;
 	}
-	const cl::WriteResult out = cl::write_layout(parsed.layout);
+	// Format 2: the file carries the look shown now (the committed style
+	// and colour, as drawn).
+	cl::Layout layout = parsed.layout;
+	layout.format_version = cl::kFormatVersionWithLook;
+	layout.style = c.style;
+	layout.color = c.color;
+	if (const auto themes = custom_themes()) {
+		if (!themes->find_style(layout.style)) {
+			layout.style = themes->default_style;
+		}
+		layout.color = themes->resolve_color(layout.style, layout.color);
+	}
+	const cl::WriteResult out = cl::write_layout(layout);
 	if (!out.ok) {
 		ctx->custom_message = {layout_error_text(out.error, c.layout),
 				       true};
@@ -1481,7 +1529,9 @@ std::string refresh_custom_ui(obs_properties_t *props, InputOverlaySource *ctx,
 					    kPropEditSelected,
 					    kPropEditX,
 					    kPropEditY,
-					    kPropEditListHelp};
+					    kPropEditListHelp,
+					    kPropWebEditorHelp,
+					    kPropWebEditorOpen};
 	for (const char *name : kCustomOnly) {
 		set_visible(props, name, custom, sig);
 	}
@@ -2068,44 +2118,31 @@ obs_property_t *add_info(obs_properties_t *props, const char *name,
 	return p;
 }
 
-// Properties of the custom display (shown only in custom mode).
-void add_custom_properties(obs_properties_t *props, InputOverlaySource *ctx)
+// Properties of the custom display (shown only in custom mode), upper part:
+// loading a file made in the web editor and its look come first; editing in
+// OBS is secondary and sits below (add_custom_lower_properties).
+void add_custom_upper_properties(obs_properties_t *props,
+				 InputOverlaySource *ctx)
 {
-	add_info(props, kPropCustomNotice, T("CustomLayout.Notice"),
-		 OBS_TEXT_INFO_WARNING);
-	add_info(props, kPropCustomState, T("CustomLayout.State.Clean"),
-		 OBS_TEXT_INFO_NORMAL);
-	// Edit mode state, shown apart from the unconfirmed changes (3.2).
-	add_info(props, kPropEditState, T("CustomLayout.Edit.State.Off"),
-		 OBS_TEXT_INFO_NORMAL);
-	add_info(props, kPropCustomMessage, "", OBS_TEXT_INFO_NORMAL);
-	add_info(props, kPropCustomLayoutInfo, T("CustomLayout.Info.NoLayout"),
-		 OBS_TEXT_INFO_NORMAL);
-
-	const bool ja = custom_ui_is_japanese();
-	for (const auto &t : custom_templates()) {
-		const std::string name = kPropTemplatePrefix + t.id;
-		const std::string label =
-			fill(T("CustomLayout.Template"),
-			     {{"name", ja ? t.name_ja : t.name_en}});
-		obs_properties_add_button2(props, name.c_str(), label.c_str(),
-					   on_template_clicked, ctx);
-	}
-
 	const std::string filter = T("CustomLayout.FileFilter");
 	obs_property_t *p = obs_properties_add_path(
 		props, kPropCustomImport, T("CustomLayout.Import").c_str(),
 		OBS_PATH_FILE, filter.c_str(), nullptr);
 	obs_property_set_modified_callback2(p, on_custom_modified, ctx);
-
-	p = obs_properties_add_path(props, kPropCustomExport,
-				    T("CustomLayout.Export").c_str(),
-				    OBS_PATH_FILE_SAVE, filter.c_str(), nullptr);
-	obs_property_set_modified_callback2(p, on_custom_modified, ctx);
-	add_info(props, kPropCustomExportHelp,
-		 T("CustomLayout.Export.Disabled.NoLayout"),
+	add_info(props, kPropCustomMessage, "", OBS_TEXT_INFO_NORMAL);
+	add_info(props, kPropCustomLayoutInfo, T("CustomLayout.Info.NoLayout"),
 		 OBS_TEXT_INFO_NORMAL);
+	add_info(props, kPropCustomSmallNotice, "", OBS_TEXT_INFO_WARNING);
 
+	add_info(props, kPropWebEditorHelp, T("CustomLayout.WebEditor.Help"),
+		 OBS_TEXT_INFO_NORMAL);
+	p = obs_properties_add_button2(props, kPropWebEditorOpen,
+				       T("CustomLayout.WebEditor.Open").c_str(),
+				       nullptr, nullptr);
+	obs_property_button_set_type(p, OBS_BUTTON_URL);
+	obs_property_button_set_url(p, const_cast<char *>(kWebEditorUrl));
+
+	const bool ja = custom_ui_is_japanese();
 	p = obs_properties_add_list(props, kPropCustomStyle,
 				    T("CustomLayout.Style").c_str(),
 				    OBS_COMBO_TYPE_LIST,
@@ -2130,6 +2167,35 @@ void add_custom_properties(obs_properties_t *props, InputOverlaySource *ctx)
 				    OBS_COMBO_FORMAT_STRING);
 	obs_property_set_modified_callback2(p, on_custom_modified, ctx);
 
+	add_info(props, kPropCustomState, T("CustomLayout.State.Clean"),
+		 OBS_TEXT_INFO_NORMAL);
+	add_info(props, kPropCustomNotice, T("CustomLayout.Notice"),
+		 OBS_TEXT_INFO_WARNING);
+}
+
+// Lower part of the custom properties: templates, export and edit mode.
+void add_custom_lower_properties(obs_properties_t *props,
+				 InputOverlaySource *ctx)
+{
+	const bool ja = custom_ui_is_japanese();
+	for (const auto &t : custom_templates()) {
+		const std::string name = kPropTemplatePrefix + t.id;
+		const std::string label =
+			fill(T("CustomLayout.Template"),
+			     {{"name", ja ? t.name_ja : t.name_en}});
+		obs_properties_add_button2(props, name.c_str(), label.c_str(),
+					   on_template_clicked, ctx);
+	}
+
+	const std::string filter = T("CustomLayout.FileFilter");
+	obs_property_t *p = obs_properties_add_path(
+		props, kPropCustomExport, T("CustomLayout.Export").c_str(),
+		OBS_PATH_FILE_SAVE, filter.c_str(), nullptr);
+	obs_property_set_modified_callback2(p, on_custom_modified, ctx);
+	add_info(props, kPropCustomExportHelp,
+		 T("CustomLayout.Export.Disabled.NoLayout"),
+		 OBS_TEXT_INFO_NORMAL);
+
 	// Edit mode: the caution comes before the check box (3.3); how to end
 	// it is always shown because closing the Interact window cannot be
 	// detected (stage0-report 1.4).
@@ -2138,6 +2204,9 @@ void add_custom_properties(obs_properties_t *props, InputOverlaySource *ctx)
 	p = obs_properties_add_bool(props, kPropEditMode,
 				    T("CustomLayout.Edit.Mode").c_str());
 	obs_property_set_modified_callback2(p, on_custom_modified, ctx);
+	// Edit mode state, shown apart from the unconfirmed changes (3.2).
+	add_info(props, kPropEditState, T("CustomLayout.Edit.State.Off"),
+		 OBS_TEXT_INFO_NORMAL);
 	add_info(props, kPropEditHelp, T("CustomLayout.Edit.Help"),
 		 OBS_TEXT_INFO_NORMAL);
 	p = obs_properties_add_list(props, kPropEditSelected,
@@ -2158,7 +2227,6 @@ void add_custom_properties(obs_properties_t *props, InputOverlaySource *ctx)
 	add_info(props, kPropEditListHelp, T("CustomLayout.Edit.ListHelp"),
 		 OBS_TEXT_INFO_NORMAL);
 
-	add_info(props, kPropCustomSmallNotice, "", OBS_TEXT_INFO_WARNING);
 	add_info(props, kPropCustomPaidNotice, T("CustomLayout.PaidNotice"),
 		 OBS_TEXT_INFO_NORMAL);
 }
@@ -2282,7 +2350,7 @@ obs_properties_t *input_overlay_get_properties(void *data)
 		kModeCustom);
 	obs_property_set_modified_callback2(mode_prop, on_custom_modified, ctx);
 
-	add_custom_properties(props, ctx);
+	add_custom_upper_properties(props, ctx);
 
 	// Error info banner (hidden when no error).
 	obs_property_t *err_prop = obs_properties_add_text(
@@ -2369,6 +2437,10 @@ obs_properties_t *input_overlay_get_properties(void *data)
 		obs_property_list_item_disable(gamepad_prop, idx, true);
 	}
 
+	// Custom mode only (hidden in skin mode, so the skin-mode order is
+	// unchanged).
+	add_custom_lower_properties(props, ctx);
+
 	// Stick deadzone slider.
 	obs_property_t *deadzone_prop = obs_properties_add_float_slider(
 		props, kPropStickDeadzone,
@@ -2419,7 +2491,8 @@ obs_properties_t *input_overlay_get_properties(void *data)
 		      kPropCustomSmallNotice, kPropCustomPaidNotice,
 		      kPropEditCaution, kPropEditMode, kPropEditState,
 		      kPropEditHelp, kPropEditSelected, kPropEditX, kPropEditY,
-		      kPropEditListHelp}) {
+		      kPropEditListHelp, kPropWebEditorHelp,
+		      kPropWebEditorOpen}) {
 			if (obs_property_t *p = obs_properties_get(props, name)) {
 				obs_property_set_visible(p, false);
 			}

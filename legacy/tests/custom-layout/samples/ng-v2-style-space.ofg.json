@@ -1,0 +1,14 @@
+{
+  "formatVersion": 2,
+  "name": "My FPS Layout",
+  "device": "keyboardMouse",
+  "style": "Liquid Glass",
+  "color": "dark-blue",
+  "width": 320,
+  "height": 160,
+  "elements": [
+    { "id": "w", "type": "button", "input": "key.W", "label": "W", "x": 64, "y": 8, "width": 48, "height": 48 },
+    { "id": "space", "type": "button", "input": "key.Space", "label": "SPACE", "x": 8, "y": 72, "width": 160, "height": 48 },
+    { "id": "left", "type": "button", "input": "mouse.left", "label": "L", "x": 200, "y": 8, "width": 48, "height": 48 }
+  ]
+}

@@ -123,6 +123,12 @@ const char *root_member_key(const std::string &name)
 	if (name == "device") {
 		return "Where.Device";
 	}
+	if (name == "style") {
+		return "Where.Style";
+	}
+	if (name == "color") {
+		return "Where.Color";
+	}
 	if (name == "width") {
 		return "Where.CanvasWidth";
 	}
@@ -239,6 +245,9 @@ bool range_for(const std::vector<std::string> &tokens, long long &min,
 	} else if (last == "id") {
 		min = 1;
 		max = static_cast<long long>(kMaxIdLength);
+	} else if (!in_element && (last == "style" || last == "color")) {
+		min = 1;
+		max = static_cast<long long>(kMaxLookIdLength);
 	} else {
 		return false;
 	}
